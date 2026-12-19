@@ -2,7 +2,7 @@
 
 Free Volume Calculator for common shapes, with results in ft³, m³, liters and gallons.
 
-It handles cubes, boxes, cylinders, spheres, cones and pyramids, in metric or imperial units, and shows the working for each result.
+It handles ten shapes in metric or imperial units and shows the working for each result. You can add shapes together, count bags and convert units.
 
 ## Use it
 
@@ -10,7 +10,8 @@ It handles cubes, boxes, cylinders, spheres, cones and pyramids, in metric or im
 
 To use it offline, download this repository and open `index.html` in your browser. There's nothing to install.
 
-- `index.html`: the calculator
+- `index.html`: the calculator page
+- `calculator.js` and `style.css`: the calculator logic and the site design
 - `volume-calculator-guide.html`: the guide as a web page
 
 ## Guide
