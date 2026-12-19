@@ -74,10 +74,12 @@ const SEARCH = [["Cube volume calculator", "Calculator", "index.html?shape=cube#
 
 (() => {
   const root = document.documentElement, $ = s => document.querySelector(s);
-  const menu = $('.menu'), panel = $('#head-panel'), tools = $('.tools');
+  const menu = $('.menu'), panel = $('#head-panel'), menus = [...document.querySelectorAll('.tools')];
+  const closeMenus = except => menus.forEach(m => { if (m !== except) m.open = false; });
+  menus.forEach(m => m.addEventListener('toggle', () => { if (m.open) closeMenus(m); }));
   const setMenu = open => { panel.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
   menu.addEventListener('click', () => setMenu(!panel.classList.contains('open')));
-  panel.addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false); tools.open = false; } });
+  panel.addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false); closeMenus(); } });
 
   // Light and dark
   const toggle = $('.theme');
@@ -118,11 +120,12 @@ const SEARCH = [["Cube volume calculator", "Calculator", "index.html?shape=cube#
 
   document.addEventListener('click', e => {
     if (!form.contains(e.target)) list.hidden = true;
-    if (!tools.contains(e.target)) tools.open = false;
+    closeMenus(menus.find(m => m.contains(e.target)));
   });
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
-    if (tools.open) { tools.open = false; tools.querySelector('summary').focus(); }
+    const open = menus.find(m => m.open);
+    if (open) { open.open = false; open.querySelector('summary').focus(); }
     list.hidden = true;
   });
 
