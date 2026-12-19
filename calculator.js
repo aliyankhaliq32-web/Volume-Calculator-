@@ -43,6 +43,7 @@ const SHAPES = {
 };
 const START = { side: '2', length: '6', width: '3', height: '1', r: '2', R: '3', straight: '4', base: '4', tri: '3' };
 const SYMBOL = { ft3: 'ft³', yd3: 'yd³', in3: 'in³', m3: 'm³', cm3: 'cm³', l: 'L', usgal: 'gal', ukgal: 'gal' };
+const full = !!$('items'); // single-shape pages have no totals, bags or converter
 let values = { ...START }, units = {}, items = [], latest = null;
 const unitOf = k => units[k] || 'ft';
 const tidy = n => +n.toPrecision(6);
@@ -94,7 +95,8 @@ function update() {
   }
   if (!bad && s.check) bad = s.check(v);
   $('message').textContent = bad;
-  $('add').disabled = $('copy').disabled = !!bad;
+  $('copy').disabled = !!bad;
+  if (full) $('add').disabled = !!bad;
   latest = null;
   $('result-label').textContent = 'Volume';
   if (!bad) {
@@ -126,6 +128,7 @@ function updateItems() {
 }
 
 function updateBags() {
+  if (!full) return;
   const m3 = items.length ? items.reduce((sum, it) => sum + it.m3, 0) : latest && latest.m3;
   const source = items.length ? 'your total' : 'the shape above';
   const price = $('price').valueAsNumber;
@@ -176,13 +179,14 @@ for (const b of document.querySelectorAll('[data-try]')) b.addEventListener('cli
   $('calculator').scrollIntoView();
   $('inputs').querySelector('input').focus({ preventScroll: true });
 });
-$('add').addEventListener('click', () => { if (latest) { items.push(latest); updateItems(); $('status').textContent = `${latest.name} added to your total below.`; } });
+if (full) $('add').addEventListener('click', () => { if (latest) { items.push(latest); updateItems(); $('status').textContent = `${latest.name} added to your total below.`; } });
 $('copy').addEventListener('click', async () => {
   try {
     await navigator.clipboard.writeText(`${latest.name}: ${latest.text} (${fmt(latest.m3 / VOLUMES.l[1])} liters, ${fmt(latest.m3 / VOLUMES.usgal[1])} US gallons)`);
     $('status').textContent = 'Result copied.';
   } catch { $('status').textContent = "Your browser didn't allow copying. Select the result and copy it by hand."; }
 });
+if (full) {
 $('items').addEventListener('click', e => { if (e.target.dataset.remove) { items.splice(+e.target.dataset.remove, 1); updateItems(); } });
 $('clear').addEventListener('click', () => { items = []; updateItems(); });
 for (const id of ['bag', 'bag-unit', 'price']) $(id).addEventListener('input', updateBags);
@@ -192,7 +196,9 @@ $('from').innerHTML = $('to').innerHTML = options;
 $('from').value = 'ft3'; $('to').value = 'l';
 for (const id of ['amount', 'from', 'to']) $(id).addEventListener('input', convert);
 $('swap').addEventListener('click', () => { [$('from').value, $('to').value] = [$('to').value, $('from').value]; convert(); });
+}
 
-const wanted = new URLSearchParams(location.search).get('shape');
+const wanted = new URLSearchParams(location.search).get('shape') || $('calc').dataset.shape;
 if (Object.hasOwn(SHAPES, wanted || '')) document.querySelector(`[name=shape][value=${wanted}]`).checked = true;
-buildInputs(); update(); updateItems(); convert();
+buildInputs(); update();
+if (full) { updateItems(); convert(); }
