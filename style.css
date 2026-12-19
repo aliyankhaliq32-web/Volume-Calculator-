@@ -124,6 +124,8 @@ table { width: 100%; border-collapse: collapse; }
 .lead { max-width: 44rem; margin: 0 0 1.75rem; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.75rem; min-width: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+.pair > * { min-width: 0; }
+#tables .pair { gap: 2.25rem 1.5rem; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; align-items: end; }
 .field { min-width: 0; }
 .field label { display: block; margin-bottom: .35rem; }
@@ -148,6 +150,12 @@ table { width: 100%; border-collapse: collapse; }
 .mistakes dt { font-weight: 700; font-size: 1.15rem; }
 .mistakes dd { margin: .15rem 0 0; }
 .scroll { overflow-x: auto; }
+.list caption { text-align: left; color: var(--muted); padding-bottom: .5rem; }
+.list tr:last-child > * { border-bottom: 0; }
+.how { padding-left: 1.4rem; }
+.how li { margin-bottom: .6rem; padding-left: .3rem; }
+.lead p { margin: 0 0 1rem; }
+div.lead { margin-bottom: .5rem; }
 .list th, .list td { text-align: left; padding: .6rem 1rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .faq details { border-bottom: 1px solid var(--line); max-width: 52rem; }
 .faq summary { padding: 1rem 0; font-weight: 600; font-size: 1.1rem; cursor: pointer; }
