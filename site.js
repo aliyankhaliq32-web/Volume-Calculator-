@@ -126,6 +126,23 @@ const SEARCH = [["Cube volume calculator", "Calculator", "index.html?shape=cube#
     list.hidden = true;
   });
 
+  // Footer email sign-up. Set this to your mailing service's form address to switch it on.
+  const SIGNUP_URL = '';
+  const signup = $('.signup'), email = signup.elements.email, note = $('#signup-note');
+  signup.addEventListener('submit', async e => {
+    e.preventDefault();
+    const ok = email.validity.valid;
+    email.setAttribute('aria-invalid', !ok);
+    if (!ok) { note.textContent = 'Please enter a valid email address.'; email.focus(); return; }
+    if (!SIGNUP_URL) { note.textContent = "Sign-up isn't open yet, so your email was not saved. Please check back soon."; return; }
+    try {
+      const reply = await fetch(SIGNUP_URL, { method: 'POST', body: new FormData(signup), headers: { Accept: 'application/json' } });
+      if (!reply.ok) throw new Error(reply.status);
+      signup.reset();
+      note.textContent = "Thanks, you're on the list.";
+    } catch { note.textContent = "That didn't go through. Please try again in a moment."; }
+  });
+
   // Open a question when a link points to it
   const openTarget = () => { const el = document.getElementById(location.hash.slice(1)); if (el?.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
   addEventListener('hashchange', openTarget);
