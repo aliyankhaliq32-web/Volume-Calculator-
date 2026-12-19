@@ -6,7 +6,9 @@ It handles cubes, boxes, cylinders, spheres, cones and pyramids, in metric or im
 
 ## Use it
 
-Download this repository and open `index.html` in your browser. There's nothing to install.
+**[Open the Volume Calculator](https://aliyankhaliq32-web.github.io/Volume-Calculator-/)**
+
+To use it offline, download this repository and open `index.html` in your browser. There's nothing to install.
 
 - `index.html`: the calculator
 - `volume-calculator-guide.html`: the guide as a web page
