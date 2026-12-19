@@ -3,38 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About This Volume Calculator</title>
-<meta name="description" content="What this free volume calculator does, how it works out its results, and what to keep in mind when you use them.">
+<title>About VolumeCalc</title>
+<meta name="description" content="What VolumeCalc does, how it works out its results, and what to keep in mind when you use them.">
 <link rel="canonical" href="https://aliyankhaliq32-web.github.io/Volume-Calculator-/about.html">
-<meta property="og:title" content="About This Volume Calculator">
-<meta property="og:description" content="What this free volume calculator does, how it works out its results, and what to keep in mind when you use them.">
+<meta property="og:title" content="About VolumeCalc">
+<meta property="og:description" content="What VolumeCalc does, how it works out its results, and what to keep in mind when you use them.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="VolumeCalc">
 <meta property="og:url" content="https://aliyankhaliq32-web.github.io/Volume-Calculator-/about.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Volume Calculator</a>
-<nav aria-label="Main"><a href="index.html">Calculator</a><a href="index.html#converter">Converter</a><a href="index.html#formulas">Formulas</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html" aria-current=page>About</a></nav>
+<a class="logo" href="index.html"><img src="favicon.svg" alt="" width="46" height="42"><span>Volume<span>Calc</span></span></a>
+<button type="button" class="btn menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="index.html">Home</a><a href="index.html#calculator">Calculator</a><a href="index.html#converter">Converters</a><a href="index.html#formulas">Formulas</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html" aria-current=page>About</a></nav>
+<a class="btn main cta" href="index.html#calculator">Get Started <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
 </div></header>
-<main class="wrap" id="main">
-<article class="article">
-<h1>About this calculator</h1>
-<p>This is a free tool for working out how much space something takes up or holds. It's made for everyday jobs such as filling a garden bed, pouring a slab, sizing a tank or packing a box.</p>
+<main id="main">
+<div class="wrap"><article class="article">
+<h1>About VolumeCalc</h1>
+<p>VolumeCalc is a free tool for working out how much space something takes up or holds. It's made for everyday jobs such as filling a garden bed, pouring a slab, sizing a tank or packing a box.</p>
 <h2>How results are worked out</h2>
 <p>Each shape uses its standard geometry formula, with the full value of π. Units are converted using their exact definitions, such as 1 foot = 0.3048 meters. The steps appear beside every result so you can check them yourself.</p>
 <h2>What to keep in mind</h2>
 <p>The answer is only as good as your measurements. Real objects are rarely perfect shapes, and materials such as soil settle after you spread them. For large or structural jobs, confirm the amount with your supplier or builder.</p>
 <h2>Found a problem?</h2>
 <p>You can <a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-/issues">report it on GitHub</a>.</p>
-<a class="cta" href="index.html">Open the calculator</a>
-</article>
+<a class="btn main" href="index.html">Open the calculator</a>
+</article></div>
 </main>
 <footer class="site-foot"><div class="wrap">
+<a class="logo" href="index.html"><img src="favicon.svg" alt="" width="46" height="42"><span>Volume<span>Calc</span></span></a>
 <p>Results are rounded for display. Check important orders with your supplier before you buy.</p>
 <nav aria-label="Footer"><a href="index.html">Calculator</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
 </div></footer>
+<script>
+(() => {
+  const button = document.querySelector('.menu'), nav = document.getElementById('nav');
+  const set = open => { nav.classList.toggle('open', open); button.setAttribute('aria-expanded', open); };
+  button.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.addEventListener('click', () => set(false));
+})();
+</script>
 </body>
 </html>

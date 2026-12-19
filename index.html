@@ -9,119 +9,158 @@
 <meta property="og:title" content="Volume Calculator: 10 Shapes, Steps &amp; Unit Converter">
 <meta property="og:description" content="Free volume calculator for 10 shapes. Get cubic feet, cubic meters, liters and gallons with the steps shown, plus a bag counter and unit converter.">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="VolumeCalc">
 <meta property="og:url" content="https://aliyankhaliq32-web.github.io/Volume-Calculator-/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 <script src="calculator.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="index.html"><img src="favicon.svg" alt="" width="32" height="32">Volume Calculator</a>
-<nav aria-label="Main"><a href="index.html" aria-current=page>Calculator</a><a href="index.html#converter">Converter</a><a href="index.html#formulas">Formulas</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html">About</a></nav>
+<a class="logo" href="index.html"><img src="favicon.svg" alt="" width="46" height="42"><span>Volume<span>Calc</span></span></a>
+<button type="button" class="btn menu" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav" aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="index.html#calculator">Calculator</a><a href="index.html#converter">Converters</a><a href="index.html#formulas">Formulas</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html">About</a></nav>
+<a class="btn main cta" href="index.html#calculator">Get Started <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
 </div></header>
-<main class="wrap" id="main">
-<h1>Volume Calculator</h1>
-<p class="intro">Work out the volume of ten shapes in feet, inches, meters or centimeters. You'll see the steps, and you can add shapes together and count the bags you need.</p>
-<form id="calc" novalidate>
-<fieldset><legend>Choose a shape</legend><div class="shapes" id="shapes"></div></fieldset>
-<div class="panel work">
-<section aria-labelledby="measure-title">
-<h2 id="measure-title">Measurements</h2>
-<svg id="drawing" viewBox="0 0 280 170" role="img"></svg>
-<div class="fields">
-<div class="field"><label for="unit">Measured in</label><select id="unit"><option value="ft">Feet</option><option value="in">Inches</option><option value="yd">Yards</option><option value="m">Meters</option><option value="cm">Centimeters</option><option value="mm">Millimeters</option></select></div>
-<div class="field" id="round-field"><label for="round">I measured the</label><select id="round"><option value="radius">Radius</option><option value="diameter">Diameter</option></select></div>
+<main id="main">
+<div class="top">
+<svg class="waves" viewBox="0 0 1536 1056" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="w1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff3ea"/><stop offset=".6" stop-color="#fdd3ae"/><stop offset="1" stop-color="#fb9a4b"/></linearGradient><linearGradient id="w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdc79b"/><stop offset="1" stop-color="#fff3ea"/></linearGradient></defs><path fill="#fef1e8" d="M0 120c70 10 110 90 92 180S40 400 0 440z"/><path fill="#feeadb" d="M520 470c220-40 250-370 420-372 170-2 190 30 330 40 120 8 200-40 266-118v560C1200 640 800 600 520 470z"/><path fill="url(#w1)" d="M640 450c190-20 240-200 390-230 190-38 360-20 506-200v640c-200-60-600-20-896-210z"/><path fill="url(#w2)" d="M0 870c90 20 110 100 190 130s150 40 200 56H0z"/><path fill="#feeadb" d="M1536 570c-90 40-100 170-90 260s40 150 90 170z"/></svg>
+<div class="wrap">
+<section class="hero">
+<div class="hero-text">
+<h1>Volume <span>Calculator<svg class="line" viewBox="0 0 190 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 12C60 2 130 1 188 7" stroke-width="3.500"/></svg></span></h1>
+<p>Calculate the volume of cubes, boxes, cylinders, spheres and more in feet, inches, meters or centimeters.</p>
+<ul><li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg>Fast &amp; Accurate</li><li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg>Multiple Units</li><li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM8 12.3l2.8 2.8L16 9.7"/></svg>10 Shapes</li></ul>
 </div>
-<div class="fields" id="inputs"></div>
-<div class="fields"><div class="field"><label for="extra">Extra for waste</label><select id="extra"><option value="0">None</option><option value="5">5%</option><option value="10">10%</option></select></div></div>
+<img src="images/hero.webp" alt="An orange cube and cone with a cream cylinder and pyramid on a round stand" width="1200" height="760" fetchpriority="high">
+</section>
+<form id="calc" novalidate>
+<div class="calc" id="calculator">
+<div class="left">
+<fieldset><legend class="step"><b>1</b>Choose a Shape</legend><div class="shapes" id="shapes"></div></fieldset>
+<section aria-labelledby="s2">
+<h2 class="step" id="s2"><b>2</b>Enter Measurements</h2>
+<div class="measure">
+<svg id="drawing" viewBox="-12 -4 310 172" role="img"></svg>
+<div>
+<div class="row" id="round-field"><label for="round">I measured the</label><select id="round"><option value="radius">Radius</option><option value="diameter">Diameter</option></select></div>
+<div id="inputs"></div>
+<div class="row"><label for="extra">Extra for waste</label><select id="extra"><option value="0">None</option><option value="5">5%</option><option value="10">10%</option></select></div>
+<p class="hint">Changing the first unit updates the rest. You can then mix units, such as feet and inches.</p>
 <p class="error" id="message" role="alert"></p>
+</div>
+</div>
 </section>
-<section class="result" aria-labelledby="result-title">
-<h2 id="result-title">Volume</h2>
-<p class="big" id="big" aria-live="polite"></p>
-<div class="tape" aria-hidden="true"></div>
+</div>
+<section class="right" id="result" aria-labelledby="s3">
+<h2 class="step" id="s3"><b>3</b>Volume Result</h2>
+<div class="answer-box"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg><div><h3 id="result-label">Volume</h3><p class="big" id="big" aria-live="polite"></p></div>
+<button type="button" class="round-btn" id="copy" aria-label="Copy result" title="Copy result"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h7l4 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM15 3v5h5M7 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1"/></svg></button></div>
+<h3>Other Units</h3>
 <table class="figures" aria-label="Volume in other units"><tbody id="table"></tbody></table>
-<div class="actions"><button type="button" class="main" id="add">Add to total</button><button type="button" id="copy">Copy result</button><button type="button" id="reset-button">Reset</button></div>
+<div class="actions"><button type="submit" class="btn main"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM8 6h8v3H8zM8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>Calculate Volume</button><button type="button" class="btn" id="reset-button"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.500-5.800M20 2v5h-5"/></svg>Reset</button><button type="button" class="btn" id="add">Add to total</button></div>
 <p class="quiet" id="status" role="status"></p>
-<h3>How we got there</h3>
-<ol class="steps" id="steps"></ol>
 </section>
+<div class="working"><h3>How we got there</h3><ol class="steps" id="steps"></ol></div>
 </div>
 </form>
 <noscript><p>The calculator needs JavaScript. The formulas below still work by hand.</p></noscript>
-
+<ul class="benefits">
+<li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 10.5A9 9 0 1 1 13.5 3.5M16.5 12A4.5 4.5 0 1 1 12 7.500M12 12l6-6M18 6l.3-3L21 .8M18 6l3-.3L23.2 3"/></svg><div><b>Accurate &amp; Reliable</b>Uses the full value of π and exact unit conversions.</div></li>
+<li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5"/></svg><div><b>Multiple Units</b>Feet, inches, meters, liters, gallons and more.</div></li>
+<li><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12z"/></svg><div><b>Easy to Use</b>See every step, so you can check the answer yourself.</div></li>
+</ul>
+</div>
+</div>
+<div class="wrap">
+<section class="block" id="plan">
+<h2>Plan what to buy</h2>
+<p class="lead">Add several shapes together, then see how many bags you need and what they'll cost.</p>
 <div class="pair">
-<section class="panel" aria-labelledby="sum-title">
-<h2 id="sum-title">Add up several shapes</h2>
-<p class="quiet" id="empty">Press "Add to total" on a result and it will be listed here. Handy for L-shaped patios and other odd spaces.</p>
+<section class="panel" aria-labelledby="sum-title"><h3 id="sum-title">Add up several shapes</h3>
+<p class="quiet" id="empty">Press "Add to total" on a result and it will be listed here.</p>
 <ul class="items" id="items"></ul>
-<div id="total-area" hidden><h3 style="margin-top:1.25rem">Total</h3><table class="figures" aria-label="Total volume"><tbody id="total"></tbody></table><div class="actions" style="margin-bottom:0"><button type="button" id="clear">Clear all</button></div></div>
-</section>
-<section class="panel" aria-labelledby="bag-title">
-<h2 id="bag-title">How many bags?</h2>
-<div class="fields">
-<div class="field"><label for="bag">Bag size</label><input id="bag" type="number" inputmode="decimal" min="0" step="any" value="2"></div>
+<div id="total-area" hidden><h3 style="margin-top:1.25rem">Total</h3><table class="figures" aria-label="Total volume"><tbody id="total"></tbody></table><div class="actions"><button type="button" class="btn" id="clear">Clear all</button></div></div></section>
+<section class="panel" aria-labelledby="bag-title"><h3 id="bag-title">How many bags?</h3>
+<div class="fields"><div class="field"><label for="bag">Bag size</label><input id="bag" type="number" inputmode="decimal" min="0" step="any" value="2"></div>
 <div class="field"><label for="bag-unit">Size is in</label><select id="bag-unit"><option value="ft3">Cubic feet</option><option value="l">Liters</option></select></div>
+<div class="field"><label for="price">Price per bag</label><input id="price" type="number" inputmode="decimal" min="0" step="any" placeholder="Optional"></div></div>
+<p class="answer" id="bags" aria-live="polite"></p><p class="quiet" id="bags-note"></p></section>
 </div>
-<div class="fields"><div class="field"><label for="price">Price per bag (optional)</label><input id="price" type="number" inputmode="decimal" min="0" step="any"></div></div>
-<p class="answer" id="bags" aria-live="polite"></p>
-<p class="quiet" id="bags-note"></p>
 </section>
-</div>
 
 <section class="block" id="converter">
 <h2>Volume converter</h2>
-<p>Already know the volume? Switch it to another unit here.</p>
-<div class="panel">
-<div class="fields"><div class="field"><label for="amount">Amount</label><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1"></div></div>
-<div class="fields"><div class="field"><label for="from">From</label><select id="from"></select></div><div class="field"><label for="to">To</label><select id="to"></select></div></div>
-<p class="answer" id="converted" aria-live="polite"></p>
-<div class="actions" style="margin-bottom:0"><button type="button" id="swap">Swap units</button></div>
-</div>
+<p class="lead">Already know the volume? Switch it to another unit here.</p>
+<div class="panel"><div class="fields"><div class="field"><label for="amount">Amount</label><input id="amount" type="number" inputmode="decimal" min="0" step="any" value="1"></div>
+<div class="field"><label for="from">From</label><select id="from"></select></div><div class="field"><label for="to">To</label><select id="to"></select></div><button type="button" class="btn" id="swap">Swap units</button></div>
+<p class="answer" id="converted" aria-live="polite"></p></div>
 </section>
 
-<section class="block" id="how">
-<h2>How to use the calculator</h2>
-<ol>
-<li>Choose the shape closest to what you're measuring.</li>
-<li>Pick your unit and enter each measurement in that same unit. If depth is in inches and the rest is in feet, divide the inches by 12 first.</li>
-<li>Add 5% or 10% extra if you're buying soil, gravel or concrete.</li>
-<li>Read the result in the unit you'll buy in, or add it to your total and measure the next part.</li>
-</ol>
+<section class="block">
+<h2>What volume tells you</h2>
+<p class="lead">Volume is the amount of space something fills, or the amount it can hold. Area covers a flat surface, and weight is how heavy a thing is. Volume adds the third direction: depth or height. That's the number you need when you're filling, pouring, packing or storing.</p>
+<p class="lead" style="margin-bottom:0">A volume calculator saves you the multiplication. You choose the shape, enter what you measured, and it applies the right formula. The steps are always shown, so you can see where the answer came from.</p>
 </section>
 
 <section class="block" id="formulas">
-<h2>Volume formulas</h2>
-<p>These are the formulas the calculator uses. A small ² means a number times itself, and ³ means it's multiplied three times.</p>
-<div class="panel scroll"><table><thead><tr><th scope="col">Shape</th><th scope="col">Formula</th></tr></thead><tbody>
-<tr><th scope="row">Cube</th><td>side³</td></tr>
-<tr><th scope="row">Box</th><td>length × width × height</td></tr>
-<tr><th scope="row">Cylinder</th><td>π × radius² × height</td></tr>
-<tr><th scope="row">Sphere</th><td>4/3 × π × radius³</td></tr>
-<tr><th scope="row">Cone</th><td>1/3 × π × radius² × height</td></tr>
-<tr><th scope="row">Pyramid</th><td>1/3 × base length × base width × height</td></tr>
-<tr><th scope="row">Hemisphere</th><td>2/3 × π × radius³</td></tr>
-<tr><th scope="row">Capsule</th><td>π × radius² × straight length + 4/3 × π × radius³</td></tr>
-<tr><th scope="row">Triangular prism</th><td>1/2 × triangle base × triangle height × length</td></tr>
-<tr><th scope="row">Tube or pipe</th><td>π × (outer radius² − inner radius²) × length</td></tr>
+<h2>Volume formulas, with real examples</h2>
+<p class="lead">Nearly everything you'll measure is close to one of these six shapes. Choose "Try this example" to load the numbers into the calculator.</p>
+<div class="shape-cards">
+<article><img class="pic" src="images/garden.webp" alt="Wooden raised garden bed filled with soil and young plants" width="960" height="640" loading="lazy"><h3>Box</h3><p class="formula">length × width × height</p><p>Most things you measure at home are boxes: raised beds, rooms, drawers. A bed 6 ft long, 3 ft wide and 1 ft deep takes 18 cubic feet of soil.</p><button type="button" class="linkish" data-try='{"shape": "box", "length": "6", "width": "3", "height": "1"}'>Try this example</button></article>
+<article><img class="pic" src="images/boxes.webp" alt="Stack of cardboard moving boxes in different sizes" width="960" height="640" loading="lazy"><h3>Cube</h3><p class="formula">side × side × side</p><p>A cube is a box with equal sides, so you measure once. A moving box that is 1.5 ft on every side holds about 3.38 cubic feet.</p><button type="button" class="linkish" data-try='{"shape": "cube", "side": "1.5"}'>Try this example</button></article>
+<article><img class="pic" src="images/barrel.webp" alt="Orange rain barrel with a tap, standing beside a bucket of water" width="960" height="640" loading="lazy"><h3>Cylinder</h3><p class="formula">π × radius² × height</p><p>Use this for barrels, pipes, post holes and pots. A straight-sided barrel with a 1.5 ft radius and 4 ft height holds about 28.27 cubic feet.</p><button type="button" class="linkish" data-try='{"shape": "cylinder", "r": "1.5", "height": "4"}'>Try this example</button></article>
+<article><img class="pic" src="images/balls.webp" alt="Basketball surrounded by smaller balls of different sizes" width="960" height="640" loading="lazy"><h3>Sphere</h3><p class="formula">4/3 × π × radius³</p><p>Balls need only a radius. Doubling it makes the volume eight times bigger. A ball with a 6 in radius is about 904.78 cubic inches.</p><button type="button" class="linkish" data-try='{"shape": "sphere", "r": "6in"}'>Try this example</button></article>
+<article><img class="pic" src="images/gravel.webp" alt="Cone-shaped pile of gravel next to a full bucket" width="960" height="640" loading="lazy"><h3>Cone</h3><p class="formula">1/3 × π × radius² × height</p><p>Loose sand and gravel settle into a cone. A pile with a 2 ft radius and 3 ft height is about 12.57 cubic feet.</p><button type="button" class="linkish" data-try='{"shape": "cone", "r": "2", "height": "3"}'>Try this example</button></article>
+<article><img class="pic" src="images/tent.webp" alt="Orange pyramid tent with its door open, near small trees" width="960" height="640" loading="lazy"><h3>Pyramid</h3><p class="formula">1/3 × base length × base width × height</p><p>Pyramid tents and some roofs fit here. A tent with a 7 by 7 ft floor and a 5 ft peak has about 81.67 cubic feet inside.</p><button type="button" class="linkish" data-try='{"shape": "pyramid", "length": "7", "width": "7", "height": "5"}'>Try this example</button></article>
+</div>
+<h3 style="margin-top:3rem">Four more shapes</h3>
+<div class="scroll"><table class="list"><thead><tr><th scope="col">Shape</th><th scope="col">Formula</th><th scope="col">Good for</th></tr></thead><tbody>
+<tr><th scope="row">Hemisphere</th><td>2/3 × π × radius³</td><td>Domes and bowls</td></tr><tr><th scope="row">Capsule</th><td>π × radius² × straight length + 4/3 × π × radius³</td><td>Propane tanks and pills</td></tr><tr><th scope="row">Triangular prism</th><td>1/2 × triangle base × triangle height × length</td><td>Attics and ramps</td></tr><tr><th scope="row">Tube or pipe</th><td>π × (outer radius² − inner radius²) × length</td><td>The material in a pipe wall</td></tr>
 </tbody></table></div>
-<p style="margin-top:1rem">For worked examples and measuring tips, read the <a href="volume-calculator-guide.html">full guide to volume</a>.</p>
+</section>
+
+<section class="block uses">
+<h2>Using it for everyday projects</h2>
+<p class="lead">Four common jobs, with the measurements you need for each.</p>
+<article><img class="pic" src="images/slab.webp" alt="Concrete slab inside a wooden frame, with bags of cement beside it" width="960" height="640" loading="lazy"><div><h3>Pouring a concrete slab</h3><p>Measure the length and width of the frame, then the thickness. A 10 by 10 ft slab that is 4 in thick needs about 33.33 cubic feet, or 1.23 cubic yards.</p><p>Add 10% extra. Running out halfway through a pour is much worse than having a little left over.</p><button type="button" class="linkish" data-try='{"shape": "box", "length": "10", "width": "10", "height": "4in"}'>Try this example</button></div></article>
+<article><img class="pic" src="images/tank.webp" alt="Glass fish tank with orange fish, gravel and water plants" width="960" height="640" loading="lazy"><div><h3>Setting up a fish tank</h3><p>Measure the inside of the glass, and use the water level as the height. A tank 4 ft long, 1.5 ft wide and 2 ft deep holds about 89.77 US gallons.</p><p>Gravel, rocks and plants take up space too, so the real amount of water will be a bit lower. Keep that in mind when you dose treatments.</p><button type="button" class="linkish" data-try='{"shape": "box", "length": "4", "width": "1.5", "height": "2"}'>Try this example</button></div></article>
+<article><img class="pic" src="images/pool.webp" alt="Round above-ground pool with a ladder and an orange swim ring" width="960" height="640" loading="lazy"><div><h3>Filling a round pool</h3><p>Measure straight across the pool and halve it to get the radius. Use the depth of the water, not the height of the wall. A pool 12 ft across with 4 ft of water holds about 3,384 US gallons.</p><p>If the floor slopes evenly, use the average of the shallow and deep ends.</p><button type="button" class="linkish" data-try='{"shape": "cylinder", "r": "6", "height": "4"}'>Try this example</button></div></article>
+<article><img class="pic" src="images/lshape.webp" alt="L-shaped area split into an orange box and a cream box, with a tape measure" width="960" height="640" loading="lazy"><div><h3>Measuring an L-shaped space</h3><p>Split it into two boxes. One part might be 8 by 4 ft and the other 4 by 4 ft. At 6 in deep, that's 16 plus 8, or 24 cubic feet.</p><p>Work out the first box and press "Add to total", then do the second. Be careful not to count the corner twice.</p><button type="button" class="linkish" data-try='{"shape": "box", "length": "8", "width": "4", "height": "6in"}'>Start with the first box</button></div></article>
+</section>
+
+<section class="block">
+<h2>Mistakes worth avoiding</h2>
+<dl class="mistakes"><div><dt>Mixing units by accident</dt><dd>Depth is often in inches when everything else is in feet. Set the unit beside each number and the calculator converts it for you.</dd></div><div><dt>Using the diameter as the radius</dt><dd>This makes a cylinder four times too big. If you measured straight across, choose Diameter under "I measured the".</dd></div><div><dt>Forgetting the depth</dt><dd>Length times width only gives you the surface. You need a depth or thickness before you can order soil or concrete.</dd></div><div><dt>Ordering the exact amount</dt><dd>Some material spills and some settles. Add 5% or 10% extra for soil, gravel and concrete.</dd></div></dl>
 </section>
 
 <section class="block faq" id="faq">
 <h2>Common questions</h2>
+<details><summary>Is the volume calculator accurate?</summary><p>Yes, as long as your measurements are right and you pick the correct shape. It uses the full value of π and exact unit conversions, then rounds the result for display.</p></details>
+<details><summary>Can I mix feet and inches?</summary><p>Yes. Every measurement has its own unit, so you can enter 6 ft for the length and 4 in for the depth. The answer uses the unit of the first measurement.</p></details>
 <details><summary>Can I type in a diameter instead of a radius?</summary><p>Yes. Choose a round shape, then set "I measured the" to Diameter. The calculator halves it for you and shows that step.</p></details>
-<details><summary>How do I work out an L-shaped area?</summary><p>Split it into two boxes. Calculate the first, press "Add to total", then do the same for the second. Your combined volume appears under "Add up several shapes".</p></details>
-<details><summary>How do I find the volume of a round pool?</summary><p>Choose Cylinder, then enter the diameter and the water depth. If the floor slopes evenly, use the average of the shallowest and deepest points as the depth.</p></details>
-<details><summary>How much extra should I order?</summary><p>5–10% is a common allowance for soil, gravel and concrete. Pick it under "Extra for waste" and it is added to every result.</p></details>
-<details><summary>What is the difference between US and UK gallons?</summary><p>A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters. The calculator shows both, so check which one your product uses.</p></details>
-<details><summary>Why is my answer slightly different from one I did by hand?</summary><p>The calculator uses the full value of π. If you used 3.14, your answer will be a tiny bit smaller for round shapes.</p></details>
+<details><summary>What is the difference between cubic feet and cubic yards?</summary><p>One cubic yard is 27 cubic feet. Bags are usually sold in cubic feet, and bulk deliveries in cubic yards.</p></details>
+<details><summary>How many liters are in a cubic meter?</summary><p>Exactly 1,000. One cubic foot is about 28.3 liters.</p></details>
+<details><summary>What is the difference between US and UK gallons?</summary><p>A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters. Check which one your product uses.</p></details>
+<p style="margin-top:1.5rem">Want more detail on measuring? Read the <a href="volume-calculator-guide.html">full guide to volume</a>.</p>
 </section>
+</div>
 </main>
 <footer class="site-foot"><div class="wrap">
+<a class="logo" href="index.html"><img src="favicon.svg" alt="" width="46" height="42"><span>Volume<span>Calc</span></span></a>
 <p>Results are rounded for display. Check important orders with your supplier before you buy.</p>
 <nav aria-label="Footer"><a href="index.html">Calculator</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
 </div></footer>
+<script>
+(() => {
+  const button = document.querySelector('.menu'), nav = document.getElementById('nav');
+  const set = open => { nav.classList.toggle('open', open); button.setAttribute('aria-expanded', open); };
+  button.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.addEventListener('click', () => set(false));
+})();
+</script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# Volume Calculator
+# VolumeCalc
 
 Free Volume Calculator for common shapes, with results in ft³, m³, liters and gallons.
 
@@ -12,6 +12,8 @@ To use it offline, download this repository and open `index.html` in your browse
 
 - `index.html`: the calculator page
 - `calculator.js` and `style.css`: the calculator logic and the site design
+- `images/`: pictures made for this site
+- `fonts/`: Figtree and Source Serif 4, under the SIL Open Font License
 - `volume-calculator-guide.html`: the guide as a web page
 
 ## Guide

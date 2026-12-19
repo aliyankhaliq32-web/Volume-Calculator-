@@ -42,19 +42,22 @@ const SHAPES = {
     svg: `<path class="s" d="M85 45v85a55 18 0 0 0 110 0V45"/><ellipse class="s" cx="140" cy="45" rx="55" ry="18"/><ellipse class="s hole" cx="140" cy="45" rx="30" ry="9"/><path class="m" d="M140 45h55M140 45h-30M85 45v85"/><text x="190" y="19">outer</text><text x="104" y="19">inner</text><text x="54" y="94">length</text>` }
 };
 const START = { side: '2', length: '6', width: '3', height: '1', r: '2', R: '3', straight: '4', base: '4', tri: '3' };
-let values = { ...START }, items = [], latest = null;
+const SYMBOL = { ft3: 'ft³', yd3: 'yd³', in3: 'in³', m3: 'm³', cm3: 'cm³', l: 'L', usgal: 'gal', ukgal: 'gal' };
+let values = { ...START }, units = {}, items = [], latest = null;
+const unitOf = k => units[k] || 'ft';
+const tidy = n => +n.toPrecision(6);
 
 function fmt(n) {
   const a = Math.abs(n);
   if (a >= 1e15 || (a && a < 1e-9)) return n.toExponential(3);
   return n.toLocaleString('en-US', a >= 1 ? { maximumFractionDigits: 2 } : { maximumSignificantDigits: 4 });
 }
-const rows = (m3, keys) => keys.map(k => `<tr><th scope="row">${VOLUMES[k][0]}</th><td>${m3 === null ? '–' : fmt(m3 / VOLUMES[k][1])}</td></tr>`).join('');
+const rows = (m3, keys) => keys.map(k => `<tr><th scope="row">${VOLUMES[k][0]}</th><td>${m3 === null ? '–' : fmt(m3 / VOLUMES[k][1]) + ' ' + SYMBOL[k]}</td></tr>`).join('');
 const shape = () => SHAPES[document.querySelector('[name=shape]:checked').value];
 const positive = el => Number.isFinite(el.valueAsNumber) && el.valueAsNumber > 0;
 
 $('shapes').innerHTML = Object.entries(SHAPES).map(([id, s]) =>
-  `<label><input type="radio" name="shape" value="${id}"${id === 'box' ? ' checked' : ''}><svg viewBox="40 0 200 160" aria-hidden="true">${s.svg}</svg>${s.name}</label>`).join('');
+  `<label><input type="radio" name="shape" value="${id}"${id === 'box' ? ' checked' : ''}><svg viewBox="30 0 220 160" aria-hidden="true">${s.svg}</svg>${s.name}</label>`).join('');
 
 function buildInputs() {
   const s = shape(), fields = {};
@@ -65,50 +68,57 @@ function buildInputs() {
   Object.assign(fields, s.fields);
   $('round-field').hidden = !s.round;
   $('inputs').innerHTML = Object.entries(fields).map(([k, label]) =>
-    `<div class="field"><label for="in-${k}">${label}</label><input id="in-${k}" data-key="${k}" type="number" inputmode="decimal" min="0" step="any" aria-describedby="message"></div>`).join('');
+    `<div class="row"><label for="in-${k}">${label}</label><div class="combo"><input id="in-${k}" data-key="${k}" type="number" inputmode="decimal" min="0" step="any" aria-describedby="message"><select id="unit-${k}" data-unit="${k}" aria-label="Unit for ${label.toLowerCase()}">${Object.keys(METERS).map(u => `<option${u === unitOf(k) ? ' selected' : ''}>${u}</option>`).join('')}</select></div></div>`).join('');
   for (const el of $('inputs').querySelectorAll('input')) el.value = values[el.dataset.key];
-  $('drawing').innerHTML = s.svg;
-  $('drawing').setAttribute('aria-label', `${s.name} with its measurements marked`);
+  const svg = $('drawing');
+  svg.innerHTML = s.svg;
+  svg.setAttribute('aria-label', `${s.name} with its measurements marked`);
+  for (const label of svg.querySelectorAll('text')) { // tinted tag behind each label
+    const b = label.getBBox(), tag = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+    for (const [k, v] of Object.entries({ x: b.x - 7, y: b.y - 2, width: b.width + 14, height: b.height + 4, rx: 9 })) tag.setAttribute(k, v);
+    svg.querySelector('.m').before(tag);
+  }
 }
 
 function update() {
-  const s = shape(), unit = $('unit').value, v = {}, parts = [];
+  const s = shape(), fields = [...$('inputs').querySelectorAll('input')], v = {}, parts = [], steps = [`Volume = ${s.formula}`];
+  const unit = unitOf(fields[0].dataset.key); // the answer uses the first field's unit
   let bad = '';
-  for (const el of $('inputs').querySelectorAll('input')) {
-    const ok = positive(el);
+  for (const el of fields) {
+    const k = el.dataset.key, label = el.labels[0].textContent, own = unitOf(k), ok = positive(el);
     el.setAttribute('aria-invalid', !ok);
-    if (!ok && !bad) bad = `Enter a number above zero for ${el.labels[0].textContent.toLowerCase()}.`;
-    v[el.dataset.key] = el.valueAsNumber;
-    parts.push(`${el.labels[0].textContent.toLowerCase()} ${el.valueAsNumber}`);
+    if (!ok && !bad) bad = `Enter a number above zero for ${label.toLowerCase()}.`;
+    v[k] = el.valueAsNumber * (own === unit ? 1 : METERS[own] / METERS[unit]);
+    if (ok && own !== unit) steps.push(`${label}: ${el.valueAsNumber} ${own} = ${tidy(v[k])} ${unit}`);
+    parts.push(`${label.toLowerCase()} ${el.valueAsNumber} ${own}`);
   }
   if (!bad && s.check) bad = s.check(v);
   $('message').textContent = bad;
   $('add').disabled = $('copy').disabled = !!bad;
-  const steps = [`Volume = ${s.formula}`];
   latest = null;
-  $('result-title').textContent = 'Volume';
+  $('result-label').textContent = 'Volume';
   if (!bad) {
     if (s.round && $('round').value === 'diameter') for (const [k, prefix] of Object.entries(s.round)) {
-      steps.push(`${prefix || ''}${prefix ? 'radius' : 'Radius'} = ${v[k]} ÷ 2 = ${v[k] / 2} ${unit}`);
+      steps.push(`${prefix ? `${prefix}radius` : 'Radius'} = ${tidy(v[k])} ÷ 2 = ${tidy(v[k] / 2)} ${unit}`);
       v[k] /= 2;
     }
     const base = s.calc(v), extra = +$('extra').value, total = base * (1 + extra / 100);
-    steps.push(`${s.show(v)} = ${fmt(base)} ${unit}³`);
+    steps.push(`${s.show(Object.fromEntries(Object.entries(v).map(([k, n]) => [k, tidy(n)])))} = ${fmt(base)} ${unit}³`);
     if (extra) {
       steps.push(`Add ${extra}% extra: ${fmt(base)} × ${1 + extra / 100} = ${fmt(total)} ${unit}³`);
-      $('result-title').textContent = `Volume with ${extra}% extra`;
+      $('result-label').textContent = `Volume with ${extra}% extra`;
     }
-    latest = { name: s.name, detail: `${parts.join(', ')} (${unit})${extra ? `, plus ${extra}%` : ''}`, text: `${fmt(total)} ${unit}³`, m3: total * METERS[unit] ** 3 };
-  }
+    latest = { name: s.name, detail: `${parts.join(', ')}${extra ? `, plus ${extra}%` : ''}`, text: `${fmt(total)} ${unit}³`, m3: total * METERS[unit] ** 3 };
+  } else steps.length = 1;
   $('big').textContent = latest ? latest.text : '–';
-  $('table').innerHTML = rows(latest && latest.m3, Object.keys(VOLUMES));
+  $('table').innerHTML = rows(latest && latest.m3, Object.keys(VOLUMES).filter(k => k !== unit + '3'));
   $('steps').innerHTML = steps.map(t => `<li>${t}</li>`).join('');
   updateBags();
 }
 
 function updateItems() {
   $('items').innerHTML = items.map((it, i) =>
-    `<li><span>${it.name}: ${fmt(it.m3 / VOLUMES.ft3[1])} ft³<small>${it.detail}</small></span><button type="button" data-remove="${i}" aria-label="Remove ${it.name}">Remove</button></li>`).join('');
+    `<li><span>${it.name}: ${fmt(it.m3 / VOLUMES.ft3[1])} ft³<small>${it.detail}</small></span><button type="button" class="btn" data-remove="${i}" aria-label="Remove ${it.name}">Remove</button></li>`).join('');
   $('empty').hidden = items.length > 0;
   $('total-area').hidden = !items.length;
   $('total').innerHTML = rows(items.reduce((sum, it) => sum + it.m3, 0), ['ft3', 'yd3', 'm3', 'l', 'usgal']);
@@ -132,13 +142,40 @@ function convert() {
     : 'Enter a number of zero or more.';
 }
 
-$('calc').addEventListener('submit', e => e.preventDefault());
+const showResult = () => $('result').scrollIntoView({ block: 'nearest' });
+$('calc').addEventListener('submit', e => {
+  e.preventDefault();
+  update();
+  const wrong = $('inputs').querySelector('[aria-invalid=true]');
+  if (wrong) wrong.focus(); else if (latest) { showResult(); $('status').textContent = `${latest.name}: ${latest.text}`; }
+});
 $('calc').addEventListener('input', e => {
-  if (e.target.dataset.key) values[e.target.dataset.key] = e.target.value;
+  const { key, unit } = e.target.dataset;
+  $('status').textContent = '';
+  if (key) values[key] = e.target.value;
+  if (unit) {
+    const selects = [...$('inputs').querySelectorAll('select')], old = unitOf(unit);
+    // Changing the first unit carries along any field that still matched it
+    const change = e.target === selects[0] ? selects.filter(el => unitOf(el.dataset.unit) === old) : [e.target];
+    for (const el of change) { units[el.dataset.unit] = e.target.value; el.value = e.target.value; }
+  }
   if (e.target.name === 'shape' || e.target.id === 'round') buildInputs();
   update();
 });
-$('reset-button').addEventListener('click', () => { const id = document.querySelector('[name=shape]:checked'); $('calc').reset(); id.checked = true; values = { ...START }; buildInputs(); update(); });
+$('reset-button').addEventListener('click', () => {
+  const picked = document.querySelector('[name=shape]:checked');
+  $('calc').reset(); picked.checked = true; values = { ...START }; units = {};
+  $('status').textContent = ''; buildInputs(); update();
+});
+for (const b of document.querySelectorAll('[data-try]')) b.addEventListener('click', () => {
+  const { shape: name, ...numbers } = JSON.parse(b.dataset.try);
+  document.querySelector(`[name=shape][value=${name}]`).checked = true;
+  $('round').value = 'radius'; $('extra').value = '0'; units = {};
+  for (const [k, v] of Object.entries(numbers)) { values[k] = String(parseFloat(v)); if (/[a-z]/.test(v)) units[k] = v.replace(/[\d.]/g, ''); }
+  buildInputs(); update();
+  $('calculator').scrollIntoView();
+  $('inputs').querySelector('input').focus({ preventScroll: true });
+});
 $('add').addEventListener('click', () => { if (latest) { items.push(latest); updateItems(); $('status').textContent = `${latest.name} added to your total below.`; } });
 $('copy').addEventListener('click', async () => {
   try {
