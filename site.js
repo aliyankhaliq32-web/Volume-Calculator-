@@ -63,6 +63,11 @@ const SEARCH = [["Cube volume calculator", "Calculator", "index.html?shape=cube#
 ["How Many Liters Are in a Cubic Meter?", "Guide", "volume-calculator-guide.html#how-many-liters-are-in-a-cubic-meter"],
 ["Can I Use a Volume Calculator for Irregular Shapes?", "Guide", "volume-calculator-guide.html#can-i-use-a-volume-calculator-for-irregular-shapes"],
 ["Final Thoughts", "Guide", "volume-calculator-guide.html#final-thoughts"],
+["How Much Soil Do You Need for a Raised Bed?", "Blog", "blog-soil-for-raised-bed.html"],
+["How to Work Out Concrete for a Slab", "Blog", "blog-concrete-for-slab.html"],
+["How Many Gallons Are in a Round Pool?", "Blog", "blog-round-pool-gallons.html"],
+["Blog", "Page", "blog.html"],
+["Author: Aliyan Khaliq", "Page", "author.html"],
 ["About VolumeCalc", "Page", "about.html"],
 ["Contact", "Page", "contact.html"],
 ["Privacy", "Page", "privacy.html"]]; // [title, where it is, link]
