@@ -1,0 +1,128 @@
+const SEARCH = [["Cube volume calculator", "Calculator", "index.html?shape=cube#calculator"],
+["Box volume calculator", "Calculator", "index.html?shape=box#calculator"],
+["Cylinder volume calculator", "Calculator", "index.html?shape=cylinder#calculator"],
+["Sphere volume calculator", "Calculator", "index.html?shape=sphere#calculator"],
+["Cone volume calculator", "Calculator", "index.html?shape=cone#calculator"],
+["Pyramid volume calculator", "Calculator", "index.html?shape=pyramid#calculator"],
+["Hemisphere volume calculator", "Calculator", "index.html?shape=hemisphere#calculator"],
+["Capsule volume calculator", "Calculator", "index.html?shape=capsule#calculator"],
+["Triangular prism volume calculator", "Calculator", "index.html?shape=prism#calculator"],
+["Tube or pipe volume calculator", "Calculator", "index.html?shape=tube#calculator"],
+["Add up several shapes", "Home page", "index.html#plan"],
+["How many bags? Soil, gravel and concrete", "Home page", "index.html#plan"],
+["Unit converter: feet, yards, meters, liters, gallons", "Home page", "index.html#converter"],
+["Volume formulas", "Home page", "index.html#formulas"],
+["How to use the calculator", "Home page", "index.html#how"],
+["How to measure properly", "Home page", "index.html#measure"],
+["Working out volume by hand", "Home page", "index.html#by-hand"],
+["Garden bed soil table", "Home page", "index.html#tables"],
+["Concrete slab table", "Home page", "index.html#tables"],
+["Round pool gallons table", "Home page", "index.html#tables"],
+["Unit conversion table", "Home page", "index.html#tables"],
+["Volume, area, capacity and weight", "Home page", "index.html#differences"],
+["Why materials settle", "Home page", "index.html#settling"],
+["Is the volume calculator accurate?", "FAQ", "index.html#q1"],
+["Can I mix feet and inches?", "FAQ", "index.html#q2"],
+["Can I type in a diameter instead of a radius?", "FAQ", "index.html#q3"],
+["What is the difference between cubic feet and cubic yards?", "FAQ", "index.html#q4"],
+["How many liters are in a cubic meter?", "FAQ", "index.html#q5"],
+["What is the difference between US and UK gallons?", "FAQ", "index.html#q6"],
+["How do I work out how many bags of soil I need?", "FAQ", "index.html#q7"],
+["How do I convert cubic inches to cubic feet?", "FAQ", "index.html#q8"],
+["How do I find the volume of a room?", "FAQ", "index.html#q9"],
+["How can I measure an object with an odd shape?", "FAQ", "index.html#q10"],
+["What does the straight length of a capsule mean?", "FAQ", "index.html#q11"],
+["Does the calculator save my numbers?", "FAQ", "index.html#q12"],
+["Why Understanding Volume Matters", "Guide", "volume-calculator-guide.html#why-understanding-volume-matters"],
+["What Is a Volume Calculator?", "Guide", "volume-calculator-guide.html#what-is-a-volume-calculator"],
+["How Does a Volume Calculator Work?", "Guide", "volume-calculator-guide.html#how-does-a-volume-calculator-work"],
+["Common Shapes and Their Volume Formulas", "Guide", "volume-calculator-guide.html#common-shapes-and-their-volume-formulas"],
+["Cube", "Guide", "volume-calculator-guide.html#cube"],
+["Rectangular Box (Cuboid)", "Guide", "volume-calculator-guide.html#rectangular-box-cuboid"],
+["Cylinder", "Guide", "volume-calculator-guide.html#cylinder"],
+["Sphere", "Guide", "volume-calculator-guide.html#sphere"],
+["Cone", "Guide", "volume-calculator-guide.html#cone"],
+["Pyramid", "Guide", "volume-calculator-guide.html#pyramid"],
+["Which Measurements Do You Need?", "Guide", "volume-calculator-guide.html#which-measurements-do-you-need"],
+["How to Measure Length, Width, and Height", "Guide", "volume-calculator-guide.html#how-to-measure-length-width-and-height"],
+["How to Measure Radius and Diameter", "Guide", "volume-calculator-guide.html#how-to-measure-radius-and-diameter"],
+["Measuring Irregular Shapes", "Guide", "volume-calculator-guide.html#measuring-irregular-shapes"],
+["How to Use a Volume Calculator Correctly", "Guide", "volume-calculator-guide.html#how-to-use-a-volume-calculator-correctly"],
+["Why Knowing Volume Makes Projects Easier", "Guide", "volume-calculator-guide.html#why-knowing-volume-makes-projects-easier"],
+["Common Mistakes When Calculating Volume", "Guide", "volume-calculator-guide.html#common-mistakes-when-calculating-volume"],
+["Mixing Units", "Guide", "volume-calculator-guide.html#mixing-units"],
+["Using Diameter Instead of Radius", "Guide", "volume-calculator-guide.html#using-diameter-instead-of-radius"],
+["Forgetting Depth or Thickness", "Guide", "volume-calculator-guide.html#forgetting-depth-or-thickness"],
+["Choosing the Wrong Shape", "Guide", "volume-calculator-guide.html#choosing-the-wrong-shape"],
+["Confusing Area With Volume", "Guide", "volume-calculator-guide.html#confusing-area-with-volume"],
+["Can Volume Change?", "Guide", "volume-calculator-guide.html#can-volume-change"],
+["Frequently Asked Questions About Volume Calculators", "Guide", "volume-calculator-guide.html#frequently-asked-questions-about-volume-calculators"],
+["Is a Volume Calculator Accurate?", "Guide", "volume-calculator-guide.html#is-a-volume-calculator-accurate"],
+["How Do I Calculate Volume by Hand?", "Guide", "volume-calculator-guide.html#how-do-i-calculate-volume-by-hand"],
+["What Is the Difference Between Cubic Feet and Cubic Yards?", "Guide", "volume-calculator-guide.html#what-is-the-difference-between-cubic-feet-and-cubic-yards"],
+["How Many Liters Are in a Cubic Meter?", "Guide", "volume-calculator-guide.html#how-many-liters-are-in-a-cubic-meter"],
+["Can I Use a Volume Calculator for Irregular Shapes?", "Guide", "volume-calculator-guide.html#can-i-use-a-volume-calculator-for-irregular-shapes"],
+["Final Thoughts", "Guide", "volume-calculator-guide.html#final-thoughts"],
+["About VolumeCalc", "Page", "about.html"],
+["Contact", "Page", "contact.html"],
+["Privacy", "Page", "privacy.html"]]; // [title, where it is, link]
+
+(() => {
+  const root = document.documentElement, $ = s => document.querySelector(s);
+  const menu = $('.menu'), panel = $('#head-panel'), tools = $('.tools');
+  const setMenu = open => { panel.classList.toggle('open', open); menu.setAttribute('aria-expanded', open); };
+  menu.addEventListener('click', () => setMenu(!panel.classList.contains('open')));
+  panel.addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false); tools.open = false; } });
+
+  // Light and dark
+  const toggle = $('.theme');
+  const showTheme = () => toggle.setAttribute('aria-checked', root.dataset.theme === 'dark');
+  toggle.addEventListener('click', () => {
+    root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    showTheme();
+  });
+  showTheme();
+
+  // Search
+  const form = $('.search'), input = $('#search'), list = $('#search-results');
+  const find = () => {
+    const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+    list.hidden = !words.length;
+    list.textContent = '';
+    if (!words.length) return;
+    const score = ([title]) => title.toLowerCase().startsWith(words[0]) ? 0 : 1;
+    const hits = SEARCH.filter(([title, where]) => words.every(w => `${title} ${where}`.toLowerCase().includes(w)))
+      .sort((a, b) => score(a) - score(b)).slice(0, 7);
+    for (const [title, where, link] of hits) {
+      const li = document.createElement('li'), a = document.createElement('a'), small = document.createElement('small');
+      a.href = link; a.textContent = title; small.textContent = where;
+      a.append(small); li.append(a); list.append(li);
+    }
+    if (!hits.length) { const li = document.createElement('li'); li.textContent = 'Nothing found. Try a shape or unit, such as "cone" or "liters".'; list.append(li); }
+  };
+  input.addEventListener('input', find);
+  input.addEventListener('focus', find);
+  form.addEventListener('submit', e => { e.preventDefault(); list.querySelector('a')?.click(); });
+  form.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    const stops = [input, ...list.querySelectorAll('a')], next = stops[stops.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)];
+    if (next) { e.preventDefault(); next.focus(); }
+  });
+  list.addEventListener('click', e => { if (e.target.closest('a')) list.hidden = true; });
+
+  document.addEventListener('click', e => {
+    if (!form.contains(e.target)) list.hidden = true;
+    if (!tools.contains(e.target)) tools.open = false;
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (tools.open) { tools.open = false; tools.querySelector('summary').focus(); }
+    list.hidden = true;
+  });
+
+  // Open a question when a link points to it
+  const openTarget = () => { const el = document.getElementById(location.hash.slice(1)); if (el?.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); } };
+  addEventListener('hashchange', openTarget);
+  openTarget();
+})();

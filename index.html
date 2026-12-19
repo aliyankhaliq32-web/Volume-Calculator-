@@ -14,16 +14,21 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<script src="site.js" defer></script>
 <script src="calculator.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-head"><div class="wrap">
-<a class="logo" href="index.html"><img src="favicon.svg" alt="" width="46" height="42"><span>Volume<span>Calc</span></span></a>
-<button type="button" class="btn menu" aria-expanded="false" aria-controls="nav">Menu</button>
-<nav id="nav" aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="index.html#calculator">Calculator</a><a href="index.html#converter">Converters</a><a href="index.html#formulas">Formulas</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html">About</a></nav>
-<a class="btn main cta" href="index.html#calculator">Get Started <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg></a>
+<a class="logo" href="index.html" aria-label="VolumeCalc home"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee7a1f"/><stop offset="1" stop-color="#b84300"/></linearGradient></defs><rect width="44" height="44" rx="11" fill="url(#lg1)"/><path d="M22 10l10.500 6v12L22 34l-10.500-6V16zM11.500 16L22 22l10.500-6M22 22v12" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/></svg><span><b>VOLUMECALC</b><small>FREE CALCULATOR</small></span></a>
+<div class="head-panel" id="head-panel">
+<nav aria-label="Main"><a href="index.html" aria-current=page>Home</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html">About</a><a href="index.html#faq">FAQ</a><a href="contact.html">Contact</a><details class="tools"><summary>Tools <svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div><a href="index.html#calculator">Volume calculator</a><a href="index.html#plan">Shape total and bags</a><a href="index.html#converter">Unit converter</a><a href="index.html#formulas">Volume formulas</a><a href="index.html#tables">Quick tables</a></div></details></nav>
+<a class="btn main cta" href="index.html#calculator"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10"/></svg>Calculate Volume</a>
+<form class="search" role="search"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20"/></svg><input id="search" type="search" placeholder="Search..." aria-label="Search this site" autocomplete="off"><ul id="search-results" hidden></ul></form>
+</div>
+<button type="button" class="theme" role="switch" aria-checked="false" aria-label="Dark mode"><span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg></span><span><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z"/></svg></span></button>
+<button type="button" class="btn menu" aria-expanded="false" aria-controls="head-panel">Menu</button>
 </div></header>
 <main id="main">
 <div class="top">
@@ -187,34 +192,26 @@
 
 <section class="block faq" id="faq">
 <h2>Common questions</h2>
-<details><summary>Is the volume calculator accurate?</summary><p>Yes, as long as your measurements are right and you pick the correct shape. It uses the full value of π and exact unit conversions, then rounds the result for display.</p></details>
-<details><summary>Can I mix feet and inches?</summary><p>Yes. Every measurement has its own unit, so you can enter 6 ft for the length and 4 in for the depth. The answer uses the unit of the first measurement.</p></details>
-<details><summary>Can I type in a diameter instead of a radius?</summary><p>Yes. Choose a round shape, then set "I measured the" to Diameter. The calculator halves it for you and shows that step.</p></details>
-<details><summary>What is the difference between cubic feet and cubic yards?</summary><p>One cubic yard is 27 cubic feet. Bags are usually sold in cubic feet, and bulk deliveries in cubic yards.</p></details>
-<details><summary>How many liters are in a cubic meter?</summary><p>Exactly 1,000. One cubic foot is about 28.3 liters.</p></details>
-<details><summary>What is the difference between US and UK gallons?</summary><p>A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters. Check which one your product uses.</p></details>
-<details><summary>How do I work out how many bags of soil I need?</summary><p>Find the volume in cubic feet, then divide it by the bag size printed on the pack. Round up to a whole bag. The "How many bags?" tool does this for you and can add up the cost.</p></details>
-<details><summary>How do I convert cubic inches to cubic feet?</summary><p>Divide by 1,728, because a cubic foot is 12 × 12 × 12 inches. For example, 5,184 cubic inches is 3 cubic feet.</p></details>
-<details><summary>How do I find the volume of a room?</summary><p>Multiply the length, width and ceiling height. A 12 by 10 ft room with an 8 ft ceiling is 960 cubic feet. This number is useful when you choose a heater or air purifier.</p></details>
-<details><summary>How can I measure an object with an odd shape?</summary><p>If it is safe to get wet, put it in a container of water and measure how far the level rises. Multiply that rise by the inside length and width of the container.</p></details>
-<details><summary>What does the straight length of a capsule mean?</summary><p>It is the middle section only, without the two rounded ends. If you know the full length, take away the radius twice.</p></details>
-<details><summary>Does the calculator save my numbers?</summary><p>No. Everything happens in your browser, and the numbers are gone when you close or reload the page.</p></details>
+<details id="q1"><summary>Is the volume calculator accurate?</summary><p>Yes, as long as your measurements are right and you pick the correct shape. It uses the full value of π and exact unit conversions, then rounds the result for display.</p></details>
+<details id="q2"><summary>Can I mix feet and inches?</summary><p>Yes. Every measurement has its own unit, so you can enter 6 ft for the length and 4 in for the depth. The answer uses the unit of the first measurement.</p></details>
+<details id="q3"><summary>Can I type in a diameter instead of a radius?</summary><p>Yes. Choose a round shape, then set "I measured the" to Diameter. The calculator halves it for you and shows that step.</p></details>
+<details id="q4"><summary>What is the difference between cubic feet and cubic yards?</summary><p>One cubic yard is 27 cubic feet. Bags are usually sold in cubic feet, and bulk deliveries in cubic yards.</p></details>
+<details id="q5"><summary>How many liters are in a cubic meter?</summary><p>Exactly 1,000. One cubic foot is about 28.3 liters.</p></details>
+<details id="q6"><summary>What is the difference between US and UK gallons?</summary><p>A US gallon is about 3.785 liters, while a UK gallon is about 4.546 liters. Check which one your product uses.</p></details>
+<details id="q7"><summary>How do I work out how many bags of soil I need?</summary><p>Find the volume in cubic feet, then divide it by the bag size printed on the pack. Round up to a whole bag. The "How many bags?" tool does this for you and can add up the cost.</p></details>
+<details id="q8"><summary>How do I convert cubic inches to cubic feet?</summary><p>Divide by 1,728, because a cubic foot is 12 × 12 × 12 inches. For example, 5,184 cubic inches is 3 cubic feet.</p></details>
+<details id="q9"><summary>How do I find the volume of a room?</summary><p>Multiply the length, width and ceiling height. A 12 by 10 ft room with an 8 ft ceiling is 960 cubic feet. This number is useful when you choose a heater or air purifier.</p></details>
+<details id="q10"><summary>How can I measure an object with an odd shape?</summary><p>If it is safe to get wet, put it in a container of water and measure how far the level rises. Multiply that rise by the inside length and width of the container.</p></details>
+<details id="q11"><summary>What does the straight length of a capsule mean?</summary><p>It is the middle section only, without the two rounded ends. If you know the full length, take away the radius twice.</p></details>
+<details id="q12"><summary>Does the calculator save my numbers?</summary><p>No. Everything happens in your browser, and the numbers are gone when you close or reload the page.</p></details>
 <p style="margin-top:1.5rem">Want more detail on measuring? Read the <a href="volume-calculator-guide.html">full guide to volume</a>.</p>
 </section>
 </div>
 </main>
 <footer class="site-foot"><div class="wrap">
-<a class="logo" href="index.html"><img src="favicon.svg" alt="" width="46" height="42"><span>Volume<span>Calc</span></span></a>
+<a class="logo" href="index.html" aria-label="VolumeCalc home"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee7a1f"/><stop offset="1" stop-color="#b84300"/></linearGradient></defs><rect width="44" height="44" rx="11" fill="url(#lg2)"/><path d="M22 10l10.500 6v12L22 34l-10.500-6V16zM11.500 16L22 22l10.500-6M22 22v12" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/></svg><span><b>VOLUMECALC</b><small>FREE CALCULATOR</small></span></a>
 <p>Results are rounded for display. Check important orders with your supplier before you buy.</p>
-<nav aria-label="Footer"><a href="index.html">Calculator</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html">About</a><a href="privacy.html">Privacy</a></nav>
+<nav aria-label="Footer"><a href="index.html">Calculator</a><a href="volume-calculator-guide.html">Guide</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></nav>
 </div></footer>
-<script>
-(() => {
-  const button = document.querySelector('.menu'), nav = document.getElementById('nav');
-  const set = open => { nav.classList.toggle('open', open); button.setAttribute('aria-expanded', open); };
-  button.addEventListener('click', () => set(!nav.classList.contains('open')));
-  nav.addEventListener('click', () => set(false));
-})();
-</script>
 </body>
 </html>

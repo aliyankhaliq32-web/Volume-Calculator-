@@ -193,4 +193,6 @@ $('from').value = 'ft3'; $('to').value = 'l';
 for (const id of ['amount', 'from', 'to']) $(id).addEventListener('input', convert);
 $('swap').addEventListener('click', () => { [$('from').value, $('to').value] = [$('to').value, $('from').value]; convert(); });
 
+const wanted = new URLSearchParams(location.search).get('shape');
+if (Object.hasOwn(SHAPES, wanted || '')) document.querySelector(`[name=shape][value=${wanted}]`).checked = true;
 buildInputs(); update(); updateItems(); convert();
