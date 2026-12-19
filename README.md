@@ -1,8 +1,15 @@
 # Volume Calculator
 
-Free Volume Calculator for any shape, with results in ft³, m³, liters and gallons.
+Free Volume Calculator for common shapes, with results in ft³, m³, liters and gallons.
 
-The calculator itself isn't in this repository yet. For now, you'll find a beginner-friendly guide to working out volume.
+It handles cubes, boxes, cylinders, spheres, cones and pyramids, in metric or imperial units, and shows the working for each result.
+
+## Use it
+
+Download this repository and open `index.html` in your browser. There's nothing to install.
+
+- `index.html`: the calculator
+- `volume-calculator-guide.html`: the guide as a web page
 
 ## Guide
 

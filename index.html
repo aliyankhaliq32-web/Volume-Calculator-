@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volume Calculator: Boxes, Cylinders, Spheres & More</title>
+<meta name="description" content="Free volume calculator for six common shapes. Enter your measurements and get cubic feet, cubic meters, liters and gallons, with the working shown.">
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #eef1f0; --panel: #ffffff; --ink: #18211f; --muted: #55635f;
+  --line: #c3ccc9; --field: #ffffff; --tape: #f5c518; --tape-ink: #1d1a08;
+  --focus: #0b6b57; --error: #a82a1c; --solid: #dfe7e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #121816; --panel: #1b2321; --ink: #e9efed; --muted: #a3b1ad;
+    --line: #3b4844; --field: #131a18; --focus: #62cfb5; --error: #ff9c8d; --solid: #293431;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 1rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main, footer { max-width: 60rem; margin: 0 auto; padding: 0 1rem; }
+h1 { font-size: clamp(1.9rem, 5vw, 2.7rem); line-height: 1.1; letter-spacing: -.02em; margin: 2.5rem 0 .5rem; }
+.intro { color: var(--muted); max-width: 38rem; margin: 0 0 1.5rem; }
+h2 { font-size: 1.1rem; margin: 0 0 .75rem; }
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend, .field label { font-weight: 600; padding: 0; }
+.shapes { display: grid; grid-template-columns: repeat(6, 1fr); gap: .5rem; margin: .5rem 0 1rem; }
+.shapes label { position: relative; display: grid; place-items: center; min-height: 3rem; padding: .25rem; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
+.shapes input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.shapes label:has(:checked) { background: var(--tape); border-color: var(--tape); color: var(--tape-ink); font-weight: 600; }
+.shapes label:has(:focus-visible), input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.work { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.work > * { padding: 1.5rem; min-width: 0; }
+.result { border-left: 1px solid var(--line); }
+#drawing { display: block; width: 100%; height: 170px; margin-bottom: 1rem; }
+#drawing .s { fill: var(--solid); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+#drawing .h { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
+#drawing .m { fill: none; stroke: var(--focus); stroke-width: 3; }
+#drawing text { fill: var(--ink); font-size: 14px; text-anchor: middle; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.field { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; }
+.field input, .field select { width: 100%; height: 2.75rem; margin-top: .25rem; padding: 0 .7rem; font: inherit; color: var(--ink); background: var(--field); border: 1px solid var(--muted); border-radius: 6px; }
+.field input[aria-invalid=true] { border-color: var(--error); }
+#message { color: var(--error); margin: 1rem 0 0; }
+#message:empty { display: none; }
+.big { font-size: clamp(2rem, 6vw, 2.9rem); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; margin: 0; padding-bottom: .8rem; }
+.tape { height: 14px; margin-bottom: 1.25rem; background: repeating-linear-gradient(90deg, var(--tape-ink) 0 1px, transparent 1px 12px) 0 0/100% 6px no-repeat, var(--tape); }
+table { width: 100%; border-collapse: collapse; margin-bottom: 1.5rem; }
+th, td { padding: .45rem 0; border-bottom: 1px solid var(--line); }
+th { text-align: left; font-weight: 400; color: var(--muted); }
+td { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+#steps { margin: 0; padding-left: 1.3rem; overflow-wrap: anywhere; }
+#steps li { margin-bottom: .35rem; }
+.notes { max-width: 40rem; padding: 2rem 0 1rem; }
+.notes p { margin: 0 0 1rem; }
+a { color: var(--focus); }
+footer { padding-bottom: 2.5rem; color: var(--muted); }
+@media (max-width: 44rem) {
+  h1 { margin-top: 1.5rem; }
+  .shapes { grid-template-columns: repeat(3, 1fr); }
+  .work { grid-template-columns: 1fr; }
+  .work > * { padding: 1.1rem; }
+  .result { border-left: 0; border-top: 1px solid var(--line); }
+  #drawing { height: 140px; }
+}
+</style>
+</head>
+<body>
+<main>
+  <h1>Volume Calculator</h1>
+  <p class="intro">Pick a shape and type in your measurements. You'll get the volume in the units you need, plus the steps behind it.</p>
+
+  <form id="calc" novalidate>
+    <fieldset>
+      <legend>Shape</legend>
+      <div class="shapes" id="shapes"></div>
+    </fieldset>
+    <div class="work">
+      <section aria-labelledby="measure-title">
+        <h2 id="measure-title">Measurements</h2>
+        <svg id="drawing" viewBox="0 0 280 170" role="img"></svg>
+        <div class="fields">
+          <div class="field"><label for="unit">Measured in</label>
+            <select id="unit">
+              <option value="ft">Feet</option><option value="in">Inches</option><option value="yd">Yards</option>
+              <option value="m">Meters</option><option value="cm">Centimeters</option><option value="mm">Millimeters</option>
+            </select></div>
+          <div class="field" id="round-field"><label for="round">I measured the</label>
+            <select id="round"><option value="radius">Radius</option><option value="diameter">Diameter</option></select></div>
+        </div>
+        <div class="fields" id="inputs" style="margin-top:1rem"></div>
+        <div class="fields" style="margin-top:1rem">
+          <div class="field"><label for="extra">Extra for waste</label>
+            <select id="extra"><option value="0">None</option><option value="5">5%</option><option value="10">10%</option></select></div>
+        </div>
+        <p id="message" role="alert"></p>
+      </section>
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">Volume</h2>
+        <p class="big" id="big" aria-live="polite"></p>
+        <div class="tape" aria-hidden="true"></div>
+        <table aria-label="Volume in other units"><tbody id="table"></tbody></table>
+        <h2>How we got there</h2>
+        <ol id="steps"></ol>
+      </section>
+    </div>
+  </form>
+
+  <section class="notes">
+    <h2>Before you measure</h2>
+    <p>Use the same unit for every measurement. If your depth is in inches and the rest is in feet, divide the inches by 12 first.</p>
+    <p>For an odd shape, split it into simple ones, work out each, and add the results. Choose 5% or 10% extra for materials like concrete or soil.</p>
+    <p><a href="volume-calculator-guide.html">Read the full guide to volume</a></p>
+  </section>
+</main>
+<footer>Gallons are US gallons. Results use the full value of π and are rounded for display.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const METERS = { ft: .3048, in: .0254, yd: .9144, m: 1, cm: .01, mm: .001 };
+const OUT = [ // name, cubic meters in one unit
+  ['Cubic feet', .3048 ** 3], ['Cubic yards', .9144 ** 3], ['Cubic meters', 1],
+  ['Liters', .001], ['US gallons', .003785411784]];
+const SHAPES = {
+  cube: { name: 'Cube', fields: { side: 'Side' }, formula: 'side × side × side',
+    calc: v => v.side ** 3, show: v => `${v.side} × ${v.side} × ${v.side}`,
+    svg: `<path class="s" d="M85 55h80v80H85zM85 55l28-28h80l-28 28zM165 55l28-28v80l-28 28z"/><path class="m" d="M85 135h80"/><text x="125" y="156">side</text>` },
+  box: { name: 'Box', fields: { length: 'Length', width: 'Width', height: 'Height or depth' }, formula: 'length × width × height',
+    calc: v => v.length * v.width * v.height, show: v => `${v.length} × ${v.width} × ${v.height}`,
+    svg: `<path class="s" d="M50 70h130v60H50zM50 70l40-35h130l-40 35zM180 70l40-35v60l-40 35z"/><path class="m" d="M50 130h130M180 130l40-35M50 70v60"/><text x="115" y="151">length</text><text x="224" y="126">width</text><text x="23" y="104">height</text>` },
+  cylinder: { name: 'Cylinder', round: true, fields: { height: 'Height' }, formula: 'π × radius² × height',
+    calc: v => Math.PI * v.r ** 2 * v.height, show: v => `π × ${v.r}² × ${v.height}`,
+    svg: `<path class="s" d="M85 40v90a55 18 0 0 0 110 0V40"/><ellipse class="s" cx="140" cy="40" rx="55" ry="18"/><path class="m" d="M140 40h55M85 40v90"/><text x="140" y="15">radius</text><text x="55" y="90">height</text>` },
+  sphere: { name: 'Sphere', round: true, fields: {}, formula: '4/3 × π × radius³',
+    calc: v => 4 / 3 * Math.PI * v.r ** 3, show: v => `4/3 × π × ${v.r}³`,
+    svg: `<circle class="s" cx="140" cy="85" r="68"/><ellipse class="h" cx="140" cy="85" rx="68" ry="20"/><path class="m" d="M140 85h68"/><text x="174" y="80">radius</text>` },
+  cone: { name: 'Cone', round: true, fields: { height: 'Height' }, formula: '1/3 × π × radius² × height',
+    calc: v => Math.PI * v.r ** 2 * v.height / 3, show: v => `1/3 × π × ${v.r}² × ${v.height}`,
+    svg: `<path class="s" d="M140 15L75 125a65 18 0 0 0 130 0z"/><path class="m" d="M140 15v110h65"/><text x="172" y="162">radius</text><text x="166" y="114">height</text>` },
+  pyramid: { name: 'Pyramid', fields: { length: 'Base length', width: 'Base width', height: 'Height' }, formula: '1/3 × base length × base width × height',
+    calc: v => v.length * v.width * v.height / 3, show: v => `1/3 × ${v.length} × ${v.width} × ${v.height}`,
+    svg: `<path class="s" d="M140 15L60 135h110zM140 15l30 120 45-35z"/><path class="m" d="M60 135h110M170 135l45-35M140 15v102"/><text x="115" y="156">length</text><text x="217" y="128">width</text><text x="114" y="112">height</text>` }
+};
+const values = { side: '2', length: '6', width: '3', height: '1', r: '2' };
+
+function fmt(n) {
+  const a = Math.abs(n);
+  if (a >= 1e15 || (a && a < 1e-9)) return n.toExponential(3);
+  return n.toLocaleString('en-US', a >= 1 ? { maximumFractionDigits: 2 } : { maximumSignificantDigits: 4 });
+}
+const current = () => document.querySelector('[name=shape]:checked').value;
+
+$('shapes').innerHTML = Object.entries(SHAPES).map(([id, s]) =>
+  `<label><input type="radio" name="shape" value="${id}"${id === 'box' ? ' checked' : ''}>${s.name}</label>`).join('');
+
+function buildInputs() {
+  const s = SHAPES[current()];
+  const roundName = $('round').value === 'radius' ? 'Radius' : 'Diameter';
+  const fields = s.round ? { r: roundName, ...s.fields } : s.fields;
+  $('round-field').hidden = !s.round;
+  $('round-field').style.display = s.round ? '' : 'none';
+  $('inputs').innerHTML = Object.entries(fields).map(([key, label]) =>
+    `<div class="field"><label for="in-${key}">${label}</label><input id="in-${key}" data-key="${key}" type="number" inputmode="decimal" min="0" step="any" aria-describedby="message"></div>`).join('');
+  for (const el of $('inputs').querySelectorAll('input')) el.value = values[el.dataset.key];
+  $('drawing').innerHTML = s.svg;
+  $('drawing').setAttribute('aria-label', `${s.name} with its measurements marked`);
+}
+
+function update() {
+  const s = SHAPES[current()], unit = $('unit').value, v = {};
+  let bad = '';
+  for (const el of $('inputs').querySelectorAll('input')) {
+    const n = el.valueAsNumber, ok = Number.isFinite(n) && n > 0;
+    el.setAttribute('aria-invalid', !ok);
+    if (!ok && !bad) bad = `Enter a number above zero for ${el.labels[0].textContent.toLowerCase()}.`;
+    v[el.dataset.key] = n;
+  }
+  $('message').textContent = bad;
+  if (bad) {
+    $('big').textContent = '–';
+    $('table').innerHTML = OUT.map(([n]) => `<tr><th scope="row">${n}</th><td>–</td></tr>`).join('');
+    $('steps').innerHTML = `<li>${s.name} volume = ${s.formula}</li>`;
+    return;
+  }
+  const steps = [`${s.name} volume = ${s.formula}`];
+  if (s.round && $('round').value === 'diameter') {
+    steps.push(`Radius = ${v.r} ÷ 2 = ${v.r / 2} ${unit}`);
+    v.r /= 2;
+  }
+  const base = s.calc(v), extra = +$('extra').value, total = base * (1 + extra / 100);
+  steps.push(`${s.show(v)} = ${fmt(base)} ${unit}³`);
+  if (extra) steps.push(`Add ${extra}% extra: ${fmt(base)} × ${1 + extra / 100} = ${fmt(total)} ${unit}³`);
+  const m3 = total * METERS[unit] ** 3;
+  $('result-title').textContent = extra ? `Volume with ${extra}% extra` : 'Volume';
+  $('big').textContent = `${fmt(total)} ${unit}³`;
+  $('table').innerHTML = OUT.map(([n, size]) => `<tr><th scope="row">${n}</th><td>${fmt(m3 / size)}</td></tr>`).join('');
+  $('steps').innerHTML = steps.map(t => `<li>${t}</li>`).join('');
+}
+
+$('calc').addEventListener('submit', e => e.preventDefault());
+$('calc').addEventListener('input', e => {
+  if (e.target.dataset.key) values[e.target.dataset.key] = e.target.value;
+  if (e.target.name === 'shape' || e.target.id === 'round') buildInputs();
+  update();
+});
+buildInputs();
+update();
+</script>
+</body>
+</html>
