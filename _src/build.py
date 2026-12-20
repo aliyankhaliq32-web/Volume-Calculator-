@@ -38,6 +38,9 @@ FOOT=f'''<footer class="site-foot">
 art=open(os.path.join(HERE,'content','guide.html')).read().strip()
 slug=lambda s:re.sub('[^a-z0-9]+','-',html.unescape(s).lower()).strip('-')
 art=re.sub(r'<(h[23])>(.*?)</\1>',lambda m:f'<{m[1]} id="{slug(m[2])}">{m[2]}</{m[1]}>',art)
+CUBE='M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 12l8.500-4.700M12 12v9.500'
+# Tools menu: link, name, what it does, picture and its size. Pictures named h_ are cut-outs, so they are shown whole
+TOOLS=[('index.html#plan','Shape total and bags','Add up shapes and count bags','slab',1000,800),('volume-converter.html','Unit converter','Feet, liters, gallons and more','h_convert',881,717),('volume-formulas.html','Volume formulas','One formula for each shape','h_formulas',1036,618),('quick-tables.html','Quick tables','Beds, slabs, pools and units','h_tables',678,864),('index.html#measure','How to measure','See where the tape goes','h_guide',814,873),('index.html#by-hand','Volume by hand','Follow the sum step by step','garden',1000,800),('index.html#faq','Common questions','Short answers to what people ask','h_about',793,1017)]
 PAGES_CSS='<link rel="stylesheet" href="pages.css">\n'
 def page(fn,title,desc,main,script='',kind=''):
     cur={'index.html':'Home','volume-calculator-guide.html':'Guide','about.html':'About','contact.html':'Contact','author.html':'Author'}.get(fn,'Blog' if fn.startswith('blog') else None)
@@ -45,7 +48,7 @@ def page(fn,title,desc,main,script='',kind=''):
     calcs='<a class="all" href="index.html#calculator">Volume Calculator (all shapes)</a>'+''.join(f'<a href="{shape_url(k)}"{" aria-current=page" if fn==shape_url(k) else ""}>{n} Volume Calculator</a>' for k,n in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular Prism'),('tube','Pipe')])
     nav1=link('index.html','Home')+f'<details class="tools wide"><summary>Calculator {ic("M6 9l6 6 6-6")}</summary><div>{calcs}</div></details>'+link('blog.html','Blog')
     nav2=link('volume-calculator-guide.html','Guide')+link('about.html','About')+link('contact.html','Contact')+link('author.html','Author')
-    tools=''.join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{n}</a>' for h,n in [('index.html#plan','Shape total and bags'),('volume-converter.html','Unit converter'),('volume-formulas.html','Volume formulas'),('quick-tables.html','Quick tables'),('index.html#faq','Common questions')])
+    tools='<div class="mega-grid">'+''.join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}><img src="images/{i}.webp" alt="" width="{w}" height="{v}" loading="lazy"{" class=cut" if i[:2]=="h_" else ""}><span><b>{n}</b><small>{s}</small></span></a>' for h,n,s,i,w,v in TOOLS)+f'</div><p><a class="btn-go" href="index.html#calculator">{ic(CUBE)}Calculate a volume</a></p>'
     url=BASE+('' if fn=='index.html' else fn)
     open(fn,'w').write(f'''<!DOCTYPE html>
 <html lang="en">
@@ -71,7 +74,7 @@ def page(fn,title,desc,main,script='',kind=''):
 <header class="site-head"><div class="wrap">
 <a class="logo" href="index.html" aria-label="VolumeCalc home"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee7a1f"/><stop offset="1" stop-color="#b84300"/></linearGradient></defs><rect width="44" height="44" rx="11" fill="url(#lg1)"/><path d="M22 10l10.500 6v12L22 34l-10.500-6V16zM11.500 16L22 22l10.500-6M22 22v12" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/></svg><span><b>VOLUMECALC</b><small>FREE CALCULATOR</small></span></a>
 <div class="head-panel" id="head-panel">
-<nav aria-label="Main">{nav1}<details class="tools"><summary>Tools {ic('M6 9l6 6 6-6')}</summary><div>{tools}</div></details>{nav2}</nav>
+<nav aria-label="Main">{nav1}<details class="tools mega"><summary>Tools {ic('M6 9l6 6 6-6')}</summary><div>{tools}</div></details>{nav2}</nav>
 <form class="search" role="search">{ic('M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20')}<input id="search" type="search" placeholder="Search..." aria-label="Search this site" autocomplete="off"><ul id="search-results" hidden></ul></form>
 </div>
 <button type="button" class="theme" role="switch" aria-checked="false" aria-label="Dark mode"><span>{ic('M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400')}</span><span>{ic('M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z')}</span></button>
