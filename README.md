@@ -6,7 +6,7 @@ It handles ten shapes in metric or imperial units and shows the working for each
 
 ## Use it
 
-**[Open the Volume Calculator](https://volume-calculator-pi.vercel.app/)**
+**[Open the Volume Calculator](https://www.freevolumecalculator.com/)**
 
 To use it offline, download this repository and open `index.html` in your browser. There's nothing to install.
 

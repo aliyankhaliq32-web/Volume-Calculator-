@@ -1,7 +1,7 @@
 # Builds every page. Run from the project folder: python3 _src/build.py
 import re,json,html,os
 HERE=os.path.dirname(os.path.abspath(__file__))
-BASE='https://volume-calculator-pi.vercel.app/'
+BASE='https://www.freevolumecalculator.com/'
 def ic(d): return f'<svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
 BOLT='M13 2L4.5 13.5H11L10 22l8.5-11.5H12z'; LAYERS='M12 3l9 4.5-9 4.5-9-4.5zM3 12l9 4.5 9-4.5M3 16.5L12 21l9-4.5'; CHECK='M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zM8 12.3l2.8 2.8L16 9.7'
 TARGET='M20.5 10.5A9 9 0 1 1 13.5 3.5M16.5 12A4.5 4.5 0 1 1 12 7.500M12 12l6-6M18 6l.3-3L21 .8M18 6l3-.3L23.2 3'; CUBE='M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10'
@@ -11,7 +11,7 @@ def shape_url(k): return {'prism':'triangular-prism','tube':'pipe'}.get(k,k)+'-v
 CHEV=ic('M9 5l7 7-7 7')
 def foot_links(title,key,links): return f'<nav class="foot-col" aria-labelledby="foot-{key}"><h2 id="foot-{key}">{title}</h2><ul>'+''.join(f'<li><a href="{h}">{CHEV}<span>{n}</span></a></li>' for h,n in links)+'</ul></nav>'
 def social(label,href,vb,d,extra=''): return f'<li><a href="{href}" target="_blank" rel="noopener" aria-label="{label} (opens in a new tab)" title="{label}"><svg viewBox="{vb}" aria-hidden="true"><path d="{d}"{extra}/></svg></a></li>'
-SHARE='https%3A%2F%2Fvolume-calculator-pi.vercel.app%2F'
+SHARE='https%3A%2F%2Fwww.freevolumecalculator.com%2F'
 SOCIAL=(social('Share on Facebook','https://www.facebook.com/sharer/sharer.php?u='+SHARE,'0 0 24 24','M14 8.500h3V4.500h-3c-2.800 0-4.500 1.700-4.500 4.500v2H7v4h2.500V22h4v-7h3l.7-4h-3.700V9.200c0-.4.2-.7.5-.7z')
 +social('Share on X','https://twitter.com/intent/tweet?url='+SHARE+'&amp;text=Free%20volume%20calculator','0 0 24 24','M5 4l14 16M19 4L5 20',' fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"')
 +social('Share on LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+SHARE,'0 0 24 24','M4 9h3.800v11H4zM5.900 3.500a2.100 2.100 0 1 1 0 4.200 2.100 2.100 0 0 1 0-4.200zM10.200 9h3.600v1.600c.6-1 1.800-1.900 3.500-1.900 3.200 0 3.900 2 3.900 4.900V20h-3.800v-5.700c0-1.400-.1-2.700-1.700-2.700s-1.800 1.300-1.800 2.600V20h-3.700z')

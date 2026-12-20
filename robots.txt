@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://volume-calculator-pi.vercel.app/sitemap.xml
+Sitemap: https://www.freevolumecalculator.com/sitemap.xml
