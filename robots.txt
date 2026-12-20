@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://aliyankhaliq32-web.github.io/Volume-Calculator-/sitemap.xml
+Sitemap: https://volume-calculator-pi.vercel.app/sitemap.xml
