@@ -370,4 +370,5 @@ import os
 tpl=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'site.tpl.js')).read()
 open('site.js','w').write(tpl.replace('__INDEX__',json.dumps(idx,ensure_ascii=False,indent=0).replace('[\n','[').replace('\n]',']').replace(',\n"',', "')))
 open('sitemap.xml','w').write(sitemap(['',*[surl(k) for k in ORDER],'volume-converter.html','volume-formulas.html','quick-tables.html','blog.html',*[o[0] for o in posts],'volume-calculator-guide.html','about.html','author.html','contact.html','privacy.html','terms.html']))
+open('sitemap-pages.xml','w').write(open('sitemap.xml').read()) # same list under a second name, for Search Console
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
