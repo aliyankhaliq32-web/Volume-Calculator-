@@ -106,37 +106,7 @@ import math
 FT3=.3048**3; GAL=.003785411784
 def n(x,d=2): return f'{x:,.{d}f}'.rstrip('0').rstrip('.') if d else f'{x:,.0f}'
 def table(head,rows,cap): return '<div class="panel scroll"><table class="list"><caption>'+cap+'</caption><thead><tr>'+''.join(f'<th scope="col">{h}</th>' for h in head)+'</tr></thead><tbody>'+''.join('<tr><th scope="row">'+r[0]+'</th>'+''.join(f'<td>{c}</td>' for c in r[1:])+'</tr>' for r in rows)+'</tbody></table></div>'
-# One 4 x 1.5 x 2 ft tank, drawn once for each kind of measurement
-def tank_art(kind):
-    base='M50 150h144l38-26H88z'; front='M50 78h144v72H50z'; top='M50 78l38-26h144l-38 26z'; side='M194 78l38-26v72l-38 26z'
-    glass=f'<path class="d-back" d="M88 52v72h144M88 124l-38 26"/>'; edge=f'<path class="d-edge" d="{front}{top}M194 150l38-26V52"/>'
-    if kind=='area': return f'<path class="d-fill" d="{base}"/><path class="d-grid" d="M86 150l38-26M122 150l38-26M158 150l38-26M75.300 132.700h144"/>'+f'<path class="d-ghost" d="{front}{top}M194 150l38-26V52M88 52v72"/><path class="d-edge" d="{base}"/><text x="122" y="172">4 ft</text><text x="236" y="147">1.5 ft</text>'
-    if kind=='volume': return f'<path class="d-fill" d="{front}"/><path class="d-light" d="{top}"/><path class="d-deep" d="{side}"/><path class="d-grid" d="M86 150V78l38-26M122 150V78l38-26M158 150V78l38-26M50 114h144l38-26M75.300 60.700h144v72"/>{edge}<text x="122" y="172">4 ft</text><text x="236" y="147">1.5 ft</text><text x="28" y="118">2 ft</text>'
-    water='<path class="d-water" d="M50 88c12-5 24-5 36 0s24 5 36 0 24-5 36 0 24 5 36 0v62H50z"/><path class="d-water2" d="M194 88l38-26v62l-38 26z"/><path class="d-water3" d="M50 88l38-26h144l-38 26c-12 5-24 5-36 0s-24-5-36 0-24 5-36 0-24-5-36 0z"/>'
-    if kind=='capacity': return glass+water+edge+'<path class="d-edge" d="M50 134.500h14M50 119h9M50 103.500h14M50 88h9"/><text x="122" y="172">full to the line</text>'
-    return '<g transform="translate(0 -14)">'+glass+water+edge+'</g><path class="d-light" d="M36 136l20-13h182l-20 13z"/><path class="d-edge" d="M36 136l20-13h182l-20 13z"/><path class="d-scale" d="M44 138h166l12 46a5 5 0 0 1-5 6H37a5 5 0 0 1-5-6z"/><rect class="d-dial" x="86" y="148" width="82" height="30" rx="7"/><text class="d-read" x="127" y="169">340 kg</text>'
-def four_ways():
-    rows=[('area','Area','6 ft²','','The size of a flat surface, in square feet or square meters. You need it for flooring, tiles and turf.','The bottom of the tank shaded: 4 by 1.5 feet'),
-    ('volume','Volume','12 ft³','× 2 ft tall','The space a solid thing fills, in cubic feet or cubic meters. You need it for soil, gravel and concrete.','The whole tank shaded and split into one-foot blocks'),
-    ('capacity','Capacity','340 liters','× 28.3 liters','How much a container can hold, often in liters or gallons. It comes from the inside measurements.','The tank filled with water'),
-    ('weight','Weight','340 kg','× 1 kg a liter','How heavy something is. Two things with the same volume can weigh very different amounts, so you need the density to go from one to the other.','The full tank standing on a scale that reads 340 kg')]
-    return '<div class="ways"><p class="ways-top">Here is one fish tank, measured four ways. It is 4 ft long, 1.5 ft wide and 2 ft tall.</p><dl>'+''.join(f'<div><dt><svg viewBox="0 0 270 195" role="img" aria-label="{alt}">{tank_art(k)}</svg>{name}</dt>'+(f'<dd class="ways-step">{step}</dd>' if step else '')+f'<dd class="ways-num">{num}</dd><dd>{txt}</dd></div>' for k,name,num,step,txt,alt in rows)+'</dl><p class="ways-end">Water makes this easy to picture. One liter of water weighs about 1 kilogram, so a tank holding 340 liters carries about 340 kilograms of water. Check that a shelf, floor or balcony can take the load before you fill anything large.</p></div>'
-FOUR_WAYS=four_ways()
-# Soil grains in a raised bed. Each starts in its loose place and knows how far it moves as it settles
-def settle_art():
-    import random
-    r=random.Random(7); g=''
-    for row in range(7):
-        for c in range(19 if row%2==0 else 18):
-            x=73+c*23+(11.5 if row%2 else 0); y=239-row*18.8
-            lx=x+r.uniform(-3,3); ly=239-row*23+(r.uniform(-2,2) if row else 0); s=r.choice([9,10,11])
-            g+=f'<circle class="g{r.randrange(3)}" cx="{lx:.0f}" cy="{ly:.0f}" r="{s}" style="--x:{x-round(lx):.1f};--y:{y-round(ly):.1f}"/>'
-    rain=''.join(f'<path d="M{x} {y}l-5 14"/>' for x,y in [(84,24),(128,44),(168,20),(392,22),(432,46),(478,26)])
-    return f'''<svg viewBox="0 0 560 290" role="img" aria-label="A raised bed cut open to show the soil. After settling, the soil sits below the edge and below the level it was filled to"><g class="s-rain">{rain}</g>{g}<path class="s-wood" d="M36 104h24v150H36zM500 104h24v150h-24zM36 254h488v14H36z"/><path class="s-line" d="M62 78h436"/><g class="s-gap"><path d="M280 80v30M274 104l6 7 6-7"/></g><text x="280" y="66">where you filled it to</text></svg>'''
-SETTLE=f'''<div class="settle"><figure>{settle_art()}<div class="settle-ctl"><label for="settle-time">Drag to see the soil settle</label><input type="range" id="settle-time" min="0" max="100" value="100" autocomplete="off"><div><span>Day 1</span><span>A few weeks later</span></div></div></figure>
-<div class="settle-text"><h3>The air goes out</h3><p>A fresh load of soil is full of air. Rain, watering and footsteps push that air out, and the level drops over the next few weeks. Gravel does the same when people walk or drive on it.</p>
-<h3>So fill it a little too high</h3><p>That's why a bed filled exactly to the top rarely stays that way. Order a little extra, fill slightly above the edge and keep some back for topping up. For driveways and foundations, ask your supplier whether their figures are for loose or compacted material.</p></div>
-<div class="settle-wet"><svg viewBox="0 0 170 92" aria-hidden="true"><path class="w-warm" d="M16 34h138v36a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14z"/><path class="w-cold" d="M16 50h138v20a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14z"/><rect class="w-tank" x="16" y="14" width="138" height="70" rx="16"/><path class="w-tank" d="M70 14V6h30v8"/><path class="w-up" d="M85 64V41M78 48l7-8 7 8"/></svg><div><h3>Liquids go the other way</h3><p>Liquids change too. Most expand as they warm up, so leave some space at the top of a sealed tank.</p></div></div></div>'''
+exec(open('_src/scenes.py').read())
 # Each block is the right amount, so the row shows how far out the mistake puts you
 BLOCK='<path class="b-t" d="M4 14L20 5l16 9-16 9z"/><path class="b-l" d="M4 14l16 9v18L4 32z"/><path class="b-r" d="M36 14l-16 9v18l16-9z"/>'
 def blocks(i):
@@ -299,7 +269,7 @@ home=f'''<div class="top">
 
 <section class="block faq" id="faq">
 <h2>Common questions</h2>
-{chr(10).join(f'<details id="q{i}"><summary>{q}</summary><p>{a}</p></details>' for i,(q,a) in enumerate(faq,1))}
+{faq_groups()}
 <p style="margin-top:1.5rem">Want more detail on measuring? Read the <a href="volume-calculator-guide.html">full guide to volume</a>.</p>
 </section>
 </div>'''
