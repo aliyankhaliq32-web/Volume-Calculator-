@@ -189,7 +189,6 @@ table { width: 100%; border-collapse: collapse; }
 .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 1.75rem; min-width: 0; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
 .pair > * { min-width: 0; }
-#tables .pair { gap: 2.25rem 1.5rem; }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1rem; align-items: end; }
 .field { min-width: 0; }
 .field label { display: block; margin-bottom: .35rem; }
@@ -273,6 +272,110 @@ div.lead { margin-bottom: .5rem; }
   .ways dl > div + div { border-left: 0; border-top: 1px solid var(--line); }
   .ways dl > div .ways-step, .ways dl > div:nth-child(3) .ways-step { top: 0; left: 1.25rem; transform: translateY(-50%); }
   .ways svg { max-width: 16rem; }
+}
+
+/* Measuring: each drawing stands on one long tape */
+:root { --tape: #f7bf2b; --soft: #fbe3cf; --body: #d9a77f; --body2: #b97f54; --stone: #a9a29c; --dirt: #7a4a27; --pool: #62b8d6; }
+:root[data-theme=dark] { --soft: #3a281c; --body: #94663f; --body2: #734a2b; --stone: #8b847e; --dirt: #a06a3e; --pool: #3590b0; }
+.m-key { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .7rem; margin: 0; font-weight: 600; }
+.m-key svg { width: 4rem; }
+.m-key span { display: flex; align-items: center; gap: .7rem; margin-right: 1.25rem; }
+.t-band { fill: var(--tape); }
+.t-tick, .t-end { fill: none; stroke: #2b1a10; stroke-width: 1.4; }
+.t-end { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; }
+.t-bad { fill: none; stroke: var(--error); stroke-width: 2.5; stroke-dasharray: 7 5; }
+.taped { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.75rem 0; margin: 2rem 0 0; }
+.taped dt { font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.taped dd { margin: .35rem 0 0; padding-right: 2.5rem; }
+.m-art { display: block; margin-bottom: 1.1rem; }
+.m-art svg { display: block; width: 82%; max-width: 20rem; height: auto; }
+.m-art::after { content: ""; display: block; height: 1.6rem; background: linear-gradient(90deg, #2b1a10 2px, #0000 2px) 0 0 / 20% 75% repeat-x, linear-gradient(90deg, #2b1a10b0 1.5px, #0000 1.5px) 0 0 / 4% 40% repeat-x, var(--tape); }
+.m-body { fill: var(--body); }
+.m-dark, .m-shade { fill: var(--body2); }
+.m-soft { fill: var(--soft); }
+.m-line { fill: none; stroke: var(--body2); stroke-width: 7; stroke-linejoin: round; }
+.m-thin { fill: none; stroke: var(--edge); stroke-width: 1.5; stroke-dasharray: 3 4; }
+.m-ring { fill: none; stroke: var(--body); stroke-width: 2; }
+
+/* Working out by hand, on squared paper */
+.hand { --sq: 1.5rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 0 4rem; padding: 2.25rem 2.5rem 0; background: linear-gradient(var(--rule) 1px, #0000 1px) 0 0 / var(--sq) var(--sq), linear-gradient(90deg, var(--rule) 1px, #0000 1px) 0 0 / var(--sq) var(--sq), var(--card); border: 1px solid var(--line); border-radius: 6px; --rule: #f0dfd273; }
+[data-theme=dark] .hand { --rule: #42322a80; }
+.hand p { margin: 0; }
+.hand-job > p { font-size: 1.2rem; font-weight: 600; line-height: 1.45; }
+.hand-job svg { display: block; width: 100%; max-width: 24rem; margin: 1.75rem auto 0; }
+.hand ol { margin: 0; padding: 0; list-style: none; }
+.hand li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr) auto; gap: 0 1.5rem; align-items: center; padding: .7rem 0; }
+.hand li + li { border-top: 1px solid var(--line); }
+.hand li svg { width: 100%; grid-row: 1 / 3; }
+.hand li p { grid-row: 1 / 3; }
+.hand li span { display: block; font-size: 1.3rem; font-weight: 600; white-space: nowrap; }
+.hand li b { grid-row: 1 / 3; grid-column: 3; font: 700 1.6rem/1.2 var(--serif); color: var(--deep); text-align: right; }
+.hand li em { grid-row: 2; grid-column: 3; font-style: normal; color: var(--muted); text-align: right; }
+.hand li:has(em) b { grid-row: 1; align-self: end; }
+.hand li:has(em) em { align-self: start; }
+.hand-end { grid-column: 1 / -1; display: flex; align-items: center; gap: 2rem; margin: 1.5rem -2.5rem 0; padding: 1.5rem 2.5rem; background: var(--tint); border-top: 1px solid var(--line); border-radius: 0 0 5px 5px; }
+.hand-end svg { flex: none; width: 11rem; }
+.hand-end p { max-width: 42rem; margin-bottom: .5rem; }
+.hand text { fill: var(--ink); font-size: 19px; font-weight: 700; text-anchor: middle; }
+.hand .hand-end text { fill: #fff; stroke: #4a2b14; stroke-width: 4; paint-order: stroke; }
+.h-line, .h-dash, .h-bold, .h-dim { fill: none; stroke: var(--ink); stroke-width: 2; }
+.h-dash { stroke-dasharray: 4 4; }
+.h-bold { stroke: var(--deep); stroke-width: 5; }
+.h-dot { fill: var(--ink); }
+.g-bag { fill: var(--raised); }
+.g-soil { fill: var(--dirt); }
+.g-edge { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; }
+
+/* Quick tables: a strip of the material tops each one */
+.quick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 3.5rem; }
+.q { min-width: 0; }
+.q::before { content: ""; display: block; height: 1.75rem; margin-bottom: 1.25rem; border-radius: 4px; }
+.q-soil::before { background: radial-gradient(circle at 30% 40%, #b98050 0 2.5px, #0000 3px) 0 0 / 19px 17px, radial-gradient(circle at 70% 60%, #4b2b14 0 3.5px, #0000 4px) 0 0 / 23px 13px, #7a4a27; }
+.q-slab::before { background: radial-gradient(circle at 30% 40%, #e4dfda 0 2px, #0000 2.5px) 0 0 / 17px 13px, radial-gradient(circle at 70% 60%, #77706a 0 2.5px, #0000 3px) 0 0 / 29px 19px, #a9a29c; }
+.q-pool::before { background: radial-gradient(ellipse at 50% 0, #c3e8f4 0 9px, #0000 9.5px) 0 0 / 30px 14px repeat-x, radial-gradient(ellipse at 50% 100%, #3f9dbd 0 12px, #0000 12.5px) 15px 100% / 30px 14px repeat-x, #62b8d6; }
+.q-unit::before { background: linear-gradient(90deg, #2b1a10 2px, #0000 2px) 0 0 / 60px 75% repeat-x, linear-gradient(90deg, #2b1a10b0 1.5px, #0000 1.5px) 0 0 / 12px 40% repeat-x, var(--tape); }
+.q h3 { margin: 0; font: 700 1.6rem/1.2 var(--serif); }
+.q-scroll { overflow-x: auto; }
+.q caption { padding: .2rem 0 .6rem; text-align: left; color: var(--muted); }
+.q th, .q td { padding: .3rem 1rem .3rem 0; text-align: left; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.q tr > :last-child { padding-right: .75rem; }
+.q:not(.q-unit) td { white-space: nowrap; }
+.q thead th { vertical-align: bottom; line-height: 1.3; padding-bottom: .6rem; border-bottom: 2px solid var(--ink); }
+.q thead svg { display: block; width: 2.6rem; margin-bottom: .3rem; }
+.q tbody th span { display: flex; align-items: center; gap: .9rem; white-space: nowrap; }
+.q tbody th svg { flex: none; width: 2.75rem; height: 2.75rem; }
+.q tbody tr:hover > * { background: var(--tint); }
+.q > p { margin: .8rem 0 0; color: var(--muted); }
+.q-slab td:last-child { font-weight: 700; color: var(--deep); }
+.q-dirt { fill: var(--dirt); }
+.q-stone { fill: var(--stone); }
+.q-pool circle { fill: var(--pool); }
+.q-box { fill: none; stroke: var(--ink); stroke-width: 2.5; }
+@media (max-width: 60rem) {
+  .taped { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hand, .quick { grid-template-columns: minmax(0, 1fr); }
+  .hand-job svg { max-width: 16rem; margin: 1rem auto; }
+}
+@media (max-width: 40rem) {
+  .taped { grid-template-columns: minmax(0, 1fr); gap: 2.25rem 0; }
+  .taped dd { padding-right: 0; }
+  .hand { padding: 1.25rem 1rem 0; }
+  .hand li { grid-template-columns: 4.75rem minmax(0, 1fr); gap: 0 1rem; }
+  .hand li svg { grid-row: 1 / 4; }
+  .hand li p, .hand li b, .hand li em, .hand li:has(em) b { grid-row: auto; grid-column: 2; text-align: left; }
+  .hand li b { font-size: 1.4rem; }
+  .hand-end { flex-direction: column; align-items: flex-start; gap: 1rem; margin: 1rem -1rem 0; padding: 1.25rem 1rem; }
+  .hand-end svg { width: 9rem; }
+  .q th, .q td { padding-right: .6rem; }
+  .q tr > :last-child { padding-right: 0; }
+  .q tbody th span { gap: .5rem; }
+  .q tbody th svg { width: 2rem; height: 2rem; }
+}
+@media (max-width: 22.5rem) {
+  .q { font-size: .95rem; }
+  .q th, .q td { padding-right: .4rem; }
+  .q tbody th svg, .q-slab tbody th svg { width: 1.3rem; height: 1.3rem; }
+  .q tbody th span { gap: .3rem; }
 }
 
 /* Settling soil. --t runs from 0 (just filled) to 1 (settled) */

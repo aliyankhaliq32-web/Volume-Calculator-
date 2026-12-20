@@ -148,10 +148,7 @@ def blocks(i):
 OUT=[('12 times what you need','if you type 4 inches as 4 feet'),('4 times what you need','for a cylinder'),('No volume at all,','only a flat surface'),('5% to 10% short','once it spills and settles')]
 def slips(): return f'<p class="slip-key"><svg viewBox="0 0 40 46" aria-hidden="true">{BLOCK}</svg>One block is the amount you really need. The rest shows what each mistake does to your order.</p><dl class="slips">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd><dd class="slip-out"><span class="slip-row">{blocks(i)}</span><b>{OUT[i][0]}</b> {OUT[i][1]}</dd></div>' for i,(a,b) in enumerate(mist))+'</dl>'
 def defs(items): return '<dl class="mistakes">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in items)+'</dl>'
-soil=table(['Bed size','3 in deep','6 in deep','12 in deep'],[[f'{a} × {b} ft']+[n(a*b*d/12)+' ft³' for d in (3,6,12)] for a,b in [(3,6),(4,4),(4,8),(5,10),(10,10)]],'Soil or mulch needed, in cubic feet')
-conc=table(['Slab size','Cubic feet','Cubic yards','Cubic yards with 10% extra'],[[f'{a} × {b} ft',n(a*b/3),n(a*b/81),n(a*b/81*1.1)] for a,b in [(4,4),(6,8),(10,10),(12,12),(20,20)]],'Concrete for a slab 4 inches thick')
-pool=table(['Pool width','Cubic feet','US gallons','Liters'],[[f'{w} ft',n(v,0),n(v*FT3/GAL,0),n(v*FT3*1000,0)] for w in (10,12,15,18,24) for v in [math.pi*(w/2)**2*4]],'Water in a round pool, filled 4 feet deep')
-conv=table(['Unit','Equals'],[['1 cubic foot','1,728 cubic inches'],['1 cubic foot','about 28.32 liters, or 7.48 US gallons'],['1 cubic yard','27 cubic feet, or about 0.76 cubic meters'],['1 cubic meter','1,000 liters, or about 35.31 cubic feet'],['1 liter','1,000 cubic centimeters'],['1 US gallon','231 cubic inches, or about 3.79 liters'],['1 UK gallon','about 4.55 liters, or 1.2 US gallons']],'Volume units at a glance')
+exec(open('_src/measure.py').read())
 more=f'''<section class="block" id="how">
 <h2>How to use the volume calculator</h2>
 <ol class="lead how"><li><b>Choose a shape.</b> Pick the one closest to what you're measuring. If it's a mix of shapes, do one part at a time.</li>
@@ -164,26 +161,18 @@ more=f'''<section class="block" id="how">
 <section class="block" id="measure">
 <h2>How to measure properly</h2>
 <p class="lead">The formula never gets it wrong, but a tape measure can. These habits prevent most bad answers.</p>
-{defs([('Measure inside for capacity','To find what a tank, planter or box can hold, measure between the inner walls. Outside measurements include the thickness of the material.'),('Measure outside for space','To find out if a box will fit in a car or on a shelf, use its widest outside points, including handles and lids.'),('Find the true diameter','Move the tape across the circle until you get the largest number. That is the diameter, and half of it is the radius.'),('No way to reach across?','Wrap a tape around the outside and divide that length by 3.14. This gives you the diameter of a pipe, post or tree trunk.'),('Average an uneven depth','Measure the depth in four or five places, add the numbers together and divide by how many you took.'),('Measure height straight up','For a cone, pyramid or pile, height goes from the ground to the tip in a straight line. The sloping side is longer and gives too big an answer.')])}
+{MEASURE}
 </section>
 
 <section class="block" id="by-hand">
 <h2>Working out volume by hand</h2>
-<div class="lead"><p>You can do this with a pen and any basic calculator. Say you're filling a round planter that is 20 inches across and 18 inches deep.</p>
-<ol class="how"><li>Halve the width to get the radius: 20 ÷ 2 = 10 inches.</li><li>Multiply the radius by itself: 10 × 10 = 100.</li><li>Multiply by π: 100 × 3.14 = 314 square inches. That's the area of the base.</li><li>Multiply by the depth: 314 × 18 = 5,652 cubic inches.</li><li>Divide by 1,728 to get cubic feet: about 3.27.</li></ol>
-<p>So two bags of 2 cubic feet will fill it, with a little left over. The calculator gives 5,654.87 cubic inches, because it uses a more exact value of π.</p></div>
-{tr('Try this example',shape='cylinder',r='10in',height='18in')}
+{BYHAND}
 </section>
 
 <section class="block" id="tables">
 <h2>Quick tables for common jobs</h2>
-<p class="lead">In a hurry? Find the size closest to yours. These figures are rounded, so use the calculator for your exact measurements.</p>
-<div class="pair">
-<div><h3>Garden beds</h3>{soil}<p class="quiet">Divide by your bag size to get the number of bags.</p></div>
-<div><h3>Concrete slabs</h3>{conc}<p class="quiet">Ready-mix concrete is usually ordered in cubic yards.</p></div>
-<div><h3>Round pools</h3>{pool}<p class="quiet">Half the depth means half the water.</p></div>
-<div><h3>Unit conversions</h3>{conv}<p class="quiet">For any other amount, use the <a href="#converter">converter</a>.</p></div>
-</div>
+<p class="lead">In a hurry? Find the size closest to yours. These figures are rounded, so use the calculator for your exact measurements. The drawings in each table are to scale, and choosing a bed, slab or pool size opens it in the calculator.</p>
+{QUICK}
 </section>
 
 <section class="block" id="differences">
