@@ -104,6 +104,7 @@ def seo(fn,title,desc,main,kind):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 '''
+    if fn=='index.html': head='<meta name="google-site-verification" content="ZwWDeafyAcJpVW4PGAgf9U83nIs0XtJEHpuqiGxh3CQ">\n'+head # Google Search Console; keep this or the site loses its verification
     return link_images(fn,main),head
 def sitemap(pages):
     esc=lambda u:u.replace('&','&amp;')
