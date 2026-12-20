@@ -68,9 +68,9 @@ page('about.html','About VolumeCalc','What VolumeCalc does, how it works out its
 <section class="a-end"><h2>Ready to measure something?</h2><p><a class="btn main" href="index.html">Open the calculator</a><a class="btn" href="author.html">Meet the author</a></p></section></div>''',TOOLS_JS,'about')
 
 # ---------- Contact ----------
-cq=[('My answer looks wrong. What should I check?','Check the units first, then make sure you entered the radius and not the diameter. The steps under the result show every number that was used.'),('Can you add a new shape or unit?','Suggestions are welcome. Tell us what you are measuring and which unit your supplier uses, as that helps the most.'),('Can you work out a project for me?','We can\'t check individual projects. For important jobs, ask your supplier or builder to confirm the amount.'),('Why is my message public?','Messages are handled on GitHub, where anyone can read them. That is why your name and email are left out.')]
+cq=[('My answer looks wrong. What should I check?','Check the units first, then make sure you entered the radius and not the diameter. The steps under the result show every number that was used.'),('Can you add a new shape or unit?','Suggestions are welcome. Tell us what you are measuring and which unit your supplier uses, as that helps the most.'),('Can you work out a project for me?','We can\'t check individual projects. For important jobs, ask your supplier or builder to confirm the amount.'),('Why is my message public?','Messages are handled on GitHub, where anyone can read them. That is why your name and email are left out. To write privately, email '+MAILTO+'.')]
 def fld(i,label,tag,extra=''): return f'<div class="cf"><label for="c-{i}">{label}</label>{tag}<p class="cf-err" id="c-{i}-err"></p></div>'
-page('contact.html','Contact VolumeCalc','Report a problem with the VolumeCalc volume calculator, or suggest a new shape, unit or feature.',f'''<div class="c-split"><div class="c-left"><div>{crumb(('Contact',''))}<h1>Contact</h1><p class="lede">Found a wrong answer, or is there a shape or unit you'd like added? Please get in touch.</p>{art_img('h_contact',852,902)}
+page('contact.html','Contact VolumeCalc','Report a problem with the VolumeCalc volume calculator, or suggest a new shape, unit or feature.',f'''<div class="c-split"><div class="c-left"><div>{crumb(('Contact',''))}<h1>Contact</h1><p class="lede">Found a wrong answer, or is there a shape or unit you'd like added? Please get in touch.</p><p class="c-mail">{ic(NAV['Contact'])}<span><small>Email us</small>{MAILTO}</span></p>{art_img('h_contact',852,902)}
 <h2>What to include</h2><ul class="ticks"><li>The shape you chose</li><li>The measurements and units you entered</li><li>The answer you got, and the answer you expected</li></ul></div></div>
 <div class="c-right"><div><h2>Send a message</h2>
 <form id="contact-form" novalidate>
@@ -81,7 +81,7 @@ page('contact.html','Contact VolumeCalc','Report a problem with the VolumeCalc v
 <button class="btn main" type="submit">Continue to GitHub {ic(ARROW)}</button></form>
 <div class="c-state" id="contact-state" role="status" tabindex="-1" hidden></div>
 <noscript><p><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-/issues/new">Write a message on GitHub</a></p></noscript></div></div></div>
-<div class="wrap"><section class="c-info"><h2>Other ways to find us</h2><dl><div><dt>Report a problem</dt><dd><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-/issues">See all reports on GitHub</a></dd></div><div><dt>Project</dt><dd><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-">VolumeCalc on GitHub</a></dd></div><div><dt>Who runs it</dt><dd><a href="author.html">Aliyan Khaliq</a></dd></div></dl></section>
+<div class="wrap"><section class="c-info"><h2>Other ways to find us</h2><dl><div><dt>Email</dt><dd>{MAILTO}</dd></div><div><dt>Report a problem</dt><dd><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-/issues">See all reports on GitHub</a></dd></div><div><dt>Project</dt><dd><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-">VolumeCalc on GitHub</a></dd></div><div><dt>Who runs it</dt><dd><a href="author.html">Aliyan Khaliq</a></dd></div></dl></section>
 <section class="c-faq faq"><div><h2>Before you write</h2><p>Many questions are already answered in the <a href="index.html#faq">FAQ</a>.</p></div><div>{''.join(f'<details id="cq{x}"><summary>{a}</summary><p>{b}</p></details>' for x,(a,b) in enumerate(cq,1))}</div></section></div>''',TOOLS_JS,'contact')
 
 # ---------- Converter ----------
@@ -162,7 +162,7 @@ for fn,im,alt,ti,de,shp,body in posts:
 # ---------- Author ----------
 au=read('author'); AP=re.findall(r'<p>.*?</p>',au,re.S)
 page('author.html','Author: Aliyan Khaliq | VolumeCalc','Aliyan Khaliq is the person behind VolumeCalc, a free volume calculator for everyday projects.',f'''<header class="u-hero"><div class="wrap">{crumb(('Author',''))}<div class="u-in"><img class="u-pic" src="{AUTHOR_PIC}" alt="Illustrated portrait of {AUTHOR}" width="240" height="240"><div><h1>{AUTHOR}</h1><p class="u-role">{AUTHOR_ROLE}</p><div class="lede">{AP[0]}</div></div></div></div></header>
-<div class="wrap u-body"><section><h2>Why this site exists</h2>{AP[1]}<h2>Get in touch</h2>{AP[2]}</section><section><h2>Articles</h2><ul class="u-list">{''.join(f'<li><a href="{x[0]}"><span>{x[5]} · {x[6]}</span>{x[3]}</a></li>' for x in entries)}</ul></section></div>''',TOOLS_JS,'author')
+<div class="wrap u-body"><section><h2>Why this site exists</h2>{AP[1]}<h2>Get in touch</h2>{AP[2]}<p>You can also email {MAILTO}.</p></section><section><h2>Articles</h2><ul class="u-list">{''.join(f'<li><a href="{x[0]}"><span>{x[5]} · {x[6]}</span>{x[3]}</a></li>' for x in entries)}</ul></section></div>''',TOOLS_JS,'author')
 
 # ---------- Legal ----------
 def legal(fn,title,desc,h1,updated,iso,lead,body,other):

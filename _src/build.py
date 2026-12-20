@@ -16,12 +16,16 @@ SOCIAL=(social('Share on Facebook','https://www.facebook.com/sharer/sharer.php?u
 +social('Share on X','https://twitter.com/intent/tweet?url='+SHARE+'&amp;text=Free%20volume%20calculator','0 0 24 24','M5 4l14 16M19 4L5 20',' fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"')
 +social('Share on LinkedIn','https://www.linkedin.com/sharing/share-offsite/?url='+SHARE,'0 0 24 24','M4 9h3.800v11H4zM5.900 3.500a2.100 2.100 0 1 1 0 4.200 2.100 2.100 0 0 1 0-4.200zM10.200 9h3.600v1.600c.6-1 1.800-1.900 3.500-1.900 3.200 0 3.900 2 3.900 4.900V20h-3.800v-5.700c0-1.400-.1-2.700-1.700-2.700s-1.800 1.300-1.800 2.600V20h-3.700z')
 +social('VolumeCalc on GitHub','https://github.com/aliyankhaliq32-web/Volume-Calculator-','0 0 16 16','M8 0C3.580 0 0 3.580 0 8c0 3.540 2.290 6.530 5.470 7.590.4.070.550-.170.550-.380 0-.190-.010-.820-.010-1.490-2.010.370-2.530-.490-2.690-.940-.090-.230-.480-.940-.820-1.130-.280-.150-.680-.520-.010-.530.630-.010 1.080.580 1.230.820.720 1.210 1.870.870 2.330.660.070-.520.280-.870.510-1.070-1.780-.200-3.640-.890-3.640-3.950 0-.870.310-1.590.820-2.150-.080-.200-.360-1.020.080-2.120 0 0 .670-.210 2.200.820.640-.180 1.320-.270 2-.270.680 0 1.360.090 2 .270 1.530-1.040 2.200-.820 2.200-.820.440 1.100.160 1.920.080 2.120.510.560.820 1.270.820 2.150 0 3.070-1.870 3.750-3.650 3.950.290.250.540.730.540 1.480 0 1.070-.010 1.930-.010 2.200 0 .210.150.460.550.380A8.012 8.012 0 0 0 16 8c0-4.420-3.580-8-8-8z'))
+# Public contact address, shown on the contact and author pages and in the footer
+EMAIL='alexmorgan0060i@gmail.com'
+MAILTO=f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
 FOOT=f'''<footer class="site-foot">
 <svg class="foot-wave" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path class="w-soft" d="M0 70C180 10 360 8 560 52s420 66 600 22 220-58 280-60v136H0z"/><path class="w-base" d="M0 121C200 81 380 77 580 111C780 145 980 157 1170 119C1300 93 1380 79 1440 79V150H0z"/><path class="w-orange" d="M0 104c200-58 380-44 590-8s420 44 600-2 200-44 250-42v30c-60 0-140 14-270 40-190 38-390 26-590-8S200 84 0 124z"/></svg>
 <div class="wrap foot-grid">
 <div class="foot-col foot-brand">
 <a class="logo" href="index.html" aria-label="VolumeCalc home"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee7a1f"/><stop offset="1" stop-color="#b84300"/></linearGradient></defs><rect width="44" height="44" rx="11" fill="url(#lg2)"/><path d="M22 10l10.500 6v12L22 34l-10.500-6V16zM11.500 16L22 22l10.500-6M22 22v12" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/></svg><span><b>VOLUMECALC</b><small>Volume Calculator Online</small></span></a>
 <p>A free and easy-to-use volume calculator. Calculate the volume of cubes, boxes, cylinders, spheres and more.</p>
+<p class="foot-mail">{ic("M3 5.500h18v13H3zM3 6.500l9 7 9-7")}{MAILTO}</p>
 <ul class="social">{SOCIAL}</ul>
 </div>
 {foot_links('Main Pages','pages',[('index.html','Home'),('index.html#calculator','Calculator'),('volume-calculator-guide.html','Guide'),('about.html','About Us'),('contact.html','Contact Us')])}
