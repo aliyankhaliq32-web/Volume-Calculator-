@@ -142,6 +142,10 @@ const SEARCH = [["Cube volume calculator", "Calculator", "cube-volume-calculator
     }
     if (!hits.length) { const li = document.createElement('li'); li.textContent = 'Nothing found. Try a shape or unit, such as "cone" or "liters".'; list.append(li); }
   };
+  // On wide screens the search box opens from its round button
+  const finder = $('.find');
+  const setSearch = open => { form.classList.toggle('open', open); finder.setAttribute('aria-expanded', open); if (open) input.focus(); };
+  finder.addEventListener('click', () => setSearch(!form.classList.contains('open')));
   input.addEventListener('input', find);
   input.addEventListener('focus', find);
   form.addEventListener('submit', e => { e.preventDefault(); list.querySelector('a')?.click(); });
@@ -150,10 +154,10 @@ const SEARCH = [["Cube volume calculator", "Calculator", "cube-volume-calculator
     const stops = [input, ...list.querySelectorAll('a')], next = stops[stops.indexOf(document.activeElement) + (e.key === 'ArrowDown' ? 1 : -1)];
     if (next) { e.preventDefault(); next.focus(); }
   });
-  list.addEventListener('click', e => { if (e.target.closest('a')) list.hidden = true; });
+  list.addEventListener('click', e => { if (e.target.closest('a')) { list.hidden = true; setSearch(false); } });
 
   document.addEventListener('click', e => {
-    if (!form.contains(e.target)) list.hidden = true;
+    if (!form.contains(e.target)) { list.hidden = true; if (!finder.contains(e.target)) setSearch(false); }
     closeMenus(menus.find(m => m.contains(e.target)));
   });
   document.addEventListener('keydown', e => {
@@ -161,6 +165,7 @@ const SEARCH = [["Cube volume calculator", "Calculator", "cube-volume-calculator
     const open = menus.find(m => m.open);
     if (open) { open.open = false; open.querySelector('summary').focus(); }
     list.hidden = true;
+    if (form.classList.contains('open')) { setSearch(false); finder.focus(); }
   });
 
   // Footer email sign-up. Set this to your mailing service's form address to switch it on.

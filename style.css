@@ -92,15 +92,23 @@ h3 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 .5rem; }
 .search ul { right: 0; z-index: 4; width: 22rem; max-width: calc(100vw - 2.5rem); margin: 0; list-style: none; }
 .search li:not(:has(a)) { padding: .55rem .8rem; color: var(--muted); }
 .search small { display: block; font-size: .85rem; font-weight: 400; color: var(--muted); }
-.theme { display: none; flex: none; padding: .2rem; border: 1px solid var(--line); border-radius: 99px; background: var(--peach); cursor: pointer; }
-.js .theme { display: flex; }
-.theme span { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; color: var(--ink); }
-.theme svg { width: 1.2rem; height: 1.2rem; }
-.theme[aria-checked=false] span:first-child, .theme[aria-checked=true] span:last-child { color: #fff; background: var(--grad); }
-.menu { display: none; }
+/* Author box, then round search and dark mode buttons */
+.who { display: flex; align-items: center; gap: .7rem; flex: none; padding: .2rem 1.3rem .2rem .2rem; border-radius: 99px; color: var(--ink); background: var(--tint); line-height: 1.25; text-decoration: none; white-space: nowrap; }
+.who:hover, .who[aria-current] { background: var(--peach); }
+.who img { flex: none; width: 2.6rem; height: 2.6rem; border: 2.5px solid var(--orange); border-radius: 50%; object-fit: cover; }
+.who b, .who small { display: block; }
+.who b { font-size: 1rem; font-weight: 700; }
+.who small { font-size: .875rem; color: var(--muted); }
+.round { display: none; flex: none; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; border-radius: 50%; color: var(--ink); background: var(--tint); cursor: pointer; }
+.round:hover, .round[aria-expanded=true] { color: var(--deep); background: var(--peach); }
+.round svg { display: block; width: 1.4rem; height: 1.4rem; }
+.js .round { display: grid; }
+.theme[aria-checked=false] span:first-child, .theme[aria-checked=true] span:last-child { display: none; }
+.menu, .menu svg { display: none; }
 @media (max-width: 79.99rem) {
   .site-head .wrap { flex-wrap: wrap; justify-content: flex-start; gap: .75rem; padding-top: .75rem; padding-bottom: .75rem; }
   .logo { margin-right: auto; }
+  .js .find { display: none; }
   .js .menu { display: inline-flex; min-height: 2.75rem; padding: 0 1.1rem; }
   .head-panel { order: 5; flex: 1 0 100%; flex-direction: column; align-items: stretch; gap: .75rem; }
   .js .head-panel { display: none; }
@@ -118,16 +126,31 @@ h3 { font-size: 1.3rem; line-height: 1.25; margin: 0 0 .5rem; }
 }
 @media (min-width: 80rem) {
   .site-head { position: sticky; top: 0; }
+  .site-head .wrap { gap: .75rem; }
+  .head-panel nav { margin: 0 auto; }
+  .js .search { display: none; position: absolute; right: 1.25rem; top: calc(100% + .75rem); z-index: 4; width: 25rem; padding: .75rem; background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 14px 34px #3b16003d; }
+  .js .search.open { display: block; }
+  .search > svg { left: 1.65rem; top: 2.125rem; }
+  .search ul { position: static; width: auto; max-width: none; margin-top: .5rem; padding: 0; border: 0; box-shadow: none; }
   html { scroll-padding-top: 5.5rem; }
 }
-@media (max-width: 26rem) {
+@media (max-width: 44rem) {
+  .who { padding: .15rem; }
+  .who span { display: none; }
+  .round { width: 2.75rem; height: 2.75rem; }
+  .js .menu { width: 2.75rem; padding: 0; }
+  .menu span { display: none; }
+  .menu svg { display: block; }
+}
+@media (max-width: 28rem) {
   .logo { gap: .5rem; }
   .logo > svg { width: 2.25rem; height: 2.25rem; }
   .logo b { font-size: 1.05rem; }
   .logo small { font-size: .55rem; }
-  .theme span { width: 1.8rem; height: 1.8rem; }
   .site-head .wrap { gap: .5rem; }
-  .js .menu { padding: 0 .8rem; }
+  .who img { width: 2.35rem; height: 2.35rem; }
+  .round { width: 2.5rem; height: 2.5rem; }
+  .js .menu { width: 2.5rem; min-height: 2.5rem; }
 }
 
 /* Hero */
@@ -678,14 +701,13 @@ nav.foot-col a:hover svg { transform: translateX(3px); }
   .answer-box { padding: .9rem; gap: .8rem; }
   .answer-box > svg { width: 2.6rem; }
 }
-@media (max-width: 22.5rem) {
+@media (max-width: 23rem) {
   .site-head .wrap { padding-left: .75rem; padding-right: .75rem; gap: .4rem; }
   .site-head .logo { gap: .4rem; }
   .site-head .logo > svg { width: 1.9rem; height: 1.9rem; }
   .site-head .logo b { font-size: .9rem; }
   .site-head .logo small { display: none; }
-  .theme span { width: 1.6rem; height: 1.6rem; }
-  .js .menu { padding: 0 .7rem; font-size: .95rem; }
+  .site-head .who img { width: 2.1rem; height: 2.1rem; }
 }
 .article .pic { margin: 1.25rem 0 1.5rem; }
 .card-title { font: 700 1.3rem/1.25 "Figtree", system-ui, sans-serif; letter-spacing: 0; margin: 1rem 0 .35rem; }

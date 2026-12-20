@@ -1,6 +1,4 @@
 # Layouts for every page except the homepage. Runs inside build.py, after shapes.py.
-# Author badge. To use a photo, put a square picture in images/ and change AUTHOR_PIC
-AUTHOR,AUTHOR_ROLE,AUTHOR_PIC='Aliyan Khaliq','Creator of VolumeCalc','images/author.svg'
 BADGE=f'<a class="by" href="author.html" aria-label="Written by {AUTHOR}, {AUTHOR_ROLE}"><img src="{AUTHOR_PIC}" alt="" width="240" height="240"><span><b>{AUTHOR}</b><small>{AUTHOR_ROLE}</small></span></a>'
 read=lambda f:open(os.path.join(HERE,'content',f+'.html')).read().strip()
 LOCK='M7 11V8a5 5 0 0 1 10 0v3M5.500 11h13v9.500h-13z'; MAIL='M3 6h18v12.500H3zM3 6.500l9 7 9-7'; BUG='M12 8v5M12 16.500h.01M12 3l9.500 17h-19z'
