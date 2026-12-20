@@ -6,7 +6,9 @@ SOIL,SLAB,POOL='blog-soil-for-raised-bed.html','blog-concrete-for-slab.html','bl
 calc_url=lambda k:shape_url(k)
 # page: [(text as it appears, with the part to link in brackets, target)]. The build stops if a text is no longer there
 LINKS={
-'index.html':[('boxes: [raised beds]',SOIL),('[another unit]',CONV),('applies the [right formula]',FORMS),('A [10 by 10 ft slab]',SLAB),('A [pool 12 ft across]',POOL),('[Split it into two boxes]',GUIDE+'#measuring-irregular-shapes'),('Find the [size closest to yours]',TABS)],
+'index.html':[('boxes: [raised beds]',SOIL),('[another unit]',CONV),('applies the [right formula]',FORMS),('A [10 by 10 ft slab]',SLAB),('A [pool 12 ft across]',POOL),('[Split it into two boxes]',GUIDE+'#measuring-irregular-shapes'),('Find the [size closest to yours]',TABS),('then [divide it by the bag size]',SOIL),('[Divide by 1,728]',CONV),('[One cubic yard is 27 cubic feet]',CONV),('[Multiply the length, width and ceiling height]',calc_url('box')),('[middle section only]',calc_url('capsule')),('[measure how far the level rises]',GUIDE+'#measuring-irregular-shapes')],
+FORMS:[('Rooms, [garden beds]',SOIL),('barrels, [round pools]',POOL),('[Piles of gravel or sand]',TABS+'#piles'),('[Tanks with rounded ends]',TABS+'#tanks'),('Attics, [ramps]',TABS+'#ramps')],
+TABS:[('get the [number of bags]',SOIL),('[Half the depth]',calc_url('cylinder'))],
 GUIDE:[('[concrete], mulch',SLAB),('gravel, and [soil]',SOIL),('aquariums, [pools]',POOL),('has its own [volume formula]',FORMS),('To go [from cubic feet to cubic yards]',CONV),('[buy the right amount of material]',TABS)],
 SOIL:[('[Multiply the three numbers together]',calc_url('box')),('extra for [settling]','index.html#settling'),('what that means in [bags]','index.html#plan'),('a little over 1 [cubic yard]',CONV)],
 SLAB:[('about 1.48 [cubic yards]',CONV),('as [separate boxes]',calc_url('box'))],
@@ -36,6 +38,23 @@ def add_link(main,text,href):
         elif not deep and a+b+c in p:
             parts[i]=p.replace(a+b+c,f'{a}<a href="{href}">{b}</a>{c}',1); return ''.join(parts)
     raise SystemExit(f'Link text not found: {text}')
+
+# page: where each picture leads, in the order they appear (None leaves one alone).
+# Every target also has a text link on the page, so keyboards and screen readers skip the picture link
+IMG_LINKS={'index.html':[FORMS]+[calc_url(k) for k in ('box','cube','cylinder','sphere','cone','pyramid')]+[SLAB,calc_url('box'),POOL,GUIDE+'#measuring-irregular-shapes',SOIL,SLAB,POOL],
+SOIL:[calc_url('box')],SLAB:[calc_url('box')],POOL:[calc_url('cylinder')],GUIDE:[FORMS],FORMS:['index.html#calculator'],TABS:['index.html#calculator'],CONV:[TABS],'about.html':['index.html'],'contact.html':['index.html#faq'],'author.html':['index.html',None],
+**{calc_url(k):[h] for k,h in dict(box=SOIL,cube=FORMS+'#cube',cylinder=TABS+'#tanks',sphere=FORMS+'#sphere',cone=TABS+'#piles',pyramid=FORMS+'#pyramid',hemisphere=FORMS+'#hemisphere',capsule=TABS+'#tanks',prism=TABS+'#ramps',tube=TABS+'#pipes').items()}}
+def link_images(fn,main):
+    if fn not in IMG_LINKS: return main
+    to=iter(IMG_LINKS[fn]); deep=0; parts=re.split(r'(<[^>]+>)',main)
+    for i,p in enumerate(parts):
+        if re.match(r'<a[\s>]',p): deep+=1
+        elif p=='</a>': deep-=1
+        elif p.startswith('<img') and not deep:
+            h=next(to)
+            if h: parts[i]=f'<a class="pic-link" href="{h}" tabindex="-1" aria-hidden="true">{p}</a>'
+    if next(to,0)!=0: raise SystemExit(f'Too many picture links for {fn}')
+    return ''.join(parts)
 
 # "Guides and tools" on each calculator page
 HELP={SOIL:('Soil for a raised bed','A full example, from the tape measure to the number of bags.'),SLAB:('Concrete for a slab','Cubic yards, bags and how much extra to order.'),POOL:('Gallons in a round pool','Work out the water, plus a quick shortcut and the fill time.'),
@@ -85,7 +104,7 @@ def seo(fn,title,desc,main,kind):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ld}</script>
 '''
-    return main,head
+    return link_images(fn,main),head
 def sitemap(pages):
     esc=lambda u:u.replace('&','&amp;')
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>{UPDATED}</lastmod>'+''.join(f'<image:image><image:loc>{esc(BASE+i)}</image:loc></image:image>' for i in SITE_IMAGES[p or "index.html"])+'</url>\n' for p in pages)+'</urlset>\n'
