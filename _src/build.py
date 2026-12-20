@@ -46,7 +46,7 @@ CUBE='M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 1
 # Tools menu: link, name, what it does, picture and its size. Pictures named h_ are cut-outs, so they are shown whole
 TOOLS=[('index.html#plan','Shape total and bags','Add up shapes and count bags','slab',1000,800),('volume-converter.html','Unit converter','Feet, liters, gallons and more','h_convert',881,717),('volume-formulas.html','Volume formulas','One formula for each shape','h_formulas',1036,618),('quick-tables.html','Quick tables','Beds, slabs, pools and units','h_tables',678,864),('index.html#measure','How to measure','See where the tape goes','h_guide',814,873),('index.html#by-hand','Volume by hand','Follow the sum step by step','garden',1000,800),('index.html#faq','Common questions','Short answers to what people ask','h_about',793,1017)]
 # Author, shown in the header, on articles and on the author page. To use a photo, put a square picture in images/ and change AUTHOR_PIC
-AUTHOR,AUTHOR_ROLE,AUTHOR_PIC='Aliyan Khaliq','Creator of VolumeCalc','images/author.svg'
+AUTHOR,AUTHOR_ROLE,AUTHOR_PIC='Ethan Miller','Math Tools Creator','images/ethan-miller.webp'
 # Menu icons
 NAV={'Home':'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5.500h4V20','Calculator':'M6 3h12v18H6zM9 7h6M9 11.500h.01M12 11.500h.01M15 11.500h.01M9 14.500h.01M12 14.500h.01M15 14.500h.01M9 17.500h.01M12 17.500h3','Blog':'M4 20h4L19.500 8.500l-4-4L4 16zM13 7l4 4','Tools':'M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z','Guide':'M12 6.500C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14','About':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500h.01','Contact':'M3 5.500h18v13H3zM3 6.500l9 7 9-7'}
 SVGS=dict(re.findall(r"^  (\w+): \{ name:.*?svg: `(.*?)`",open('calculator.js').read(),re.S|re.M))
@@ -343,7 +343,7 @@ idx+=[[a,'Home page','index.html#'+b] for a,b in [('Add up several shapes','plan
 idx+=[[html.unescape(q),'FAQ',f'index.html#q{i}'] for i,(q,a) in enumerate(faq,1)]
 idx+=[[html.unescape(h),'Guide','volume-calculator-guide.html#'+i] for i,h in re.findall(r'<h[23] id="([^"]+)">(.*?)</h',art)]
 idx+=[[q,SNAME[k]+' calculator',surl(k)+f'#q{i}'] for k in ORDER for i,(q,a) in enumerate(SP[k]['faq'],1)]
-idx+=[[o[3],'Blog',o[0]] for o in posts]+[['Blog','Page','blog.html'],['Author: Aliyan Khaliq','Page','author.html']]
+idx+=[[o[3],'Blog',o[0]] for o in posts]+[['Blog','Page','blog.html'],[f'Author: {AUTHOR}','Page','author.html']]
 idx+=[['Volume converter','Page','volume-converter.html'],['Volume formulas for 10 shapes','Page','volume-formulas.html'],['Quick tables: soil, concrete, pools and units','Page','quick-tables.html'],['Terms of Use','Page','terms.html']]
 idx+=[['About VolumeCalc','Page','about.html'],['Contact','Page','contact.html'],['Privacy','Page','privacy.html']]
 import os

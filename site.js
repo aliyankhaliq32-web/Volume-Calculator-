@@ -97,7 +97,7 @@ const SEARCH = [["Cube volume calculator", "Calculator", "cube-volume-calculator
 ["How to Work Out Concrete for a Slab", "Blog", "blog-concrete-for-slab.html"],
 ["How Many Gallons Are in a Round Pool?", "Blog", "blog-round-pool-gallons.html"],
 ["Blog", "Page", "blog.html"],
-["Author: Aliyan Khaliq", "Page", "author.html"],
+["Author: Ethan Miller", "Page", "author.html"],
 ["Volume converter", "Page", "volume-converter.html"],
 ["Volume formulas for 10 shapes", "Page", "volume-formulas.html"],
 ["Quick tables: soil, concrete, pools and units", "Page", "quick-tables.html"],

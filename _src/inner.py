@@ -81,7 +81,7 @@ page('contact.html','Contact VolumeCalc','Report a problem with the VolumeCalc v
 <button class="btn main" type="submit">Continue to GitHub {ic(ARROW)}</button></form>
 <div class="c-state" id="contact-state" role="status" tabindex="-1" hidden></div>
 <noscript><p><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-/issues/new">Write a message on GitHub</a></p></noscript></div></div></div>
-<div class="wrap"><section class="c-info"><h2>Other ways to find us</h2><dl><div><dt>Email</dt><dd>{MAILTO}</dd></div><div><dt>Report a problem</dt><dd><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-/issues">See all reports on GitHub</a></dd></div><div><dt>Project</dt><dd><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-">VolumeCalc on GitHub</a></dd></div><div><dt>Who runs it</dt><dd><a href="author.html">Aliyan Khaliq</a></dd></div></dl></section>
+<div class="wrap"><section class="c-info"><h2>Other ways to find us</h2><dl><div><dt>Email</dt><dd>{MAILTO}</dd></div><div><dt>Report a problem</dt><dd><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-/issues">See all reports on GitHub</a></dd></div><div><dt>Project</dt><dd><a href="https://github.com/aliyankhaliq32-web/Volume-Calculator-">VolumeCalc on GitHub</a></dd></div><div><dt>Author</dt><dd><a href="author.html">{AUTHOR}</a></dd></div></dl></section>
 <section class="c-faq faq"><div><h2>Before you write</h2><p>Many questions are already answered in the <a href="index.html#faq">FAQ</a>.</p></div><div>{''.join(f'<details id="cq{x}"><summary>{a}</summary><p>{b}</p></details>' for x,(a,b) in enumerate(cq,1))}</div></section></div>''',TOOLS_JS,'contact')
 
 # ---------- Converter ----------
@@ -161,11 +161,11 @@ for fn,im,alt,ti,de,shp,body in posts:
 
 # ---------- Author ----------
 PERSON='M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4.500 20.500c.5-4 3.500-6 7.500-6s7 2 7.500 6z'
-AUTHOR_TAGS=[('M4.500 5h15v11h-15zM2 19.500h20M10 8.500l-2 2 2 2M14 8.500l2 2-2 2','Website creator'),(NAV['Calculator'],'Math tools maker'),(CUBE,'Shapes and volume')]
+AUTHOR_TAGS=[('M4.500 5h15v11h-15zM2 19.500h20M10 8.500l-2 2 2 2M14 8.500l2 2-2 2','Web Developer'),(NAV['Calculator'],'Math Tools Creator'),(CUBE,'Geometry &amp; Volume')]
 au=read('author'); AP=re.findall(r'<p>.*?</p>',au,re.S)
-page('author.html','Author: Aliyan Khaliq | VolumeCalc','Aliyan Khaliq is the person behind VolumeCalc, a free volume calculator for everyday projects.',f'''<header class="u-hero"><div class="wrap">{crumb(('Author',''))}<div class="u-card"><img class="u-art" src="images/hero.webp" alt="" width="2080" height="1560">
-<div class="u-in"><img class="u-pic" src="{AUTHOR_PIC}" alt="Illustrated portrait of {AUTHOR}" width="240" height="240"><div><p class="u-tag">{ic(PERSON)}About the author</p><h1>{AUTHOR}</h1><p class="u-role">{AUTHOR_ROLE}</p><div class="lede">{AP[0]}</div></div></div>
-<ul class="u-pills">{''.join(f'<li>{ic(d)}{n}</li>' for d,n in AUTHOR_TAGS)}</ul></div></div></header>
+page('author.html',f'Author: {AUTHOR} | VolumeCalc',f'{AUTHOR} is the author at VolumeCalc, a free volume calculator for everyday projects.',f'''<header class="u-hero"><div class="wrap">{crumb(('Author',''))}<div class="u-card"><img class="u-art" src="images/hero.webp" alt="" width="2080" height="1560">
+<div class="u-in"><img class="u-pic" src="{AUTHOR_PIC}" alt="Portrait of {AUTHOR}" width="240" height="240"><div><p class="u-tag">{ic(PERSON)}About the author</p><h1>{AUTHOR}</h1><p class="u-role">Web Developer &amp; Math Tools Creator</p><div class="lede">{AP[0]}</div></div></div>
+<ul class="u-pills">{''.join(f'<li>{ic(d)}{n}</li>' for d,n in AUTHOR_TAGS)}</ul><p class="u-note">{AUTHOR} is the pen name used on VolumeCalc, and the portrait is computer-generated.</p></div></div></header>
 <div class="wrap u-body"><section><h2>Why this site exists</h2>{AP[1]}<h2>Get in touch</h2>{AP[2]}<p>You can also email {MAILTO}.</p></section><section><h2>Articles</h2><ul class="u-list">{''.join(f'<li><a href="{x[0]}"><span>{x[5]} · {x[6]}</span>{x[3]}</a></li>' for x in entries)}</ul></section></div>''',TOOLS_JS,'author')
 
 # ---------- Legal ----------
