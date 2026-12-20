@@ -115,6 +115,11 @@ const SEARCH = [["Cube volume calculator", "Calculator", "cube-volume-calculator
   menu.addEventListener('click', () => setMenu(!panel.classList.contains('open')));
   panel.addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false); closeMenus(); } });
 
+  // Once the page scrolls, the header becomes a floating card
+  const head = $('.site-head'), floatHead = () => head.classList.toggle('float', scrollY > 24);
+  addEventListener('scroll', floatHead, { passive: true });
+  floatHead();
+
   // Light and dark
   const toggle = $('.theme');
   const showTheme = () => toggle.setAttribute('aria-checked', root.dataset.theme === 'dark');

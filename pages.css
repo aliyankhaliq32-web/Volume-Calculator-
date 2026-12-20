@@ -237,7 +237,7 @@
 .m-hero h1 { margin: 1.75rem 0 1rem; font-size: clamp(2.7rem, 7vw, 5.4rem); }
 .m-hero .lede { margin: 0 auto; }
 .m-hero .hero-art { max-width: 50rem; margin: 2.25rem auto 2rem; }
-.m-jump { position: sticky; top: 0; z-index: 2; margin-top: .5rem; background: var(--bg); border-block: 1px solid var(--line); }
+.m-jump { position: sticky; top: var(--head); z-index: 2; margin-top: .5rem; background: var(--bg); border-block: 1px solid var(--line); }
 .m-jump ul { display: flex; justify-content: space-between; gap: .25rem; list-style: none; margin: 0; padding: .5rem 0; overflow-x: auto; }
 .m-jump a { display: grid; justify-items: center; gap: .1rem; padding: .35rem .7rem; border-radius: 12px; color: var(--ink); font-weight: 600; font-size: .95rem; text-decoration: none; white-space: nowrap; }
 .m-jump a:hover { background: var(--soft); }
@@ -250,7 +250,7 @@
 .m-key dt { flex: none; min-width: 3.2rem; font-size: 2.4rem; font-weight: 800; line-height: 1; color: var(--orange); }
 .m-key dd { margin: 0; }
 .m-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.25rem; }
-.fc { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 24px; scroll-margin-top: 7rem; transition: border-color .2s; }
+.fc { grid-column: span 2; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 24px; scroll-margin-top: 5rem; transition: border-color .2s; }
 .fc:hover { border-color: var(--orange); }
 .fc-cone, .fc-pyramid { grid-column: span 3; }
 .fc-box, .fc-tube { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.15fr; }
@@ -279,10 +279,10 @@
 .t-hero-in { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; gap: 2rem; }
 .t-hero h1 { font-size: clamp(2.7rem, 6.4vw, 5.2rem); margin-bottom: 1rem; }
 .t-hero .hero-art { max-width: 20rem; justify-self: center; margin: -1.5rem 0 1.25rem; }
-.t-bar { position: sticky; top: 0; z-index: 2; background: var(--soft); border-block: 1px solid var(--line); }
+.t-bar { position: sticky; top: var(--head); z-index: 2; background: var(--soft); border-block: 1px solid var(--line); }
 .t-bar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; padding-top: .9rem; padding-bottom: .9rem; }
 .inner .t-count { margin: 1.75rem 0 0; color: var(--muted); }
-.t-item { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 1.25rem 3.5rem; align-items: start; padding: 3rem 0; scroll-margin-top: 10rem; }
+.t-item { display: grid; grid-template-columns: 18rem minmax(0, 1fr); gap: 1.25rem 3.5rem; align-items: start; padding: 3rem 0; scroll-margin-top: 6rem; }
 .t-item + .t-item { border-top: 1px solid var(--line); }
 .t-side h2 { font-size: 1.6rem; }
 .t-side p { color: var(--muted); }
@@ -386,16 +386,10 @@ a.b-pic:hover .pic, .b-row:hover .pic { transform: scale(1.03); }
 .shape .calc :is(h2, legend).step { font-family: "Figtree", system-ui, sans-serif; letter-spacing: 0; }
 
 @media (min-width: 60rem) {
-  .g-body > .toc, .l-body > .toc, .p-side, .t-side { position: sticky; top: 2rem; }
+  .g-body > .toc, .l-body > .toc, .p-side, .t-side { position: sticky; top: calc(var(--head) + 1rem); }
   .toc summary { pointer-events: none; list-style: none; }
   .toc summary::-webkit-details-marker { display: none; }
   .t-side { top: 11rem; }
-}
-/* The header is sticky from 80rem, so sticky parts sit below it */
-@media (min-width: 80rem) {
-  .g-body > .toc, .l-body > .toc, .p-side { top: 6.5rem; }
-  .m-jump, .t-bar { top: 4.5rem; }
-  .fc { scroll-margin-top: 5rem; }
 }
 @media (max-width: 75rem) {
   .shape-links { grid-template-columns: repeat(4, 1fr); }
@@ -488,6 +482,8 @@ a.b-pic:hover .pic, .b-row:hover .pic { transform: scale(1.03); }
   .fc.fc { grid-column: 1 / -1; display: flex; }
   .t-hero .hero-art { max-width: 13rem; margin: .75rem 0 1rem; }
   .t-hero-in { gap: .5rem; padding-top: 1.75rem; }
+  .t-bar { position: static; }
+  .t-item { scroll-margin-top: 0; }
   .t-bar .wrap { padding-top: .7rem; padding-bottom: .7rem; }
   .t-bar .t-find { flex-basis: 100%; max-width: none; }
   .t-bar .chips { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem; padding: 0 1.25rem 3px; scrollbar-width: none; }
