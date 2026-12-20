@@ -1,4 +1,7 @@
 # Layouts for every page except the homepage. Runs inside build.py, after shapes.py.
+# Author badge. To use a photo, put a square picture in images/ and change AUTHOR_PIC
+AUTHOR,AUTHOR_ROLE,AUTHOR_PIC='Aliyan Khaliq','Creator of VolumeCalc','images/author.svg'
+BADGE=f'<a class="by" href="author.html" aria-label="Written by {AUTHOR}, {AUTHOR_ROLE}"><img src="{AUTHOR_PIC}" alt="" width="240" height="240"><span><b>{AUTHOR}</b><small>{AUTHOR_ROLE}</small></span></a>'
 read=lambda f:open(os.path.join(HERE,'content',f+'.html')).read().strip()
 LOCK='M7 11V8a5 5 0 0 1 10 0v3M5.500 11h13v9.500h-13z'; MAIL='M3 6h18v12.500H3zM3 6.500l9 7 9-7'; BUG='M12 8v5M12 16.500h.01M12 3l9.500 17h-19z'
 COPY='M9 3h7l4 4v9a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM7 7H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-1'
@@ -41,7 +44,7 @@ for i,t,b in secs:
     out.append(f'<section class="g-sec" aria-labelledby="{i}"><h2 id="{i}">{t}</h2>{b}</section>')
 steps=[('Name the shape','Pick the simple shape that looks most like it.'),('Measure it','Take each side twice and write it down.'),('Use one unit','Turn inches into feet before you multiply.'),('Work it out','Use the formula, then add a little extra.')]
 page('volume-calculator-guide.html','How to Calculate Volume: Formulas &amp; Measuring Guide','Learn how to measure and calculate volume by hand, with simple formulas, worked examples, unit conversions and common mistakes to avoid.',f'''<header class="g-hero"><div class="wrap">{crumb(('Guide',''))}
-<div class="g-hero-in"><div><h1>Understanding Volume: How a Volume Calculator Can Help</h1><div class="lede">{first}</p></div>
+<div class="g-hero-in"><div><h1>Understanding Volume: How a Volume Calculator Can Help</h1><div class="lede">{first}</p></div>{BADGE}
 <p class="acts"><a class="btn main" href="#common-shapes-and-their-volume-formulas">See the formulas</a><a class="btn" href="index.html#calculator">Open the calculator</a></p></div>{art_img('h_guide',814,873)}</div></div></header>
 <div class="wrap"><ol class="g-steps">{''.join(f'<li><b>{a}</b><span>{b}</span></li>' for a,b in steps)}</ol>
 <div class="g-body">{toc([(i,t) for i,t,b in secs])}<article class="prose">{rest.strip()}{''.join(out)}</article></div>
@@ -153,14 +156,14 @@ DIG={'blog-soil-for-raised-bed.html':[('Bed','8 × 4 ft, 10 in deep'),('Soil nee
 for fn,im,alt,ti,de,shp,body in posts:
     body=with_ids(body); _,hs=split(body,'h2')
     rel=[x for x in entries if x[0]!=fn]
-    page(fn,ti+(' | VolumeCalc' if len(ti)<46 else ''),de,f'''<article><header class="p-hero"><div class="wrap"><div>{crumb(('Blog','blog.html'),(CAT[fn],''))}<h1>{ti}</h1><p class="meta"><span>{CAT[fn]}</span>By <a href="author.html">Aliyan Khaliq</a> · <time datetime="2026-12-19">December 19, 2026</time> · {mins(body)}</p></div><div class="p-pic">{img(im,alt).replace(' loading="lazy"','')}</div></div></header>
+    page(fn,ti+(' | VolumeCalc' if len(ti)<46 else ''),de,f'''<article><header class="p-hero"><div class="wrap"><div>{crumb(('Blog','blog.html'),(CAT[fn],''))}<h1>{ti}</h1><p class="meta"><span>{CAT[fn]}</span><time datetime="2026-12-19">December 19, 2026</time> · {mins(body)}</p>{BADGE}</div><div class="p-pic">{img(im,alt).replace(' loading="lazy"','')}</div></div></header>
 <div class="wrap"><div class="p-body"><div class="prose">{body}</div>
 <aside class="p-side"><section class="p-dig"><h2>The short answer</h2><dl>{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in DIG[fn])}</dl><a class="btn main" href="index.html?shape={shp}#calculator">Work out yours</a></section>{toc([(i,t) for i,t,b in hs],'In this article')}</aside></div></div></article>
 <section class="p-rel"><div class="wrap"><h2>Read next</h2><ul>{''.join(f'<li><a href="{x[0]}"><span>{x[5]} · {x[6]}</span>{x[3]}</a></li>' for x in rel)}</ul></div></section>''',TOOLS_JS,'post')
 
 # ---------- Author ----------
 au=read('author'); AP=re.findall(r'<p>.*?</p>',au,re.S)
-page('author.html','Author: Aliyan Khaliq | VolumeCalc','Aliyan Khaliq is the person behind VolumeCalc, a free volume calculator for everyday projects.',f'''<header class="u-hero"><div class="wrap">{crumb(('Author',''))}<div class="u-in"><span class="u-mono" aria-hidden="true">AK</span><div><h1>Aliyan Khaliq</h1><div class="lede">{AP[0]}</div></div></div></div></header>
+page('author.html','Author: Aliyan Khaliq | VolumeCalc','Aliyan Khaliq is the person behind VolumeCalc, a free volume calculator for everyday projects.',f'''<header class="u-hero"><div class="wrap">{crumb(('Author',''))}<div class="u-in"><img class="u-pic" src="{AUTHOR_PIC}" alt="Illustrated portrait of {AUTHOR}" width="240" height="240"><div><h1>{AUTHOR}</h1><p class="u-role">{AUTHOR_ROLE}</p><div class="lede">{AP[0]}</div></div></div></div></header>
 <div class="wrap u-body"><section><h2>Why this site exists</h2>{AP[1]}<h2>Get in touch</h2>{AP[2]}</section><section><h2>Articles</h2><ul class="u-list">{''.join(f'<li><a href="{x[0]}"><span>{x[5]} · {x[6]}</span>{x[3]}</a></li>' for x in entries)}</ul></section></div>''',TOOLS_JS,'author')
 
 # ---------- Legal ----------

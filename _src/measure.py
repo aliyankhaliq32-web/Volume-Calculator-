@@ -32,12 +32,12 @@ QUICK='<div class="quick">'+jobs('soil',('Garden beds','Soil or mulch needed, in
 # How to use it: one tall calculator, cut level with the step that explains each part. The job is an 8 x 4 ft bed, 6 in deep
 shp=dict(re.findall(r"^  (\w+): \{ name:.*?svg: `(.*?)`",open('calculator.js').read(),re.S|re.M))
 v0=8*4*.5; v1=v0*1.1
-parts=['<div class="u-shapes">'+''.join(f'<span{" class=on" if k=="box" else ""}><svg viewBox="30 0 220 160">{shp[k]}</svg>{nm}</span>' for k,nm in [('cube','Cube'),('box','Box'),('cylinder','Cylinder'),('cone','Cone')])+'</div>',
- ''.join(f'<div class="u-row"><span>{a}</span><span class="u-in"><b>{b}</b><i>{c}</i></span></div>' for a,b,c in [('Length','8','ft'),('Width','4','ft'),('Height or depth','6','in')]),
- '<div class="u-row"><span>Extra for waste</span><span class="u-in"><b>10%</b><svg viewBox="0 0 12 8"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></span></div>',
- f'<div class="u-answer"><span>Volume with 10% extra</span><b>{n(v1)} ft³</b></div><div class="u-list">'+''.join(f'<span>{a}<b>{n(v1*FT3/m)}</b></span>' for a,m in [('Cubic yards',.9144**3),('Cubic meters',1),('Liters',.001),('US gallons',GAL)])+'</div>',
- f'<div class="u-work"><span>Height or depth: 6 in = 0.5 ft</span><span>8 × 4 × 0.5 = {n(v0)} ft³</span><span>Add 10% extra: {n(v0)} × 1.1 = {n(v1)} ft³</span></div>']
-USE='<p class="lead">Here is one job from start to finish: a garden bed 8 feet long, 4 feet wide and 6 inches deep.</p><ol class="use">'+''.join(f'<li><div class="u-calc" aria-hidden="true">{p}</div><div class="u-text"><h3>{h}</h3><p>{t}</p></div></li>' for p,(h,t) in zip(parts,[
+parts=['<div class="use-shapes">'+''.join(f'<span{" class=on" if k=="box" else ""}><svg viewBox="30 0 220 160">{shp[k]}</svg>{nm}</span>' for k,nm in [('cube','Cube'),('box','Box'),('cylinder','Cylinder'),('cone','Cone')])+'</div>',
+ ''.join(f'<div class="use-row"><span>{a}</span><span class="use-in"><b>{b}</b><i>{c}</i></span></div>' for a,b,c in [('Length','8','ft'),('Width','4','ft'),('Height or depth','6','in')]),
+ '<div class="use-row"><span>Extra for waste</span><span class="use-in"><b>10%</b><svg viewBox="0 0 12 8"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></span></div>',
+ f'<div class="use-answer"><span>Volume with 10% extra</span><b>{n(v1)} ft³</b></div><div class="use-list">'+''.join(f'<span>{a}<b>{n(v1*FT3/m)}</b></span>' for a,m in [('Cubic yards',.9144**3),('Cubic meters',1),('Liters',.001),('US gallons',GAL)])+'</div>',
+ f'<div class="use-work"><span>Height or depth: 6 in = 0.5 ft</span><span>8 × 4 × 0.5 = {n(v0)} ft³</span><span>Add 10% extra: {n(v0)} × 1.1 = {n(v1)} ft³</span></div>']
+USE='<p class="lead">Here is one job from start to finish: a garden bed 8 feet long, 4 feet wide and 6 inches deep.</p><ol class="use">'+''.join(f'<li><div class="use-calc" aria-hidden="true">{p}</div><div class="use-text"><h3>{h}</h3><p>{t}</p></div></li>' for p,(h,t) in zip(parts,[
 ('Choose a shape.',"Pick the one closest to what you're measuring. If it's a mix of shapes, do one part at a time."),
 ('Enter your measurements.','Each box has its own unit, so you can type exactly what your tape measure says.'),
 ("Add extra if you're buying material.",'Choose 5% for a tidy, level space and 10% for rough or uneven ground.'),
