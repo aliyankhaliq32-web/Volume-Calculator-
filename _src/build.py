@@ -167,7 +167,7 @@ more=f'''<section class="block" id="how">
 
 <section class="block" id="tables">
 <h2>Quick tables for common jobs</h2>
-<p class="lead">In a hurry? Find the size closest to yours. These figures are rounded, so use the calculator for your exact measurements. The drawings in each table are to scale, and choosing a bed, slab or pool size opens it in the calculator.</p>
+<p class="lead">In a hurry? Find the size closest to yours. These figures are rounded, so use the calculator for your exact measurements. Choose a row to see its real size next to a person 6 feet tall.</p>
 {QUICK}
 </section>
 
