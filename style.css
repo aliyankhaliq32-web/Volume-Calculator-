@@ -199,7 +199,7 @@ table { width: 100%; border-collapse: collapse; }
 .items .btn { min-height: 2.5rem; padding: 0 1rem; }
 .answer { font-size: 1.6rem; font-weight: 700; line-height: 1.2; margin: 1.25rem 0 0; overflow-wrap: anywhere; }
 .quiet { color: var(--muted); margin: .25rem 0 0; }
-.pic { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; background: #fdeee2; }
+.pic { display: block; width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 18px; background: #fdeee2; }
 .shape-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem 1.5rem; }
 .shape-cards h3 { margin: 1rem 0 .25rem; }
 .shape-cards p { margin: 0 0 .6rem; }

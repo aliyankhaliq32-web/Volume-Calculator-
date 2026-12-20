@@ -84,7 +84,7 @@ def page(fn,title,desc,main,script='',kind=''):
 </body>
 </html>
 ''')
-def img(n,alt): return f'<img class="pic" src="images/{n}.webp" alt="{alt}" width="960" height="640" loading="lazy">'
+def img(n,alt): return f'<img class="pic" src="images/{n}.webp" alt="{alt}" width="1000" height="800" loading="lazy">'
 def tr(label,**k): return f"<button type=\"button\" class=\"linkish\" data-try='{json.dumps(k)}'>{label}</button>"
 cards=[
 ('garden','Wooden raised garden bed filled with soil and young plants','Box','length × width × height','Most things you measure at home are boxes: raised beds, rooms, drawers. A bed 6 ft long, 3 ft wide and 1 ft deep takes 18 cubic feet of soil.',dict(shape='box',length='6',width='3',height='1')),
@@ -177,7 +177,7 @@ home=f'''<div class="top">
 <p>Calculate the volume of cubes, boxes, cylinders, spheres and more in feet, inches, meters or centimeters.</p>
 <ul><li>{ic(BOLT)}Fast &amp; Accurate</li><li>{ic(LAYERS)}Multiple Units</li><li>{ic(CHECK)}10 Shapes</li></ul>
 </div>
-<img src="images/hero.webp" alt="An orange cube and cone with a cream cylinder and pyramid on a round stand" width="1200" height="760" fetchpriority="high">
+<img src="images/hero.webp" alt="An orange cube and cone with a cream cylinder and pyramid on a round stand" width="1040" height="780" fetchpriority="high">
 </section>
 <form id="calc" novalidate>
 <div class="calc" id="calculator">
@@ -263,10 +263,10 @@ home=f'''<div class="top">
 <section class="block uses">
 <h2>Using it for everyday projects</h2>
 <p class="lead">Four common jobs, with the measurements you need for each.</p>
-<article>{img('slab','Concrete slab inside a wooden frame, with bags of cement beside it')}<div><h3>Pouring a concrete slab</h3><p>Measure the length and width of the frame, then the thickness. A 10 by 10 ft slab that is 4 in thick needs about 33.33 cubic feet, or 1.23 cubic yards.</p><p>Add 10% extra. Running out halfway through a pour is much worse than having a little left over.</p>{tr('Try this example',shape='box',length='10',width='10',height='4in')}</div></article>
+<article>{img('slab','Concrete slab inside a wooden frame, with a trowel and bags of cement')}<div><h3>Pouring a concrete slab</h3><p>Measure the length and width of the frame, then the thickness. A 10 by 10 ft slab that is 4 in thick needs about 33.33 cubic feet, or 1.23 cubic yards.</p><p>Add 10% extra. Running out halfway through a pour is much worse than having a little left over.</p>{tr('Try this example',shape='box',length='10',width='10',height='4in')}</div></article>
 <article>{img('tank','Glass fish tank with orange fish, gravel and water plants')}<div><h3>Setting up a fish tank</h3><p>Measure the inside of the glass, and use the water level as the height. A tank 4 ft long, 1.5 ft wide and 2 ft deep holds about 89.77 US gallons.</p><p>Gravel, rocks and plants take up space too, so the real amount of water will be a bit lower. Keep that in mind when you dose treatments.</p>{tr('Try this example',shape='box',length='4',width='1.5',height='2')}</div></article>
 <article>{img('pool','Round above-ground pool with a ladder and an orange swim ring')}<div><h3>Filling a round pool</h3><p>Measure straight across the pool and halve it to get the radius. Use the depth of the water, not the height of the wall. A pool 12 ft across with 4 ft of water holds about 3,384 US gallons.</p><p>If the floor slopes evenly, use the average of the shallow and deep ends.</p>{tr('Try this example',shape='cylinder',r='6',height='4')}</div></article>
-<article>{img('lshape','L-shaped area split into an orange box and a cream box, with a tape measure')}<div><h3>Measuring an L-shaped space</h3><p>Split it into two boxes. One part might be 8 by 4 ft and the other 4 by 4 ft. At 6 in deep, that's 16 plus 8, or 24 cubic feet.</p><p>Work out the first box and press "Add to total", then do the second. Be careful not to count the corner twice.</p>{tr('Start with the first box',shape='box',length='8',width='4',height='6in')}</div></article>
+<article>{img('lshape','L-shaped area made of orange and cream blocks, with arrows along the sides and a tape measure')}<div><h3>Measuring an L-shaped space</h3><p>Split it into two boxes. One part might be 8 by 4 ft and the other 4 by 4 ft. At 6 in deep, that's 16 plus 8, or 24 cubic feet.</p><p>Work out the first box and press "Add to total", then do the second. Be careful not to count the corner twice.</p>{tr('Start with the first box',shape='box',length='8',width='4',height='6in')}</div></article>
 </section>
 
 {more}<section class="block">
@@ -299,7 +299,7 @@ posts=[
 <p>Many vegetables don't need rich soil all the way down. If your bed is deep, you can fill the bottom with logs, branches and leaves, then put good soil on top. The wood breaks down slowly, so the level will sink and need topping up each year.</p>
 <h2>Before you buy</h2>
 <p>Check the bag label for the volume, not only the weight. Wet soil weighs more than dry soil, so two bags of the same weight can fill very different spaces.</p>'''),
-('blog-concrete-for-slab.html','slab','Concrete slab inside a wooden frame, with bags of cement beside it','How to Work Out Concrete for a Slab','Find out how much concrete your slab needs in cubic yards or bags, with a worked example and tips on ordering extra.','box','''
+('blog-concrete-for-slab.html','slab','Concrete slab inside a wooden frame, with a trowel and bags of cement','How to Work Out Concrete for a Slab','Find out how much concrete your slab needs in cubic yards or bags, with a worked example and tips on ordering extra.','box','''
 <p>Concrete doesn't wait. Once you start pouring, you want enough on site to finish, because fresh concrete doesn't bond well to a section that has already set.</p>
 <h2>Measure the frame, not the plan</h2>
 <p>Measure the length and width inside your wooden frame after it's fixed in place. Then check the depth in several spots, from the top of the frame down to the ground. Use the average, as the base is rarely level.</p>
