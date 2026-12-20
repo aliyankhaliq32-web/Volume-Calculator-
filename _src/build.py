@@ -43,12 +43,16 @@ CUBE='M12 2.500l8.500 4.800v9.400L12 21.500l-8.500-4.800V7.300zM3.500 7.300L12 1
 TOOLS=[('index.html#plan','Shape total and bags','Add up shapes and count bags','slab',1000,800),('volume-converter.html','Unit converter','Feet, liters, gallons and more','h_convert',881,717),('volume-formulas.html','Volume formulas','One formula for each shape','h_formulas',1036,618),('quick-tables.html','Quick tables','Beds, slabs, pools and units','h_tables',678,864),('index.html#measure','How to measure','See where the tape goes','h_guide',814,873),('index.html#by-hand','Volume by hand','Follow the sum step by step','garden',1000,800),('index.html#faq','Common questions','Short answers to what people ask','h_about',793,1017)]
 # Author, shown in the header, on articles and on the author page. To use a photo, put a square picture in images/ and change AUTHOR_PIC
 AUTHOR,AUTHOR_ROLE,AUTHOR_PIC='Aliyan Khaliq','Creator of VolumeCalc','images/author.svg'
+# Menu icons
+NAV={'Home':'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5.500h4V20','Calculator':'M6 3h12v18H6zM9 7h6M9 11.500h.01M12 11.500h.01M15 11.500h.01M9 14.500h.01M12 14.500h.01M15 14.500h.01M9 17.500h.01M12 17.500h3','Blog':'M4 20h4L19.500 8.500l-4-4L4 16zM13 7l4 4','Tools':'M4 4h6.500v6.500H4zM13.500 4H20v6.500h-6.500zM4 13.500h6.500V20H4zM13.500 13.500H20V20h-6.500z','Guide':'M12 6.500C10 5 7 4.500 3.500 4.500v14c3.500 0 6.500.500 8.500 2 2-1.500 5-2 8.500-2v-14C17 4.500 14 5 12 6.500zM12 6.500v14','About':'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 11v5.500M12 7.500h.01','Contact':'M3 5.500h18v13H3zM3 6.500l9 7 9-7'}
+SVGS=dict(re.findall(r"^  (\w+): \{ name:.*?svg: `(.*?)`",open('calculator.js').read(),re.S|re.M))
+def shape_icon(k): return '<svg class="mi" viewBox="40 8 200 150" aria-hidden="true">'+''.join(re.findall(r'<(?:path|circle|ellipse|rect)[^>]*class="s[^"]*"[^>]*/>',SVGS[k]))+'</svg>'
 PAGES_CSS='<link rel="stylesheet" href="pages.css">\n'
 def page(fn,title,desc,main,script='',kind=''):
     cur={'index.html':'Home','volume-calculator-guide.html':'Guide','about.html':'About','contact.html':'Contact','author.html':'Author'}.get(fn,'Blog' if fn.startswith('blog') else None)
-    link=lambda h,n:f'<a href="{h}"{" aria-current=page" if n==cur else ""}>{n}</a>'
-    calcs='<a class="all" href="index.html#calculator">Volume Calculator (all shapes)</a>'+''.join(f'<a href="{shape_url(k)}"{" aria-current=page" if fn==shape_url(k) else ""}>{n} Volume Calculator</a>' for k,n in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular Prism'),('tube','Pipe')])
-    nav1=link('index.html','Home')+f'<details class="tools wide"><summary>Calculator {ic("M6 9l6 6 6-6")}</summary><div>{calcs}</div></details>'+link('blog.html','Blog')
+    link=lambda h,n:f'<a href="{h}"{" aria-current=page" if n==cur else ""}>{ic(NAV[n])}{n}</a>'
+    calcs=f'<a class="all" href="index.html#calculator">{ic(NAV["Calculator"])}Volume Calculator (all shapes)</a>'+''.join(f'<a href="{shape_url(k)}"{" aria-current=page" if fn==shape_url(k) else ""}>{shape_icon(k)}{n} Volume Calculator</a>' for k,n in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular Prism'),('tube','Pipe')])
+    nav1=link('index.html','Home')+f'<details class="tools wide"><summary>{ic(NAV["Calculator"])}Calculator {ic("M6 9l6 6 6-6")}</summary><div>{calcs}</div></details>'+link('blog.html','Blog')
     nav2=link('volume-calculator-guide.html','Guide')+link('about.html','About')+link('contact.html','Contact')
     tools='<div class="mega-grid">'+''.join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}><img src="images/{i}.webp" alt="" width="{w}" height="{v}" loading="lazy"{" class=cut" if i[:2]=="h_" else ""}><span><b>{n}</b><small>{s}</small></span></a>' for h,n,s,i,w,v in TOOLS)+f'</div><p><a class="btn-go" href="index.html#calculator">{ic(CUBE)}Calculate a volume</a></p>'
     url=BASE+('' if fn=='index.html' else fn)
@@ -76,7 +80,7 @@ def page(fn,title,desc,main,script='',kind=''):
 <header class="site-head"><div class="wrap">
 <a class="logo" href="index.html" aria-label="VolumeCalc home"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ee7a1f"/><stop offset="1" stop-color="#b84300"/></linearGradient></defs><rect width="44" height="44" rx="11" fill="url(#lg1)"/><path d="M22 10l10.500 6v12L22 34l-10.500-6V16zM11.500 16L22 22l10.500-6M22 22v12" fill="none" stroke="#fff" stroke-width="2.600" stroke-linejoin="round"/></svg><span><b>VOLUMECALC</b><small>FREE CALCULATOR</small></span></a>
 <div class="head-panel" id="head-panel">
-<nav aria-label="Main">{nav1}<details class="tools mega"><summary>Tools {ic('M6 9l6 6 6-6')}</summary><div>{tools}</div></details>{nav2}</nav>
+<nav aria-label="Main">{nav1}<details class="tools mega"><summary>{ic(NAV['Tools'])}Tools {ic('M6 9l6 6 6-6')}</summary><div>{tools}</div></details>{nav2}</nav>
 <form class="search" id="site-search" role="search">{ic('M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20 20')}<input id="search" type="search" placeholder="Search..." aria-label="Search this site" autocomplete="off"><ul id="search-results" hidden></ul></form>
 </div>
 <a class="who" href="author.html" aria-label="Author: {AUTHOR}, {AUTHOR_ROLE}"{" aria-current=page" if cur=="Author" else ""}><img src="{AUTHOR_PIC}" alt="" width="240" height="240"><span><b>{AUTHOR}</b><small>{AUTHOR_ROLE}</small></span></a>

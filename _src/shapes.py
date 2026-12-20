@@ -112,7 +112,6 @@ def shape_form(k):
     for a,b in [('<fieldset><legend class="step"><b>1</b>','<fieldset hidden><legend class="step"><b>1</b>'),('<b>2</b>Enter','<b>1</b>Enter'),('<b>3</b>Volume','<b>2</b>Volume'),('<button type="button" class="btn" id="add">Add to total</button>','')]:
         assert f.count(a)==1,a; f=f.replace(a,b)
     return f
-SVGS=dict(re.findall(r"^  (\w+): \{ name:.*?svg: `(.*?)`",open('calculator.js').read(),re.S|re.M))
 assert set(SVGS)==set(ORDER)
 def dgm(k,cls=''): return f'<svg class="dgm {cls}" viewBox="-14 -6 314 176" role="img" aria-label="{SNAME[k]} with its measurements marked">{SVGS[k]}</svg>'
 def icon(k): return f'<svg class="sicon" viewBox="30 0 220 160" aria-hidden="true">{SVGS[k]}</svg>'
