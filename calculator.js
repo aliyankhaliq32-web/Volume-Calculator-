@@ -173,9 +173,9 @@ $('reset-button').addEventListener('click', () => {
   $('status').textContent = ''; buildInputs(); update();
 });
 for (const b of document.querySelectorAll('[data-try]')) b.addEventListener('click', () => {
-  const { shape: name, ...numbers } = JSON.parse(b.dataset.try);
+  const { shape: name, extra = '0', ...numbers } = JSON.parse(b.dataset.try);
   document.querySelector(`[name=shape][value=${name}]`).checked = true;
-  $('round').value = 'radius'; $('extra').value = '0'; units = {};
+  $('round').value = 'radius'; $('extra').value = extra; units = {};
   for (const [k, v] of Object.entries(numbers)) { values[k] = String(parseFloat(v)); if (/[a-z]/.test(v)) units[k] = v.replace(/[\d.]/g, ''); }
   buildInputs(); update();
   $('calculator').scrollIntoView();

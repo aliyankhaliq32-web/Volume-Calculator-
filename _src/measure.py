@@ -47,3 +47,18 @@ QUICK='<div class="quick">'+jobs('soil','Garden beds','Soil or mulch needed, in 
  [[f'<svg viewBox="0 0 48 48" aria-hidden="true"><circle class="q-pool" cx="24" cy="24" r="{w*22/24:.1f}"/></svg>',tr(f'{w} ft',shape='cylinder',r=f'{n(w/2)}ft',height='4ft'),n(v,0),n(v*FT3/GAL,0),n(v*FT3*1000,0)] for w in (10,12,15,18,24) for v in [math.pi*(w/2)**2*4]],'Half the depth means half the water.')+jobs(
  'unit','Unit conversions','Volume units at a glance',['Unit','Equals'],
  [[cube(m),a,b] for m,a,b in [(.3048,'1 cubic foot','1,728 cubic inches'),(.3048,'1 cubic foot','about 28.32 liters, or 7.48 US gallons'),(.9144,'1 cubic yard','27 cubic feet, or about 0.76 cubic meters'),(1,'1 cubic meter','1,000 liters, or about 35.31 cubic feet'),(.1,'1 liter','1,000 cubic centimeters'),(.1558,'1 US gallon','231 cubic inches, or about 3.79 liters'),(.1657,'1 UK gallon','about 4.55 liters, or 1.2 US gallons')]],'For any other amount, use the <a href="#converter">converter</a>.')+'</div>'
+
+# How to use it: one tall calculator, cut level with the step that explains each part. The job is an 8 x 4 ft bed, 6 in deep
+shp=dict(re.findall(r"^  (\w+): \{ name:.*?svg: `(.*?)`",open('calculator.js').read(),re.S|re.M))
+v0=8*4*.5; v1=v0*1.1
+parts=['<div class="u-shapes">'+''.join(f'<span{" class=on" if k=="box" else ""}><svg viewBox="30 0 220 160">{shp[k]}</svg>{nm}</span>' for k,nm in [('cube','Cube'),('box','Box'),('cylinder','Cylinder'),('cone','Cone')])+'</div>',
+ ''.join(f'<div class="u-row"><span>{a}</span><span class="u-in"><b>{b}</b><i>{c}</i></span></div>' for a,b,c in [('Length','8','ft'),('Width','4','ft'),('Height or depth','6','in')]),
+ '<div class="u-row"><span>Extra for waste</span><span class="u-in"><b>10%</b><svg viewBox="0 0 12 8"><path d="M1.5 1.5L6 6l4.5-4.5"/></svg></span></div>',
+ f'<div class="u-answer"><span>Volume with 10% extra</span><b>{n(v1)} ft³</b></div><div class="u-list">'+''.join(f'<span>{a}<b>{n(v1*FT3/m)}</b></span>' for a,m in [('Cubic yards',.9144**3),('Cubic meters',1),('Liters',.001),('US gallons',GAL)])+'</div>',
+ f'<div class="u-work"><span>Height or depth: 6 in = 0.5 ft</span><span>8 × 4 × 0.5 = {n(v0)} ft³</span><span>Add 10% extra: {n(v0)} × 1.1 = {n(v1)} ft³</span></div>']
+USE='<p class="lead">Here is one job from start to finish: a garden bed 8 feet long, 4 feet wide and 6 inches deep.</p><ol class="use">'+''.join(f'<li><div class="u-calc" aria-hidden="true">{p}</div><div class="u-text"><h3>{h}</h3><p>{t}</p></div></li>' for p,(h,t) in zip(parts,[
+('Choose a shape.',"Pick the one closest to what you're measuring. If it's a mix of shapes, do one part at a time."),
+('Enter your measurements.','Each box has its own unit, so you can type exactly what your tape measure says.'),
+("Add extra if you're buying material.",'Choose 5% for a tidy, level space and 10% for rough or uneven ground.'),
+('Read your result.','The main answer uses your first unit. The list below it covers feet, yards, meters, liters and gallons.'),
+('Check the steps.','If the number looks wrong, the working shows which measurement to look at again.')]))+'</ol>'+tr('Try this example',shape='box',length='8ft',width='4ft',height='6in',extra='10')

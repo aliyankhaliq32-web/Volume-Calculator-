@@ -215,8 +215,6 @@ table { width: 100%; border-collapse: collapse; }
 .scroll { overflow-x: auto; }
 .list caption { text-align: left; color: var(--muted); padding-bottom: .5rem; }
 .list tr:last-child > * { border-bottom: 0; }
-.how { padding-left: 1.4rem; }
-.how li { margin-bottom: .6rem; padding-left: .3rem; }
 .lead p { margin: 0 0 1rem; }
 div.lead { margin-bottom: .5rem; }
 .list th, .list td { text-align: left; padding: .6rem 1rem .6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -273,6 +271,58 @@ div.lead { margin-bottom: .5rem; }
   .ways dl > div .ways-step, .ways dl > div:nth-child(3) .ways-step { top: 0; left: 1.25rem; transform: translateY(-50%); }
   .ways svg { max-width: 16rem; }
 }
+
+/* How to use it: one tall calculator, with each step level with its part */
+.use { margin: 0 0 1.5rem; padding: 0; list-style: none; counter-reset: use; }
+.use li { counter-increment: use; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 0 6rem; align-items: stretch; }
+.u-calc { position: relative; display: flex; flex-direction: column; justify-content: center; gap: .6rem; padding: 1.5rem 2rem; background: var(--card); border: solid var(--rim); border-width: 0 1px; }
+.use li + li .u-calc { border-top: 1px dashed var(--rim); }
+.use li:first-child .u-calc { border-top-width: 1px; border-radius: 26px 26px 0 0; }
+.use li:last-child .u-calc { border-bottom-width: 1px; border-radius: 0 0 26px 26px; }
+.u-calc::before { content: ""; position: absolute; top: 50%; left: 100%; width: 4.5rem; border-top: 2px solid var(--orange); }
+.u-calc::after { content: counter(use); position: absolute; top: 50%; right: -1.25rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; margin-top: -1.25rem; border-radius: 50%; color: #fff; background: var(--grad); font-size: 1.2rem; font-weight: 700; }
+.u-text { align-self: center; padding: 1.25rem 0; }
+.u-text h3 { margin-bottom: .3rem; }
+.u-text p { margin: 0; max-width: 30rem; }
+.u-shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; }
+.u-shapes span { display: grid; justify-items: center; gap: .25rem; padding: .6rem .25rem; font-weight: 500; line-height: 1.2; border: 1px solid var(--line); border-radius: 12px; }
+.u-shapes .on { color: #fff; background: var(--grad); border-color: transparent; }
+.u-shapes svg { width: 56px; height: 40px; }
+.u-shapes svg * { fill: none; stroke: currentColor; stroke-width: 7; stroke-linejoin: round; }
+.u-shapes svg .m, .u-shapes svg .h, .u-shapes svg text { display: none; }
+.u-row { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: center; gap: .75rem; line-height: 1.2; }
+.u-in { display: flex; background: var(--raised); border: 1px solid var(--edge); border-radius: 11px; overflow: hidden; }
+.u-in > * { padding: .65rem .9rem; font-style: normal; }
+.u-in b { flex: 1; }
+.u-in i { width: 4rem; background: var(--tint); border-left: 1px solid var(--edge); }
+.u-in svg { flex: none; width: .8rem; margin: 0 .9rem; padding: 0; }
+.u-in path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.u-answer { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; padding: .9rem 1.25rem; background: var(--answer); border-radius: 14px; }
+.u-answer b { font-size: 2.2rem; font-style: italic; font-weight: 800; line-height: 1.1; white-space: nowrap; }
+.u-list { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+.u-list span { display: flex; justify-content: space-between; gap: .5rem; padding: .35rem 0; border-bottom: 1px solid var(--line); }
+.u-work { display: grid; gap: .3rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 60rem) {
+  .use li { gap: 0 3.25rem; }
+  .u-calc { padding: 1.25rem 2rem 1.25rem 1.25rem; }
+  .u-shapes { gap: .35rem; }
+  .u-shapes span { font-size: .9rem; }
+  .u-shapes svg { width: 44px; height: 32px; }
+  .u-calc::before { width: 2.5rem; }
+  .u-list { grid-template-columns: minmax(0, 1fr); }
+  .u-row { grid-template-columns: 6rem minmax(0, 1fr); }
+}
+@media (max-width: 40rem) {
+  .use li { grid-template-columns: minmax(0, 1fr); }
+  .use li + li { margin-top: 2rem; }
+  .use li .u-calc, .use li:first-child .u-calc, .use li:last-child .u-calc, .use li + li .u-calc { order: 1; border: 1px solid var(--rim); border-radius: 18px; padding: 1.1rem; }
+  .u-calc::before { display: none; }
+  .use li { position: relative; }
+  .u-calc { position: static; }
+  .u-calc::after { top: 0; left: 0; right: auto; margin: 0; }
+  .u-text { padding: .3rem 0 .9rem 3.4rem; }
+}
+@media (max-width: 22.5rem) { .u-shapes { grid-template-columns: 1fr 1fr; } }
 
 /* Measuring: each drawing stands on one long tape */
 :root { --tape: #f7bf2b; --soft: #fbe3cf; --body: #d9a77f; --body2: #b97f54; --stone: #a9a29c; --dirt: #7a4a27; --pool: #62b8d6; }

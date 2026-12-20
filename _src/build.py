@@ -151,11 +151,7 @@ def defs(items): return '<dl class="mistakes">'+''.join(f'<div><dt>{a}</dt><dd>{
 exec(open('_src/measure.py').read())
 more=f'''<section class="block" id="how">
 <h2>How to use the volume calculator</h2>
-<ol class="lead how"><li><b>Choose a shape.</b> Pick the one closest to what you're measuring. If it's a mix of shapes, do one part at a time.</li>
-<li><b>Enter your measurements.</b> Each box has its own unit, so you can type exactly what your tape measure says.</li>
-<li><b>Add extra if you're buying material.</b> Choose 5% for a tidy, level space and 10% for rough or uneven ground.</li>
-<li><b>Read your result.</b> The main answer uses your first unit. The list below it covers feet, yards, meters, liters and gallons.</li>
-<li><b>Check the steps.</b> If the number looks wrong, the working shows which measurement to look at again.</li></ol>
+{USE}
 </section>
 
 <section class="block" id="measure">
