@@ -128,5 +128,6 @@ for k in ORDER:
 <section class="block"><h2>Quick size table</h2><div class="half">{shape_table(*s['tab'])}</div></section>
 <section class="block"><h2>Tips for an accurate answer</h2>{defs(s['tips'])}</section>
 <section class="block faq"><h2>Common questions</h2>{''.join(f'<details id="q{x}"><summary>{a}</summary><p>{b}</p></details>' for x,(a,b) in enumerate(s['faq'],1))}</section>
+{help_links(k)}
 <section class="block"><h2>Other shapes</h2><ul class="more-shapes">{''.join(f'<li><a href="{surl(o)}">{SNAME[o]} volume calculator</a></li>' for o in near)}<li><a href="index.html">All shapes and the bag counter</a></li></ul></section>
 </div>''','<script src="calculator.js" defer></script>\n','shape')

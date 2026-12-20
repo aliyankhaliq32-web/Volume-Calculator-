@@ -753,3 +753,6 @@ nav.foot-col a:hover svg { transform: translateX(3px); }
 .more-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 .more-shapes a { display: inline-block; padding: .4rem 0; font-weight: 600; }
 .tools > div a[aria-current] { color: var(--deep); background: var(--tint); }
+.card-link { margin: .6rem 0 0; font-weight: 600; }
+.shape-cards h3 a { color: inherit; }
+.shape-cards h3 a:hover { color: var(--deep); }

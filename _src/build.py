@@ -52,7 +52,9 @@ NAV={'Home':'M4 11l8-7 8 7M6 9.500V20h12V9.500M10 20v-5.500h4V20','Calculator':'
 SVGS=dict(re.findall(r"^  (\w+): \{ name:.*?svg: `(.*?)`",open('calculator.js').read(),re.S|re.M))
 def shape_icon(k): return '<svg class="mi" viewBox="40 8 200 150" aria-hidden="true">'+''.join(re.findall(r'<(?:path|circle|ellipse|rect)[^>]*class="s[^"]*"[^>]*/>',SVGS[k]))+'</svg>'
 PAGES_CSS='<link rel="stylesheet" href="pages.css">\n'
+exec(open('_src/seo.py').read())
 def page(fn,title,desc,main,script='',kind=''):
+    main,seo_head=seo(fn,title,desc,main,kind)
     cur={'index.html':'Home','volume-calculator-guide.html':'Guide','about.html':'About','contact.html':'Contact','author.html':'Author'}.get(fn,'Blog' if fn.startswith('blog') else None)
     link=lambda h,n:f'<a href="{h}"{" aria-current=page" if n==cur else ""}>{ic(NAV[n])}{n}</a>'
     calcs=f'<a class="all" href="index.html#calculator">{ic(NAV["Calculator"])}Volume Calculator (all shapes)</a>'+''.join(f'<a href="{shape_url(k)}"{" aria-current=page" if fn==shape_url(k) else ""}>{shape_icon(k)}{n} Volume Calculator</a>' for k,n in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular Prism'),('tube','Pipe')])
@@ -60,7 +62,7 @@ def page(fn,title,desc,main,script='',kind=''):
     nav2=link('volume-calculator-guide.html','Guide')+link('about.html','About')+link('contact.html','Contact')
     tools='<div class="mega-grid">'+''.join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}><img src="images/{i}.webp" alt="" width="{w}" height="{v}" loading="lazy"{" class=cut" if i[:2]=="h_" else ""}><span><b>{n}</b><small>{s}</small></span></a>' for h,n,s,i,w,v in TOOLS)+f'</div><p><a class="btn-go" href="index.html#calculator">{ic(CUBE)}Calculate a volume</a></p>'
     url=BASE+('' if fn=='index.html' else fn)
-    open(fn,'w').write(f'''<!DOCTYPE html>
+    open(fn,'w').write(pics(f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -70,10 +72,10 @@ def page(fn,title,desc,main,script='',kind=''):
 <link rel="canonical" href="{url}">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if kind=="post" or fn==GUIDE else "website"}">
 <meta property="og:site_name" content="VolumeCalc">
 <meta property="og:url" content="{url}">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
+{seo_head}<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/{"plus-jakarta-sans" if kind else "source-serif-4"}.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 {PAGES_CSS if kind else ""}<script>document.documentElement.classList.add('js');try{{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}}catch{{}}</script>
@@ -98,7 +100,7 @@ def page(fn,title,desc,main,script='',kind=''):
 {FOOT}
 </body>
 </html>
-''')
+'''))
 def img(n,alt): return f'<img class="pic" src="images/{n}.webp" alt="{alt}" width="1000" height="800" loading="lazy">'
 def tr(label,**k): return f"<button type=\"button\" class=\"linkish\" data-try='{json.dumps(k)}'>{label}</button>"
 cards=[
@@ -174,6 +176,55 @@ faq+=[('How do I work out how many bags of soil I need?','Find the volume in cub
 ('How can I measure an object with an odd shape?','If it is safe to get wet, put it in a container of water and measure how far the level rises. Multiply that rise by the inside length and width of the container.'),
 ('What does the straight length of a capsule mean?','It is the middle section only, without the two rounded ends. If you know the full length, take away the radius twice.'),
 ('Does the calculator save my numbers?','No. Everything happens in your browser, and the numbers are gone when you close or reload the page.')]
+posts=[
+('blog-soil-for-raised-bed.html','garden','Wooden raised garden bed filled with soil and young plants','How Much Soil Do You Need for a Raised Bed?','Work out how much soil a raised bed needs in cubic feet, how many bags to buy, and how to spend less on a deep bed.','box','''
+<p>Soil bags look big in the store and small in the garden. A quick sum before you go will tell you how many to load into the car.</p>
+<h2>Start with three measurements</h2>
+<p>Measure the length and width inside the boards, then decide how deep the soil will be. Leave an inch or two free at the top, so water and mulch don't spill over the side.</p>
+<p>Multiply the three numbers together. If your depth is in inches, divide it by 12 first to turn it into feet.</p>
+<h2>An example</h2>
+<p>Say your bed is 8 ft long and 4 ft wide, and you want 10 in of soil.</p>
+<ul><li>10 ÷ 12 = 0.83 ft deep</li><li>8 × 4 × 0.83 = about 26.7 cubic feet</li><li>With 10% extra for settling: about 29.3 cubic feet</li></ul>
+<p>Here is what that means in bags:</p>
+<ul><li>1 cubic foot bags: 30</li><li>1.5 cubic foot bags: 20</li><li>2 cubic foot bags: 15</li></ul>
+<h2>Bags or a bulk delivery?</h2>
+<p>That same bed needs a little over 1 cubic yard. At around that size, ask a local supplier for a bulk price and compare it with the bags. Remember to include the delivery fee, and think about where the truck can tip the load.</p>
+<h2>Filling a deep bed for less</h2>
+<p>Many vegetables don't need rich soil all the way down. If your bed is deep, you can fill the bottom with logs, branches and leaves, then put good soil on top. The wood breaks down slowly, so the level will sink and need topping up each year.</p>
+<h2>Before you buy</h2>
+<p>Check the bag label for the volume, not only the weight. Wet soil weighs more than dry soil, so two bags of the same weight can fill very different spaces.</p>
+<p>For other sizes, see the <a href="quick-tables.html#garden">garden bed soil table</a>. If your planter is round, use the <a href="cylinder-volume-calculator.html">cylinder volume calculator</a> instead.</p>'''),
+('blog-concrete-for-slab.html','slab','Concrete slab inside a wooden frame, with a trowel and bags of cement','How to Work Out Concrete for a Slab','Find out how much concrete your slab needs in cubic yards or bags, with a worked example and tips on ordering extra.','box','''
+<p>Concrete doesn't wait. Once you start pouring, you want enough on site to finish, because fresh concrete doesn't bond well to a section that has already set.</p>
+<h2>Measure the frame, not the plan</h2>
+<p>Measure the length and width inside your wooden frame after it's fixed in place. Then check the depth in several spots, from the top of the frame down to the ground. Use the average, as the base is rarely level.</p>
+<h2>An example</h2>
+<p>Take a patio 12 ft long and 10 ft wide, poured 4 in thick.</p>
+<ul><li>4 ÷ 12 = 0.333 ft thick</li><li>12 × 10 × 0.333 = about 40 cubic feet</li><li>40 ÷ 27 = about 1.48 cubic yards</li><li>With 10% extra: 44 cubic feet, or about 1.63 cubic yards</li></ul>
+<h2>How many bags is that?</h2>
+<p>An 80 lb bag of concrete mix usually makes about 0.6 cubic feet, and a 60 lb bag makes about 0.45. For 44 cubic feet, that's 74 large bags or 98 smaller ones. Yields vary, so check the number printed on your bag.</p>
+<p>That is a lot of mixing by hand. For anything much bigger than a small pad, ask for a ready-mix price. Suppliers often have a minimum order or a fee for small loads.</p>
+<h2>Thickness makes a big difference</h2>
+<p>Going from 4 in to 6 in adds half as much concrete again. Four inches is common for patios and paths, while areas that carry vehicles are often thicker. Check your local building rules, or ask a builder, before you decide.</p>
+<h2>Don't forget the edges</h2>
+<p>If the slab has thicker edges or footings, treat them as separate boxes. Work out each one and add it to your total.</p>
+<p>For other sizes, see the <a href="quick-tables.html#concrete">concrete slab table</a>. Adding a ramp? Use the <a href="triangular-prism-volume-calculator.html">triangular prism volume calculator</a>. For round post holes, use the <a href="cylinder-volume-calculator.html">cylinder volume calculator</a>.</p>'''),
+('blog-round-pool-gallons.html','pool','Round above-ground pool with a ladder and an orange swim ring','How Many Gallons Are in a Round Pool?','Work out how many gallons your round pool holds, use a quick shortcut, and estimate how long it will take to fill.','cylinder','''
+<p>You need to know how much water your pool holds to add the right amount of chemicals. It also helps you guess how long the hose will be running.</p>
+<h2>Two measurements are enough</h2>
+<p>Measure straight across the pool from one inside wall to the other. Then measure the depth of the water itself. The wall is always higher than the water, so don't use its height.</p>
+<h2>An example</h2>
+<p>Your pool is 15 ft across and the water is 4 ft deep.</p>
+<ul><li>Radius: 15 ÷ 2 = 7.5 ft</li><li>Volume: 3.1416 × 7.5 × 7.5 × 4 = about 707 cubic feet</li><li>Gallons: 707 × 7.48 = about 5,288 US gallons</li></ul>
+<h2>The quick shortcut</h2>
+<p>Multiply the width by itself, then by the depth, then by 5.9. For the same pool, that's 15 × 15 × 4 × 5.9 = 5,310 gallons. It's close enough for a quick check.</p>
+<h2>If the floor slopes</h2>
+<p>When the floor slopes evenly from one side to the other, add the shallowest and deepest water levels and divide by two. Use that average as your depth.</p>
+<h2>How long will it take to fill?</h2>
+<p>Time how long your hose takes to fill a 5-gallon bucket. If it takes 40 seconds, that's 7.5 gallons a minute. The pool above would take about 705 minutes, or nearly 12 hours.</p>
+<h2>Adding chemicals</h2>
+<p>Use your gallon figure with the dosing chart on the product label, and always follow the label's safety directions. If the water level drops, work out the volume again, because a half-full pool needs half the dose.</p>
+<p>For other sizes, see the <a href="quick-tables.html#pools">round pool gallons table</a>, or enter your own numbers in the <a href="cylinder-volume-calculator.html">cylinder volume calculator</a>.</p>''')]
 waves='''<svg class="waves" viewBox="0 0 1536 1056" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="w1" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff3ea"/><stop offset=".6" stop-color="#fdd3ae"/><stop offset="1" stop-color="#fb9a4b"/></linearGradient><linearGradient id="w2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fdc79b"/><stop offset="1" stop-color="#fff3ea"/></linearGradient></defs><path fill="#fef1e8" d="M0 120c70 10 110 90 92 180S40 400 0 440z"/><path fill="#feeadb" d="M520 470c220-40 250-370 420-372 170-2 190 30 330 40 120 8 200-40 266-118v560C1200 640 800 600 520 470z"/><path fill="url(#w1)" d="M640 450c190-20 240-200 390-230 190-38 360-20 506-200v640c-200-60-600-20-896-210z"/><path fill="url(#w2)" d="M0 870c90 20 110 100 190 130s150 40 200 56H0z"/><path fill="#feeadb" d="M1536 570c-90 40-100 170-90 260s40 150 90 170z"/></svg>'''
 opt=''.join(f'<option value="{v}">{n}</option>' for v,n in [('0','None'),('5','5%'),('10','10%')])
 home=f'''<div class="top">
@@ -260,11 +311,11 @@ home=f'''<div class="top">
 <h2>Volume formulas, with real examples</h2>
 <p class="lead">Nearly everything you'll measure is close to one of these six shapes. Choose "Try this example" to load the numbers into the calculator.</p>
 <div class="shape-cards">
-{chr(10).join(f'<article>{img(n,a)}<h3>{t}</h3><p class="formula">{f}</p><p>{d}</p>{tr("Try this example",**k)}</article>' for n,a,t,f,d,k in cards)}
+{chr(10).join(f'<article>{img(n,a)}<h3>{t}</h3><p class="formula">{f}</p><p>{d}</p>{tr("Try this example",**k)}<p class="card-link"><a href="{shape_url(k["shape"])}">{t} volume calculator</a></p></article>' for n,a,t,f,d,k in cards)}
 </div>
 <h3 style="margin-top:3rem">Four more shapes</h3>
 <div class="scroll"><table class="list"><thead><tr><th scope="col">Shape</th><th scope="col">Formula</th><th scope="col">Good for</th></tr></thead><tbody>
-{''.join(f'<tr><th scope="row">{a}</th><td>{b}</td><td>{c}</td></tr>' for a,b,c in formulas)}
+{''.join(f'<tr><th scope="row"><a href="{shape_url(k)}">{a}</a></th><td>{b}</td><td>{c}</td></tr>' for (a,b,c),k in zip(formulas,['hemisphere','capsule','prism','tube']))}
 </tbody></table></div>
 </section>
 
@@ -282,6 +333,19 @@ home=f'''<div class="top">
 {slips()}
 </section>
 
+<section class="block" id="guides">
+<h2>Guides for common projects</h2>
+<p class="lead">Want the whole job explained? Each article works through a real example. For the basics, start with <a href="volume-calculator-guide.html">how to calculate volume</a>.</p>
+<div class="shape-cards">
+{''.join(f'<article>{img(o[1],o[2])}<h3><a href="{o[0]}">{o[3]}</a></h3><p>{o[4]}</p></article>' for o in posts)}
+</div>
+</section>
+
+<section class="block" id="all-calculators">
+<h2>All volume calculators and tools</h2>
+<ul class="more-shapes">{''.join(f'<li><a href="{shape_url(k)}">{a} volume calculator</a></li>' for k,a in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular prism'),('tube','Pipe')])}<li><a href="volume-converter.html">Volume unit converter</a></li><li><a href="volume-formulas.html">Volume formulas with diagrams</a></li><li><a href="quick-tables.html">Quick volume tables</a></li><li><a href="blog.html">Volume tips and articles</a></li></ul>
+</section>
+
 <section class="block faq faq-home" id="faq">
 <header><p class="faq-kick">Got questions?</p><h2>Frequently Asked <span>Questions</span></h2><p>Everything you need to know about the volume calculator, from units and shapes to ordering the right amount of material.</p></header>
 {faq_groups()}
@@ -290,52 +354,6 @@ home=f'''<div class="top">
 </div>'''
 page('index.html','Volume Calculator: 10 Shapes, Steps &amp; Unit Converter','Free volume calculator for 10 shapes. Get cubic feet, cubic meters, liters and gallons with the steps shown, plus a bag counter and unit converter.',home,'<script src="calculator.js" defer></script>\n')
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'shapes.py')).read())
-posts=[
-('blog-soil-for-raised-bed.html','garden','Wooden raised garden bed filled with soil and young plants','How Much Soil Do You Need for a Raised Bed?','Work out how much soil a raised bed needs, how many bags to buy, and how to spend less on a deep bed.','box','''
-<p>Soil bags look big in the store and small in the garden. A quick sum before you go will tell you how many to load into the car.</p>
-<h2>Start with three measurements</h2>
-<p>Measure the length and width inside the boards, then decide how deep the soil will be. Leave an inch or two free at the top, so water and mulch don't spill over the side.</p>
-<p>Multiply the three numbers together. If your depth is in inches, divide it by 12 first to turn it into feet.</p>
-<h2>An example</h2>
-<p>Say your bed is 8 ft long and 4 ft wide, and you want 10 in of soil.</p>
-<ul><li>10 ÷ 12 = 0.83 ft deep</li><li>8 × 4 × 0.83 = about 26.7 cubic feet</li><li>With 10% extra for settling: about 29.3 cubic feet</li></ul>
-<p>Here is what that means in bags:</p>
-<ul><li>1 cubic foot bags: 30</li><li>1.5 cubic foot bags: 20</li><li>2 cubic foot bags: 15</li></ul>
-<h2>Bags or a bulk delivery?</h2>
-<p>That same bed needs a little over 1 cubic yard. At around that size, ask a local supplier for a bulk price and compare it with the bags. Remember to include the delivery fee, and think about where the truck can tip the load.</p>
-<h2>Filling a deep bed for less</h2>
-<p>Many vegetables don't need rich soil all the way down. If your bed is deep, you can fill the bottom with logs, branches and leaves, then put good soil on top. The wood breaks down slowly, so the level will sink and need topping up each year.</p>
-<h2>Before you buy</h2>
-<p>Check the bag label for the volume, not only the weight. Wet soil weighs more than dry soil, so two bags of the same weight can fill very different spaces.</p>'''),
-('blog-concrete-for-slab.html','slab','Concrete slab inside a wooden frame, with a trowel and bags of cement','How to Work Out Concrete for a Slab','Find out how much concrete your slab needs in cubic yards or bags, with a worked example and tips on ordering extra.','box','''
-<p>Concrete doesn't wait. Once you start pouring, you want enough on site to finish, because fresh concrete doesn't bond well to a section that has already set.</p>
-<h2>Measure the frame, not the plan</h2>
-<p>Measure the length and width inside your wooden frame after it's fixed in place. Then check the depth in several spots, from the top of the frame down to the ground. Use the average, as the base is rarely level.</p>
-<h2>An example</h2>
-<p>Take a patio 12 ft long and 10 ft wide, poured 4 in thick.</p>
-<ul><li>4 ÷ 12 = 0.333 ft thick</li><li>12 × 10 × 0.333 = about 40 cubic feet</li><li>40 ÷ 27 = about 1.48 cubic yards</li><li>With 10% extra: 44 cubic feet, or about 1.63 cubic yards</li></ul>
-<h2>How many bags is that?</h2>
-<p>An 80 lb bag of concrete mix usually makes about 0.6 cubic feet, and a 60 lb bag makes about 0.45. For 44 cubic feet, that's 74 large bags or 98 smaller ones. Yields vary, so check the number printed on your bag.</p>
-<p>That is a lot of mixing by hand. For anything much bigger than a small pad, ask for a ready-mix price. Suppliers often have a minimum order or a fee for small loads.</p>
-<h2>Thickness makes a big difference</h2>
-<p>Going from 4 in to 6 in adds half as much concrete again. Four inches is common for patios and paths, while areas that carry vehicles are often thicker. Check your local building rules, or ask a builder, before you decide.</p>
-<h2>Don't forget the edges</h2>
-<p>If the slab has thicker edges or footings, treat them as separate boxes. Work out each one and add it to your total.</p>'''),
-('blog-round-pool-gallons.html','pool','Round above-ground pool with a ladder and an orange swim ring','How Many Gallons Are in a Round Pool?','Work out how many gallons your round pool holds, use a quick shortcut, and estimate how long it will take to fill.','cylinder','''
-<p>You need to know how much water your pool holds to add the right amount of chemicals. It also helps you guess how long the hose will be running.</p>
-<h2>Two measurements are enough</h2>
-<p>Measure straight across the pool from one inside wall to the other. Then measure the depth of the water itself. The wall is always higher than the water, so don't use its height.</p>
-<h2>An example</h2>
-<p>Your pool is 15 ft across and the water is 4 ft deep.</p>
-<ul><li>Radius: 15 ÷ 2 = 7.5 ft</li><li>Volume: 3.1416 × 7.5 × 7.5 × 4 = about 707 cubic feet</li><li>Gallons: 707 × 7.48 = about 5,288 US gallons</li></ul>
-<h2>The quick shortcut</h2>
-<p>Multiply the width by itself, then by the depth, then by 5.9. For the same pool, that's 15 × 15 × 4 × 5.9 = 5,310 gallons. It's close enough for a quick check.</p>
-<h2>If the floor slopes</h2>
-<p>When the floor slopes evenly from one side to the other, add the shallowest and deepest water levels and divide by two. Use that average as your depth.</p>
-<h2>How long will it take to fill?</h2>
-<p>Time how long your hose takes to fill a 5-gallon bucket. If it takes 40 seconds, that's 7.5 gallons a minute. The pool above would take about 705 minutes, or nearly 12 hours.</p>
-<h2>Adding chemicals</h2>
-<p>Use your gallon figure with the dosing chart on the product label, and always follow the label's safety directions. If the water level drops, work out the volume again, because a half-full pool needs half the dose.</p>''')]
 exec(open(os.path.join(HERE,'inner.py')).read())
 sh=[('Cube','cube'),('Box','box'),('Cylinder','cylinder'),('Sphere','sphere'),('Cone','cone'),('Pyramid','pyramid'),('Hemisphere','hemisphere'),('Capsule','capsule'),('Triangular prism','prism'),('Tube or pipe','tube')]
 idx=[[f'{a} volume calculator','Calculator',shape_url(b)] for a,b in sh]
@@ -349,4 +367,5 @@ idx+=[['About VolumeCalc','Page','about.html'],['Contact','Page','contact.html']
 import os
 tpl=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'site.tpl.js')).read()
 open('site.js','w').write(tpl.replace('__INDEX__',json.dumps(idx,ensure_ascii=False,indent=0).replace('[\n','[').replace('\n]',']').replace(',\n"',', "')))
-open('sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{p}</loc></url>\n' for p in ['',*[surl(k) for k in ORDER],'volume-converter.html','volume-formulas.html','quick-tables.html','blog.html',*[o[0] for o in posts],'volume-calculator-guide.html','about.html','author.html','contact.html','privacy.html','terms.html'])+'</urlset>\n')
+open('sitemap.xml','w').write(sitemap(['',*[surl(k) for k in ORDER],'volume-converter.html','volume-formulas.html','quick-tables.html','blog.html',*[o[0] for o in posts],'volume-calculator-guide.html','about.html','author.html','contact.html','privacy.html','terms.html']))
+open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')
