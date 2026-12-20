@@ -1,22 +1,12 @@
 # Drawings for three homepage sections: measuring, working out by hand, and the quick tables
-def tape(x1,y1,x2,y2):
-    L=math.hypot(x2-x1,y2-y1); a=math.degrees(math.atan2(y2-y1,x2-x1)); k=max(2,round(L/9))
-    ticks=''.join(f'M{L*i/k:.1f} -7v{8 if i%5==0 else 5}' for i in range(1,k))
-    return f'<g transform="translate({x1} {y1}) rotate({a:.1f})"><rect class="t-band" y="-7" width="{L:.0f}" height="14" rx="1"/><path class="t-tick" d="{ticks}"/><path class="t-end" d="M0-11v22M{L:.0f}-11v22"/></g>'
-def wrong(d): return f'<path class="t-bad" d="{d}"/>'
-MEAS=[('Measure inside for capacity','To find what a tank, planter or box can hold, measure between the inner walls. Outside measurements include the thickness of the material.',
- '<path class="m-soft" d="M72 72h156v96H72z"/><path class="m-body" d="M48 60h24v108h156V60h24v132H48z"/>'+tape(72,116,228,116)+wrong('M48 36h204M48 28v16M252 28v16')),
-('Measure outside for space','To find out if a box will fit in a car or on a shelf, use its widest outside points, including handles and lids.',
- '<path class="m-line" d="M76 112H52v36h24M224 112h24v36h-24"/><path class="m-body" d="M76 92h148v100H76z"/><path class="m-dark" d="M64 72h172v22H64z"/><path class="m-thin" d="M49 50v60M251 50v60"/>'+tape(49,40,251,40)+wrong('M76 168h148M76 160v16M224 160v16')),
-('Find the true diameter','Move the tape across the circle until you get the largest number. That is the diameter, and half of it is the radius.',
- '<circle class="m-body" cx="150" cy="104" r="88"/><circle class="m-soft" cx="150" cy="104" r="76"/>'+wrong('M95 52h110M89 156h122')+tape(74,104,226,104)),
-('No way to reach across?','Wrap a tape around the outside and divide that length by 3.14. This gives you the diameter of a pipe, post or tree trunk.',
- '<path class="m-body" d="M92 34v158h116V34z"/><ellipse class="m-soft" cx="150" cy="34" rx="58" ry="16"/><ellipse class="m-ring" cx="150" cy="34" rx="36" ry="9"/><ellipse class="m-ring" cx="150" cy="34" rx="15" ry="4"/><path class="t-band" d="M92 98q58 30 116 0v15q-58 30-116 0z"/><path class="t-band" d="M204 100l58 14v15l-58-14z"/><path class="t-tick" d="M104 103v6M116 107v8M128 110v6M140 112v6M152 113v8M164 112v6M176 110v6M188 106v8M214 102v6M226 105v8M238 108v6M250 111v6"/><path class="t-end" d="M262 109v25"/>'),
-('Average an uneven depth','Measure the depth in four or five places, add the numbers together and divide by how many you took.',
- '<path class="m-body" d="M10 62h30c4 40 10 62 34 66s28 34 56 36 28-30 54-34 26 18 44 12 28-40 32-80h30v130H10z"/><path class="m-thin" d="M40 62h220"/>'+''.join(tape(x,62,x,y) for x,y in [(66,125),(108,157),(150,154),(192,129),(230,141)])),
-('Measure height straight up','For a cone, pyramid or pile, height goes from the ground to the tip in a straight line. The sloping side is longer and gives too big an answer.',
- '<path class="m-body" d="M150 34l112 158H38z"/><path class="m-shade" d="M150 34l112 158H182z"/>'+wrong('M163 24l116 163M155 30l16-12M271 193l16-12')+tape(150,192,150,34))]
-MEASURE='<p class="m-key"><span><svg viewBox="0 0 64 22" aria-hidden="true">'+tape(3,11,61,11)+'</svg>Put your tape here</span><span><svg viewBox="0 0 64 22" aria-hidden="true">'+wrong('M3 11h58M3 4v14M61 4v14')+'</svg>Not here</span></p><dl class="taped">'+''.join(f'<div><dt><span class="m-art"><svg viewBox="0 0 300 192" aria-hidden="true">{art}</svg></span>{h}</dt><dd>{t}</dd></div>' for h,t,art in MEAS)+'</dl>'
+MEAS=[('Measure inside for capacity','To find what a tank, planter or box can hold, measure between the inner walls. Outside measurements include the thickness of the material.'),
+('Measure outside for space','To find out if a box will fit in a car or on a shelf, use its widest outside points, including handles and lids.'),
+('Find the true diameter','Move the tape across the circle until you get the largest number. That is the diameter, and half of it is the radius.'),
+('No way to reach across?','Wrap a tape around the outside and divide that length by 3.14. This gives you the diameter of a pipe, post or tree trunk.'),
+('Average an uneven depth','Measure the depth in four or five places, add the numbers together and divide by how many you took.'),
+('Measure height straight up','For a cone, pyramid or pile, height goes from the ground to the tip in a straight line. The sloping side is longer and gives too big an answer.')]
+# measure.js draws the scene and moves the tape. Without it, the list still reads on its own
+MEASURE='<div class="bench"><div class="stage" id="stage"><svg viewBox="70 30 500 350" role="img" aria-label="" id="scene"></svg><div class="stage-read"><p><b id="read"></b><span id="read-of"></span></p><p id="verdict"></p></div><label for="tape">Drag to move the tape</label><input type="range" id="tape" min="0" max="100" value="100" autocomplete="off"><div class="stage-ends"><span id="end-a"></span><span id="end-b"></span></div></div><ol>'+''.join(f'<li{" class=on" if i==0 else ""}><h3><button type="button" aria-pressed="{"true" if i==0 else "false"}">{h}</button></h3><p>{t}</p></li>' for i,(h,t) in enumerate(MEAS))+'</ol></div>\n<script src="measure.js" defer></script>'
 
 # Working out by hand: each step has its own picture, drawn at the same scale
 ring='<circle class="h-line" cx="60" cy="45" r="38"/>'
