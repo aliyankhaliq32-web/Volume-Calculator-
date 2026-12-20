@@ -267,10 +267,10 @@ home=f'''<div class="top">
 {slips()}
 </section>
 
-<section class="block faq" id="faq">
-<h2>Common questions</h2>
+<section class="block faq faq-home" id="faq">
+<header><p class="faq-kick">Got questions?</p><h2>Frequently Asked <span>Questions</span></h2><p>Everything you need to know about the volume calculator, from units and shapes to ordering the right amount of material.</p></header>
 {faq_groups()}
-<p style="margin-top:1.5rem">Want more detail on measuring? Read the <a href="volume-calculator-guide.html">full guide to volume</a>.</p>
+<p class="faq-more">Want more detail on measuring? Read the <a href="volume-calculator-guide.html">full guide to volume</a>.</p>
 </section>
 </div>'''
 page('index.html','Volume Calculator: 10 Shapes, Steps &amp; Unit Converter','Free volume calculator for 10 shapes. Get cubic feet, cubic meters, liters and gallons with the steps shown, plus a bag counter and unit converter.',home,'<script src="calculator.js" defer></script>\n')

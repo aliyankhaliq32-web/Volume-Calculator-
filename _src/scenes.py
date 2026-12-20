@@ -12,9 +12,8 @@ SETTLE='''<div class="settle"><div class="bed"><svg id="bed-scene" viewBox="0 0 
 <div><h3>So fill it a little too high</h3><p>That's why a bed filled exactly to the top rarely stays that way. Order a little extra, fill slightly above the edge and keep some back for topping up. For driveways and foundations, ask your supplier whether their figures are for loose or compacted material.</p></div></div>
 <div class="settle-wet"><div class="wet-try"><svg id="wet" viewBox="0 0 420 190" role="img" aria-label="A sealed tank of liquid beside a thermometer"></svg><label for="wet-heat">Warm up the tank</label><input type="range" id="wet-heat" min="0" max="100" value="60" autocomplete="off"><div class="ends"><span>Cold</span><span>Hot</span></div></div><div><h3>Liquids go the other way</h3><p>Liquids change too. Most expand as they warm up, so leave some space at the top of a sealed tank.</p><p class="ways-note" id="wet-note" aria-live="polite"></p></div></div></div>
 <script src="scenes.js" defer></script>'''
-# Short answers show before the question is opened. Numbers match the order of the faq list, so #q links keep working
-SHORT={1:'Yes',2:'ft + in',3:'÷ 2',4:'27 to 1',5:'1,000',6:'3.79 or 4.55 L',7:'Volume ÷ bag',8:'÷ 1,728',9:'L × W × H',10:'Use water',11:'The middle',12:'No'}
+# Two columns, filled top to bottom in list order. Each question keeps its #q number for links and search
 def faq_groups():
-    assert set(SHORT)==set(range(1,len(faq)+1))
-    item=lambda i:f'<details id="q{i}"><summary><span>{faq[i-1][0]}</span><b>{SHORT[i]}</b></summary><p>{faq[i-1][1]}</p></details>'
-    return '<div class="asks">'+''.join(f'<div><h3>{h}</h3>{"".join(map(item,ids))}</div>' for h,ids in [('Using the calculator',(1,2,3,12)),('Units',(4,5,6,8)),('Real jobs',(7,9,10,11))])+'</div>'
+    half=(len(faq)+1)//2
+    item=lambda i:f'<details id="q{i+1}"><summary>{faq[i][0]}</summary><p>{faq[i][1]}</p></details>'
+    return '<div class="asks">'+''.join(f'<div>{"".join(map(item,r))}</div>' for r in (range(half),range(half,len(faq))))+'</div>'

@@ -502,21 +502,29 @@ div.lead { margin-bottom: .5rem; }
   .settle-text, .settle-wet { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Common questions: the short answer shows first, the full one opens below it */
-.asks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 2rem; align-items: start; margin-top: 1.5rem; }
-.asks h3 { margin-bottom: 1rem; }
-.asks details { max-width: none; margin-bottom: .9rem; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
-.asks details:hover { border-color: var(--edge); }
-.asks details[open] { background: var(--tint); border-color: var(--orange); }
-.asks summary { position: relative; display: flex; flex-direction: column-reverse; gap: .3rem; padding: 1.1rem 3.4rem 1.15rem 1.35rem; border-radius: 18px; font-weight: 600; line-height: 1.35; list-style: none; }
+/* Frequently asked questions on the homepage: centered heading, two columns of cards on a full-width wash */
+.faq-home { position: relative; isolation: isolate; margin-top: 5rem; padding: 4.5rem 0 4rem; scroll-margin-top: 0; }
+.faq-home::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); background: linear-gradient(100deg, #ffeadd, #fff4e6 50%, #ffe9d2); }
+[data-theme=dark] .faq-home::before { background: linear-gradient(100deg, #2c1b11, #20160f 50%, #30200f); }
+.faq-home header { max-width: 44rem; margin: 0 auto 3rem; text-align: center; }
+.faq-home header p { margin: 0; font-size: 1.15rem; color: var(--muted); text-wrap: balance; }
+.faq-home header .faq-kick { font-size: .95rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--deep); }
+.faq-home h2 { margin: .6rem 0 1rem; font: 800 clamp(2rem, 4.4vw, 3rem)/1.15 "Figtree", system-ui, sans-serif; letter-spacing: -.025em; }
+.faq-home h2 span { color: var(--deep); background: linear-gradient(95deg, #a83a00, #e8690f); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+[data-theme=dark] .faq-home h2 span { background-image: linear-gradient(95deg, #ff9a4d, #ffcf8a); }
+.asks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.15rem; align-items: start; max-width: 66rem; margin: 0 auto; }
+.asks > div { display: grid; gap: 1.15rem; }
+.asks details { max-width: none; border: 1px solid #f6dfcd; border-radius: 18px; background: var(--raised); }
+[data-theme=dark] .asks details { border-color: var(--line); }
+.asks details:hover, .asks details[open] { border-color: var(--orange); }
+.asks summary { position: relative; display: flex; align-items: center; min-height: 4.5rem; padding: 1rem 4.6rem 1rem 1.5rem; border-radius: 18px; font-size: 1.1rem; font-weight: 600; line-height: 1.35; list-style: none; }
 .asks summary::-webkit-details-marker { display: none; }
-.asks summary b { font: 700 2rem/1.15 var(--serif); letter-spacing: -.02em; color: var(--deep); }
-.asks summary::before, .asks summary::after { content: ""; position: absolute; top: 2.15rem; right: 1.4rem; width: 1.05rem; height: 2.5px; border-radius: 2px; background: var(--ink); }
-.asks summary::after { transform: rotate(90deg); transition: transform .2s; }
-.asks [open] summary::after { transform: none; }
+.asks summary::after { content: ""; position: absolute; top: 1.15rem; right: 1.35rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; background: linear-gradient(var(--deep) 0 0) center / .95rem 2px no-repeat, linear-gradient(var(--deep) 0 0) center / 2px .95rem no-repeat, var(--tint); transition: transform .25s; }
+.asks [open] summary::after { transform: rotate(45deg); }
 .asks summary:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
-.asks details p { margin: 0; padding: 0 1.35rem 1.25rem; }
-@media (max-width: 64rem) { .asks { grid-template-columns: minmax(0, 1fr); } .asks > div { max-width: 44rem; } }
+.faq .asks details p { margin: 0; padding: 0 1.5rem 1.35rem; }
+.faq-more { margin: 2.25rem 0 0; text-align: center; }
+@media (max-width: 48rem) { .asks { grid-template-columns: minmax(0, 1fr); } .faq-home { padding: 3.25rem 0 3rem; } .faq-home header { margin-bottom: 2rem; } }
 @media (prefers-reduced-motion: reduce) { .asks summary::after { transition: none; } }
 
 /* Mistakes, shown as how much you would end up ordering */
