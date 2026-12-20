@@ -106,6 +106,22 @@ import math
 FT3=.3048**3; GAL=.003785411784
 def n(x,d=2): return f'{x:,.{d}f}'.rstrip('0').rstrip('.') if d else f'{x:,.0f}'
 def table(head,rows,cap): return '<div class="panel scroll"><table class="list"><caption>'+cap+'</caption><thead><tr>'+''.join(f'<th scope="col">{h}</th>' for h in head)+'</tr></thead><tbody>'+''.join('<tr><th scope="row">'+r[0]+'</th>'+''.join(f'<td>{c}</td>' for c in r[1:])+'</tr>' for r in rows)+'</tbody></table></div>'
+# One 4 x 1.5 x 2 ft tank, drawn once for each kind of measurement
+def tank_art(kind):
+    base='M50 150h144l38-26H88z'; front='M50 78h144v72H50z'; top='M50 78l38-26h144l-38 26z'; side='M194 78l38-26v72l-38 26z'
+    glass=f'<path class="d-back" d="M88 52v72h144M88 124l-38 26"/>'; edge=f'<path class="d-edge" d="{front}{top}M194 150l38-26V52"/>'
+    if kind=='area': return f'<path class="d-fill" d="{base}"/><path class="d-grid" d="M86 150l38-26M122 150l38-26M158 150l38-26M75.300 132.700h144"/>'+f'<path class="d-ghost" d="{front}{top}M194 150l38-26V52M88 52v72"/><path class="d-edge" d="{base}"/><text x="122" y="172">4 ft</text><text x="236" y="147">1.5 ft</text>'
+    if kind=='volume': return f'<path class="d-fill" d="{front}"/><path class="d-light" d="{top}"/><path class="d-deep" d="{side}"/><path class="d-grid" d="M86 150V78l38-26M122 150V78l38-26M158 150V78l38-26M50 114h144l38-26M75.300 60.700h144v72"/>{edge}<text x="122" y="172">4 ft</text><text x="236" y="147">1.5 ft</text><text x="28" y="118">2 ft</text>'
+    water='<path class="d-water" d="M50 88c12-5 24-5 36 0s24 5 36 0 24-5 36 0 24 5 36 0v62H50z"/><path class="d-water2" d="M194 88l38-26v62l-38 26z"/><path class="d-water3" d="M50 88l38-26h144l-38 26c-12 5-24 5-36 0s-24-5-36 0-24 5-36 0-24-5-36 0z"/>'
+    if kind=='capacity': return glass+water+edge+'<path class="d-edge" d="M50 134.500h14M50 119h9M50 103.500h14M50 88h9"/><text x="122" y="172">full to the line</text>'
+    return '<g transform="translate(0 -14)">'+glass+water+edge+'</g><path class="d-light" d="M36 136l20-13h182l-20 13z"/><path class="d-edge" d="M36 136l20-13h182l-20 13z"/><path class="d-scale" d="M44 138h166l12 46a5 5 0 0 1-5 6H37a5 5 0 0 1-5-6z"/><rect class="d-dial" x="86" y="148" width="82" height="30" rx="7"/><text class="d-read" x="127" y="169">340 kg</text>'
+def four_ways():
+    rows=[('area','Area','6 ft²','','The size of a flat surface, in square feet or square meters. You need it for flooring, tiles and turf.','The bottom of the tank shaded: 4 by 1.5 feet'),
+    ('volume','Volume','12 ft³','× 2 ft tall','The space a solid thing fills, in cubic feet or cubic meters. You need it for soil, gravel and concrete.','The whole tank shaded and split into one-foot blocks'),
+    ('capacity','Capacity','340 liters','× 28.3 liters','How much a container can hold, often in liters or gallons. It comes from the inside measurements.','The tank filled with water'),
+    ('weight','Weight','340 kg','× 1 kg a liter','How heavy something is. Two things with the same volume can weigh very different amounts, so you need the density to go from one to the other.','The full tank standing on a scale that reads 340 kg')]
+    return '<div class="ways"><p class="ways-top">Here is one fish tank, measured four ways. It is 4 ft long, 1.5 ft wide and 2 ft tall.</p><dl>'+''.join(f'<div><dt><svg viewBox="0 0 270 195" role="img" aria-label="{alt}">{tank_art(k)}</svg>{name}</dt>'+(f'<dd class="ways-step">{step}</dd>' if step else '')+f'<dd class="ways-num">{num}</dd><dd>{txt}</dd></div>' for k,name,num,step,txt,alt in rows)+'</dl><p class="ways-end">Water makes this easy to picture. One liter of water weighs about 1 kilogram, so a tank holding 340 liters carries about 340 kilograms of water. Check that a shelf, floor or balcony can take the load before you fill anything large.</p></div>'
+FOUR_WAYS=four_ways()
 def defs(items): return '<dl class="mistakes">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in items)+'</dl>'
 soil=table(['Bed size','3 in deep','6 in deep','12 in deep'],[[f'{a} × {b} ft']+[n(a*b*d/12)+' ft³' for d in (3,6,12)] for a,b in [(3,6),(4,4),(4,8),(5,10),(10,10)]],'Soil or mulch needed, in cubic feet')
 conc=table(['Slab size','Cubic feet','Cubic yards','Cubic yards with 10% extra'],[[f'{a} × {b} ft',n(a*b/3),n(a*b/81),n(a*b/81*1.1)] for a,b in [(4,4),(6,8),(10,10),(12,12),(20,20)]],'Concrete for a slab 4 inches thick')
@@ -148,8 +164,7 @@ more=f'''<section class="block" id="how">
 <section class="block" id="differences">
 <h2>Volume, area, capacity and weight</h2>
 <p class="lead">These words get mixed up all the time, and buying by the wrong one is an expensive mistake.</p>
-{defs([('Area','The size of a flat surface, in square feet or square meters. You need it for flooring, tiles and turf.'),('Volume','The space a solid thing fills, in cubic feet or cubic meters. You need it for soil, gravel and concrete.'),('Capacity','How much a container can hold, often in liters or gallons. It comes from the inside measurements.'),('Weight','How heavy something is. Two things with the same volume can weigh very different amounts, so you need the density to go from one to the other.')])}
-<p class="lead" style="margin:1.75rem 0 0">Water makes this easy to picture. One liter of water weighs about 1 kilogram, so a tank holding 340 liters carries about 340 kilograms of water. Check that a shelf, floor or balcony can take the load before you fill anything large.</p>
+{FOUR_WAYS}
 </section>
 
 <section class="block" id="settling">
