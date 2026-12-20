@@ -275,6 +275,72 @@ div.lead { margin-bottom: .5rem; }
   .ways svg { max-width: 16rem; }
 }
 
+/* Settling soil. --t runs from 0 (just filled) to 1 (settled) */
+.settle { --t: 1; display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 3.5rem; align-items: center; margin-top: 1.5rem; }
+.settle figure { min-width: 0; margin: 0; padding: 1.25rem 1.75rem 1.5rem; background: var(--tint); border-radius: 26px; }
+.settle figure svg { display: block; width: 100%; height: auto; }
+.settle circle { transform: translate(calc(var(--t) * var(--x) * 1px), calc(var(--t) * var(--y) * 1px)); }
+.settle .g0 { fill: #6f4423; }
+.settle .g1 { fill: #8a5730; }
+.settle .g2 { fill: #54311a; }
+[data-theme=dark] .settle .g0 { fill: #a06a3e; }
+[data-theme=dark] .settle .g1 { fill: #bd8250; }
+[data-theme=dark] .settle .g2 { fill: #845331; }
+.settle .s-wood { fill: var(--orange); }
+.settle .s-line { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 7 6; }
+.settle .s-gap { fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; opacity: calc(var(--t) * 3 - 2); }
+.settle .s-rain { fill: none; stroke: #4aa3c4; stroke-width: 3.5; stroke-linecap: round; opacity: calc(var(--t) * (1 - var(--t)) * 5); }
+.settle text { fill: var(--ink); font-size: 15px; font-weight: 600; text-anchor: middle; }
+.settle-ctl { display: none; }
+.js .settle-ctl { display: block; margin-top: .75rem; }
+.settle-ctl label { font-weight: 700; }
+.settle-ctl input { display: block; width: 100%; height: 2.75rem; margin: 0; accent-color: #c94d00; cursor: pointer; }
+.settle-ctl div { display: flex; justify-content: space-between; color: var(--muted); }
+.settle-text p { margin: 0 0 1.5rem; }
+.settle-text p:last-child { margin: 0; }
+.settle-wet { grid-column: 1 / -1; display: flex; align-items: center; gap: 2rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid var(--line); }
+.settle-wet svg { flex: none; width: 11rem; }
+.settle-wet p { max-width: 40rem; margin: 0; }
+.settle .w-cold { fill: #62b8d6; }
+.settle .w-warm { fill: #f9a25f; }
+.settle .w-tank { fill: none; stroke: var(--ink); stroke-width: 3; stroke-linejoin: round; }
+.settle .w-up { fill: none; stroke: #14142b; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Mistakes, shown as how much you would end up ordering */
+.slip-key { display: flex; align-items: center; gap: .75rem; margin: 0 0 1.5rem; }
+.slip-key svg, .slip-row svg { flex: none; width: 2.5rem; height: auto; }
+.slip-row svg { width: 2.9rem; }
+.slips { margin: 0; border-top: 2px solid var(--orange); }
+.slips > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: .25rem 3.5rem; padding: 1.6rem 0; border-bottom: 1px solid var(--line); }
+.slips dt { align-self: end; font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.slips dd { margin: 0; }
+.slips .slip-out { grid-column: 2; grid-row: 1 / 3; align-self: center; }
+.slip-row { display: flex; flex-wrap: wrap; gap: .3rem .35rem; margin-bottom: .5rem; }
+.slip-out b { color: var(--deep); font-size: 1.15rem; }
+.b-t { fill: #f9a25f; }
+.b-l { fill: var(--orange); }
+.b-r { fill: #b84300; }
+.x-t { fill: #eddccf; }
+.x-l { fill: #d9c0ae; }
+.x-r { fill: #bfa08a; }
+[data-theme=dark] .x-t { fill: #6b5242; }
+[data-theme=dark] .x-l { fill: #543e31; }
+[data-theme=dark] .x-r { fill: #402e24; }
+.b-ghost { fill: none; stroke: var(--edge); stroke-width: 1.3; stroke-dasharray: 3 2.5; }
+@media (max-width: 60rem) {
+  .settle { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+  .settle-wet { margin-top: 0; }
+  .slips > div { gap: .25rem 2rem; }
+}
+@media (max-width: 40rem) {
+  .settle figure { padding: .75rem 1rem 1rem; border-radius: 20px; }
+  .settle-wet { flex-direction: column; align-items: flex-start; gap: 1rem; }
+  .settle text { font-size: 26px; }
+  .slips > div { grid-template-columns: minmax(0, 1fr); }
+  .slips .slip-out { grid-column: 1; grid-row: auto; margin-top: .9rem; }
+  .slip-row svg { width: 2.25rem; }
+}
+
 /* Footer */
 .site-foot {
   --f-orange: #f26a0a; --f-dark: #c94d00; --f-bg: #fff8f3; --f-soft: #fff0e5; --f-text: #171717; --f-second: #555; --f-line: #eadfd6; --f-field: #fff; --f-wave: #ffe1c9;

@@ -122,6 +122,31 @@ def four_ways():
     ('weight','Weight','340 kg','× 1 kg a liter','How heavy something is. Two things with the same volume can weigh very different amounts, so you need the density to go from one to the other.','The full tank standing on a scale that reads 340 kg')]
     return '<div class="ways"><p class="ways-top">Here is one fish tank, measured four ways. It is 4 ft long, 1.5 ft wide and 2 ft tall.</p><dl>'+''.join(f'<div><dt><svg viewBox="0 0 270 195" role="img" aria-label="{alt}">{tank_art(k)}</svg>{name}</dt>'+(f'<dd class="ways-step">{step}</dd>' if step else '')+f'<dd class="ways-num">{num}</dd><dd>{txt}</dd></div>' for k,name,num,step,txt,alt in rows)+'</dl><p class="ways-end">Water makes this easy to picture. One liter of water weighs about 1 kilogram, so a tank holding 340 liters carries about 340 kilograms of water. Check that a shelf, floor or balcony can take the load before you fill anything large.</p></div>'
 FOUR_WAYS=four_ways()
+# Soil grains in a raised bed. Each starts in its loose place and knows how far it moves as it settles
+def settle_art():
+    import random
+    r=random.Random(7); g=''
+    for row in range(7):
+        for c in range(19 if row%2==0 else 18):
+            x=73+c*23+(11.5 if row%2 else 0); y=239-row*18.8
+            lx=x+r.uniform(-3,3); ly=239-row*23+(r.uniform(-2,2) if row else 0); s=r.choice([9,10,11])
+            g+=f'<circle class="g{r.randrange(3)}" cx="{lx:.0f}" cy="{ly:.0f}" r="{s}" style="--x:{x-round(lx):.1f};--y:{y-round(ly):.1f}"/>'
+    rain=''.join(f'<path d="M{x} {y}l-5 14"/>' for x,y in [(84,24),(128,44),(168,20),(392,22),(432,46),(478,26)])
+    return f'''<svg viewBox="0 0 560 290" role="img" aria-label="A raised bed cut open to show the soil. After settling, the soil sits below the edge and below the level it was filled to"><g class="s-rain">{rain}</g>{g}<path class="s-wood" d="M36 104h24v150H36zM500 104h24v150h-24zM36 254h488v14H36z"/><path class="s-line" d="M62 78h436"/><g class="s-gap"><path d="M280 80v30M274 104l6 7 6-7"/></g><text x="280" y="66">where you filled it to</text></svg>'''
+SETTLE=f'''<div class="settle"><figure>{settle_art()}<div class="settle-ctl"><label for="settle-time">Drag to see the soil settle</label><input type="range" id="settle-time" min="0" max="100" value="100" autocomplete="off"><div><span>Day 1</span><span>A few weeks later</span></div></div></figure>
+<div class="settle-text"><h3>The air goes out</h3><p>A fresh load of soil is full of air. Rain, watering and footsteps push that air out, and the level drops over the next few weeks. Gravel does the same when people walk or drive on it.</p>
+<h3>So fill it a little too high</h3><p>That's why a bed filled exactly to the top rarely stays that way. Order a little extra, fill slightly above the edge and keep some back for topping up. For driveways and foundations, ask your supplier whether their figures are for loose or compacted material.</p></div>
+<div class="settle-wet"><svg viewBox="0 0 170 92" aria-hidden="true"><path class="w-warm" d="M16 34h138v36a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14z"/><path class="w-cold" d="M16 50h138v20a14 14 0 0 1-14 14H30a14 14 0 0 1-14-14z"/><rect class="w-tank" x="16" y="14" width="138" height="70" rx="16"/><path class="w-tank" d="M70 14V6h30v8"/><path class="w-up" d="M85 64V41M78 48l7-8 7 8"/></svg><div><h3>Liquids go the other way</h3><p>Liquids change too. Most expand as they warm up, so leave some space at the top of a sealed tank.</p></div></div></div>'''
+# Each block is the right amount, so the row shows how far out the mistake puts you
+BLOCK='<path class="b-t" d="M4 14L20 5l16 9-16 9z"/><path class="b-l" d="M4 14l16 9v18L4 32z"/><path class="b-r" d="M36 14l-16 9v18l16-9z"/>'
+def blocks(i):
+    one=lambda x:f'<svg viewBox="0 0 40 46" aria-hidden="true">{x}</svg>'
+    ghost='<path class="b-ghost" d="M4 14L20 5l16 9v18l-16 9-16-9zM4 14l16 9 16-9M20 23v18"/>'
+    if i<2: return one(BLOCK)+one(BLOCK.replace('b-','x-'))*([12,4][i]-1)
+    if i==2: return one(ghost+'<path class="b-t" d="M4 32l16-9 16 9-16 9z"/>')
+    return one(ghost+'<path class="b-t" d="M4 17.500L20 8.500l16 9-16 9z"/><path class="b-l" d="M4 17.500l16 9V41L4 32z"/><path class="b-r" d="M36 17.500l-16 9V41l16-9z"/>')
+OUT=[('12 times what you need','if you type 4 inches as 4 feet'),('4 times what you need','for a cylinder'),('No volume at all,','only a flat surface'),('5% to 10% short','once it spills and settles')]
+def slips(): return f'<p class="slip-key"><svg viewBox="0 0 40 46" aria-hidden="true">{BLOCK}</svg>One block is the amount you really need. The rest shows what each mistake does to your order.</p><dl class="slips">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd><dd class="slip-out"><span class="slip-row">{blocks(i)}</span><b>{OUT[i][0]}</b> {OUT[i][1]}</dd></div>' for i,(a,b) in enumerate(mist))+'</dl>'
 def defs(items): return '<dl class="mistakes">'+''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in items)+'</dl>'
 soil=table(['Bed size','3 in deep','6 in deep','12 in deep'],[[f'{a} × {b} ft']+[n(a*b*d/12)+' ft³' for d in (3,6,12)] for a,b in [(3,6),(4,4),(4,8),(5,10),(10,10)]],'Soil or mulch needed, in cubic feet')
 conc=table(['Slab size','Cubic feet','Cubic yards','Cubic yards with 10% extra'],[[f'{a} × {b} ft',n(a*b/3),n(a*b/81),n(a*b/81*1.1)] for a,b in [(4,4),(6,8),(10,10),(12,12),(20,20)]],'Concrete for a slab 4 inches thick')
@@ -169,9 +194,7 @@ more=f'''<section class="block" id="how">
 
 <section class="block" id="settling">
 <h2>Why materials settle</h2>
-<div class="lead"><p>A fresh load of soil is full of air. Rain, watering and footsteps push that air out, and the level drops over the next few weeks. Gravel does the same when people walk or drive on it.</p>
-<p>That's why a bed filled exactly to the top rarely stays that way. Order a little extra, fill slightly above the edge and keep some back for topping up. For driveways and foundations, ask your supplier whether their figures are for loose or compacted material.</p>
-<p>Liquids change too. Most expand as they warm up, so leave some space at the top of a sealed tank.</p></div>
+{SETTLE}
 </section>
 
 '''
@@ -286,7 +309,7 @@ home=f'''<div class="top">
 
 {more}<section class="block">
 <h2>Mistakes worth avoiding</h2>
-<dl class="mistakes">{''.join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a,b in mist)}</dl>
+{slips()}
 </section>
 
 <section class="block faq" id="faq">

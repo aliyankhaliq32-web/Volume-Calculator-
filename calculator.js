@@ -208,3 +208,5 @@ for (const id of ['amount', 'from', 'to']) $(id).addEventListener('input', conve
 $('swap').addEventListener('click', () => { [$('from').value, $('to').value] = [$('to').value, $('from').value]; convert(); });
 convert();
 }
+
+if ($('settle-time')) $('settle-time').addEventListener('input', e => e.target.closest('.settle').style.setProperty('--t', e.target.value / 100));
