@@ -57,7 +57,8 @@ const rows = (m3, keys) => keys.map(k => `<tr><th scope="row">${VOLUMES[k][0]}</
 const shape = () => SHAPES[document.querySelector('[name=shape]:checked').value];
 const positive = el => Number.isFinite(el.valueAsNumber) && el.valueAsNumber > 0;
 
-$('shapes').innerHTML = Object.entries(SHAPES).map(([id, s]) =>
+const hasCalc = !!$('calc');
+if (hasCalc) $('shapes').innerHTML = Object.entries(SHAPES).map(([id, s]) =>
   `<label><input type="radio" name="shape" value="${id}"${id === 'box' ? ' checked' : ''}><svg viewBox="30 0 220 160" aria-hidden="true">${s.svg}</svg>${s.name}</label>`).join('');
 
 function buildInputs() {
@@ -146,6 +147,7 @@ function convert() {
 }
 
 const showResult = () => $('result').scrollIntoView({ block: 'nearest' });
+if (hasCalc) {
 $('calc').addEventListener('submit', e => {
   e.preventDefault();
   update();
@@ -190,15 +192,19 @@ if (full) {
 $('items').addEventListener('click', e => { if (e.target.dataset.remove) { items.splice(+e.target.dataset.remove, 1); updateItems(); } });
 $('clear').addEventListener('click', () => { items = []; updateItems(); });
 for (const id of ['bag', 'bag-unit', 'price']) $(id).addEventListener('input', updateBags);
-
-const options = Object.entries(VOLUMES).map(([k, [name]]) => `<option value="${k}">${name}</option>`).join('');
-$('from').innerHTML = $('to').innerHTML = options;
-$('from').value = 'ft3'; $('to').value = 'l';
-for (const id of ['amount', 'from', 'to']) $(id).addEventListener('input', convert);
-$('swap').addEventListener('click', () => { [$('from').value, $('to').value] = [$('to').value, $('from').value]; convert(); });
 }
 
 const wanted = new URLSearchParams(location.search).get('shape') || $('calc').dataset.shape;
 if (Object.hasOwn(SHAPES, wanted || '')) document.querySelector(`[name=shape][value=${wanted}]`).checked = true;
 buildInputs(); update();
-if (full) { updateItems(); convert(); }
+if (full) updateItems();
+}
+
+if ($('converted')) {
+const options = Object.entries(VOLUMES).map(([k, [name]]) => `<option value="${k}">${name}</option>`).join('');
+$('from').innerHTML = $('to').innerHTML = options;
+$('from').value = 'ft3'; $('to').value = 'l';
+for (const id of ['amount', 'from', 'to']) $(id).addEventListener('input', convert);
+$('swap').addEventListener('click', () => { [$('from').value, $('to').value] = [$('to').value, $('from').value]; convert(); });
+convert();
+}

@@ -24,3 +24,7 @@ To use it offline, download this repository and open `index.html` in your browse
 - How to measure, including irregular shapes
 - Converting between cubic feet, cubic yards, cubic meters, liters and gallons
 - Common mistakes to avoid
+
+## Edit the site
+
+The pages are built by the scripts in `_src`. Change the text or layout there, then run `python3 _src/build.py` from the project folder.

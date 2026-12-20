@@ -98,6 +98,10 @@ const SEARCH = [["Cube volume calculator", "Calculator", "cube-volume-calculator
 ["How Many Gallons Are in a Round Pool?", "Blog", "blog-round-pool-gallons.html"],
 ["Blog", "Page", "blog.html"],
 ["Author: Aliyan Khaliq", "Page", "author.html"],
+["Volume converter", "Page", "volume-converter.html"],
+["Volume formulas for 10 shapes", "Page", "volume-formulas.html"],
+["Quick tables: soil, concrete, pools and units", "Page", "quick-tables.html"],
+["Terms of Use", "Page", "terms.html"],
 ["About VolumeCalc", "Page", "about.html"],
 ["Contact", "Page", "contact.html"],
 ["Privacy", "Page", "privacy.html"]]; // [title, where it is, link]
