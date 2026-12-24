@@ -1,6 +1,6 @@
 # On-page SEO for every page: links inside the text, structured data, share tags and image file names.
 # Runs inside build.py. page() calls seo() on each page and pics() on the finished HTML.
-UPDATED='2026-12-20'
+UPDATED='2026-12-24'
 CONV,FORMS,TABS,GUIDE='volume-converter.html','volume-formulas.html','quick-tables.html','volume-calculator-guide.html'
 SOIL,SLAB,POOL='blog-soil-for-raised-bed.html','blog-concrete-for-slab.html','blog-round-pool-gallons.html'
 calc_url=lambda k:shape_url(k)
@@ -76,7 +76,7 @@ def seo(fn,title,desc,main,kind):
     h1=plain(re.search(r'<h1.*?</h1>',main,re.S)[0]); post=kind=='post' or fn==GUIDE
     shown=list(dict.fromkeys(x for x in re.findall(r'<img[^>]*src="([^"]+)"[^>]*alt="[^"]+"',main)))
     SITE_IMAGES[fn]=[pics(x) for x in shown]
-    own=shown[0] if kind in ('post','shape') else None
+    own=shown[0] if kind in ('post','shape') and shown else None
     image,w,h=(BASE+pics(own),1000,800) if own else (BASE+'images/volume-calculator-share.jpg',1200,630)
     g=[]
     app=lambda name:{'@type':'WebApplication','name':name,'url':url,'description':d,'applicationCategory':'UtilitiesApplication','operatingSystem':'Any','browserRequirements':'Requires JavaScript','isAccessibleForFree':True,'offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'publisher':{'@id':ORG['@id']}}

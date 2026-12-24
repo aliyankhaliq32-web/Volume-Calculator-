@@ -282,6 +282,8 @@ table { width: 100%; border-collapse: collapse; }
 .linkish { font: inherit; font-weight: 600; color: var(--deep); background: none; border: 0; padding: .4rem 0; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .uses > article { display: grid; grid-template-columns: 1fr 1.1fr; gap: 1.5rem 3.5rem; align-items: center; }
 .uses > article + article { margin-top: 2.5rem; }
+.uses > article.no-pic { display: block; max-width: 48rem; }
+.tools.wide > div .nav-group { grid-column: 1 / -1; margin: .6rem 0 .1rem; padding: .5rem .75rem 0; border-top: 1px solid var(--line); font-size: .8rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted, #8a6a55); }
 .uses > article:nth-of-type(even) img { order: 2; }
 .uses p { max-width: 36rem; margin: 0 0 .75rem; }
 .uses h3 { font: 700 1.7rem/1.2 var(--serif); }
