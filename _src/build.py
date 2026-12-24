@@ -238,7 +238,7 @@ home=f'''<div class="top">
 <p>Calculate the volume of cubes, boxes, cylinders, spheres and more in feet, inches, meters or centimeters.</p>
 <ul><li>{ic(BOLT)}Fast &amp; Accurate</li><li>{ic(LAYERS)}Multiple Units</li><li>{ic(CHECK)}10 Shapes</li></ul>
 </div>
-<img src="images/hero.webp" {HERO_SET} sizes="(max-width: 48rem) 27rem, 50vw" alt="An orange cube and cone with a cream cylinder and pyramid on a round stand" width="2080" height="1560" fetchpriority="high">
+<img src="images/hero.webp" {HERO_SET} sizes="15rem" alt="An orange cube and cone with a cream cylinder and pyramid on a round stand" width="2080" height="1560" loading="lazy">
 </section>
 <form id="calc" novalidate>
 <div class="calc" id="calculator">
