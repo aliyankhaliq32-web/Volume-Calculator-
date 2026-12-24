@@ -102,10 +102,9 @@
     extra();
   }
 
-  // Contact form. Messages go to GitHub, as before. To receive them by email instead,
-  // set CONTACT_URL to a form service address (Formspree, for example).
+  // Contact form. Opens the visitor's email app with the message ready to send.
+  // To receive messages without an email app, set CONTACT_URL to a form service address (Formspree, for example).
   const CONTACT_URL = '';
-  const ISSUES = 'https://github.com/aliyankhaliq32-web/Volume-Calculator-/issues/new';
   const form = $('#contact-form');
   if (form) {
     const state = $("#contact-state");
@@ -132,7 +131,7 @@
       state.textContent = '';
       const h = document.createElement('h3'), p = document.createElement('p');
       h.textContent = title; p.textContent = text; state.append(h, p);
-      if (link) { const a = document.createElement('a'); a.className = 'btn main'; a.href = link; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Open my message on GitHub'; state.append(a); }
+      if (link) { const a = document.createElement('a'); a.className = 'btn main'; a.href = link; a.textContent = 'Open my email app again'; state.append(a); }
       state.hidden = false; state.focus();
     };
     form.addEventListener('submit', async e => {
@@ -148,8 +147,12 @@
         } catch { say('bad', 'Your message was not sent', 'Something went wrong. Your text is still here, so please try again.'); }
         return;
       }
-      const link = `${ISSUES}?${new URLSearchParams({ title: data.subject.trim(), body: data.message.trim() })}`;
-      say('ok', 'Your message is ready', 'One last step: open it on GitHub and press Create. It is not sent until you do.', link);
+      const to = form.dataset.to;
+      const from = [data.name.trim(), data.email.trim()].filter(Boolean).join(', ');
+      const body = data.message.trim() + (from ? `\n\nFrom: ${from}` : '');
+      const link = `mailto:${to}?subject=${encodeURIComponent(data.subject.trim())}&body=${encodeURIComponent(body)}`;
+      location.href = link;
+      say('ok', 'Your email app should open now', `Your message is ready in your email app. Press Send there to send it. If nothing opened, write to ${to} yourself.`, link);
     });
   }
 })();
