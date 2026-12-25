@@ -58,6 +58,26 @@ PAGES_CSS='<link rel="stylesheet" href="pages.css">\n'
 CONSTR=[(n,n.lower()+'-volume-calculator.html') for n in ('Concrete','Cement','Sand','Gravel','Soil','Excavation','Slab','Footing')]
 CONVS=[(n+' Converter',f+'-converter.html') for n,f in (('Liters to KG','liters-to-kg'),('Liters to Gallons','liters-to-gallons'),('Liters to Cubic Meters','liters-to-cubic-meters'),('Liters to Cubic Feet','liters-to-cubic-feet'),('Liters to mL','liters-to-ml'),('Liters to Fluid Ounces','liters-to-fluid-ounces'),('Liters to Cups','liters-to-cups'),('mL to Tablespoons','ml-to-tablespoons'),('Cups to Grams','cups-to-grams'))]+[('Tank Capacity Calculator','tank-capacity-calculator.html')]
 exec(open('_src/seo.py').read())
+
+# Little drawings for the converter cards: a "from" picture, an arrow and a "to" picture
+CART={
+ 'bottle':'<path class="f" d="M16 2h12v8l6 8v30H10V18l6-8z"/><path class="w" d="M10 30h24v18H10z"/>',
+ 'weight':'<path class="f" d="M12 14h20l8 34H4z"/><circle class="f" cx="22" cy="9" r="5"/>',
+ 'jug':'<path class="f" d="M8 12q0-8 8-8h10l4 8h4v36H8z"/><path class="f" d="M34 18h6v14h-6"/><path class="w" d="M8 28h26v20H8z"/>',
+ 'cube':'<path class="f" d="M4 18l18-10 18 10v22l-18 10-18-10z"/><path class="l" d="M4 18l18 10 18-10M22 28v22"/>',
+ 'beaker':'<path class="f" d="M8 4h28M12 4v38a6 6 0 0 0 6 6h8a6 6 0 0 0 6-6V4"/><path class="w" d="M12 26h20v16a6 6 0 0 1-6 6h-8a6 6 0 0 1-6-6z"/><path class="l" d="M12 14h6M12 20h4M12 32h6"/>',
+ 'glass':'<path class="f" d="M8 4h28l-4 44H12z"/><path class="w" d="M10 22h24l-2 26H12z"/>',
+ 'cup':'<path class="f" d="M6 14h28v24a10 10 0 0 1-10 10h-8A10 10 0 0 1 6 38z"/><path class="f" d="M34 20h4a6 6 0 0 1 0 12h-4"/><path class="l" d="M14 4q-3 4 0 7M22 4q-3 4 0 7"/>',
+ 'spoon':'<ellipse class="f" cx="22" cy="14" rx="10" ry="12"/><path class="f" d="M19 25h6l-1 25h-4z"/>',
+ 'scale':'<path class="f" d="M4 32h36v16H4z"/><path class="f" d="M8 26h28v6H8z"/><circle class="w" cx="22" cy="40" r="5"/><path class="f" d="M12 26q10-22 20 0"/>',
+ 'tank':'<path class="f" d="M6 10v32a16 6 0 0 0 32 0V10"/><ellipse class="f" cx="22" cy="10" rx="16" ry="6"/><path class="w" d="M6 26a16 6 0 0 0 32 0v16a16 6 0 0 1-32 0z"/>',
+ 'ruler':'<path class="f" d="M2 30l30-30 12 12-30 30z"/><path class="l" d="M10 22l4 4M16 16l3 3M22 10l4 4M28 4l3 3"/>',
+}
+CONV_CARDS={'liters-to-kg':('bottle','L','weight','kg','Volume of a liquid into its weight'),'liters-to-gallons':('bottle','L','jug','gal','US and UK gallons'),'liters-to-cubic-meters':('bottle','L','cube','m³','For tanks and water bills'),
+ 'liters-to-cubic-feet':('bottle','L','cube','ft³','For bags, fridges and storage'),'liters-to-ml':('bottle','L','beaker','mL','For drinks and medicine'),'liters-to-fluid-ounces':('bottle','L','glass','fl oz','US and UK fluid ounces'),
+ 'liters-to-cups':('bottle','L','cup','cups','US, metric and UK cups'),'ml-to-tablespoons':('beaker','mL','spoon','tbsp','Spoons for recipes'),'cups-to-grams':('cup','cups','scale','g','Flour, sugar, butter and more'),'tank-capacity':('ruler','size','tank','L','Tank size into liters and gallons')}
+def conv_art(a,la,b,lb): return f'<svg class="conv-art" viewBox="0 0 160 78" aria-hidden="true"><g transform="translate(14 4)">{CART[a]}</g><text x="36" y="72">{la}</text><path class="arrow" d="M66 30h24M84 24l6 6-6 6"/><g transform="translate(102 4)">{CART[b]}</g><text x="124" y="72">{lb}</text></svg>'
+def conv_cards(): return '<div class="conv-cards">'+''.join(f'<a href="{h}">{conv_art(*CONV_CARDS[h.replace("-converter.html","").replace("-calculator.html","")][:4])}<b>{n}</b><small>{CONV_CARDS[h.replace("-converter.html","").replace("-calculator.html","")][4]}</small></a>' for n,h in CONVS)+'</div>'
 def page(fn,title,desc,main,script='',kind=''):
     main,seo_head=seo(fn,title,desc,main,kind)
     cur={'index.html':'Home','volume-calculator-guide.html':'Guide','about.html':'About','contact.html':'Contact','author.html':'Author'}.get(fn,'Blog' if fn.startswith('blog') else None)
@@ -357,7 +377,7 @@ home=f'''<div class="top">
 <section class="block" id="converters">
 <h2>Volume converters</h2>
 <p>Quick converters for liters, gallons, cups, spoons and weights, plus a tank capacity calculator.</p>
-<ul class="more-shapes">{''.join(f'<li><a href="{h}">{n}</a></li>' for n,h in CONVS)}</ul>
+{conv_cards()}
 </section>
 
 <section class="block" id="all-calculators">

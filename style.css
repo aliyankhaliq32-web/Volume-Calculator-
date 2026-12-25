@@ -766,6 +766,18 @@ nav.foot-col a:hover svg { transform: translateX(3px); }
 .shape-top p { font-size: 1.2rem; line-height: 1.45; max-width: 40rem; margin: .75rem 0 0; }
 .shape-page .uses h2 { margin-bottom: .6rem; }
 .half { max-width: 44rem; }
+.conv-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.conv-cards a { display: flex; flex-direction: column; padding: 1rem 1.1rem 1.15rem; color: var(--ink); text-decoration: none; background: var(--card); border: 1px solid var(--line); border-radius: 20px; transition: border-color .2s, transform .2s, box-shadow .2s; }
+.conv-cards a:hover { border-color: var(--orange); transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(184, 67, 0, .45); }
+.conv-cards b { margin-top: .8rem; font-weight: 700; line-height: 1.3; }
+.conv-cards small { margin-top: .25rem; font-size: .92rem; line-height: 1.4; color: var(--muted); }
+.conv-art { display: block; width: 100%; height: auto; padding: .6rem .4rem .2rem; background: var(--tint); border-radius: 14px; }
+.conv-art .f { fill: var(--peach); stroke: var(--orange); stroke-width: 2.2; stroke-linejoin: round; }
+.conv-art .w { fill: var(--orange); opacity: .55; }
+.conv-art .l, .conv-art .arrow { fill: none; stroke: var(--brown); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.conv-art text { font: 700 11px var(--sans, sans-serif); text-anchor: middle; fill: var(--brown); }
+@media (max-width: 40rem) { .conv-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; } .conv-cards a { padding: .6rem .6rem .8rem; border-radius: 16px; } .conv-cards b { margin-top: .5rem; font-size: .95rem; } .conv-cards small { font-size: .82rem; } .conv-art { padding: .35rem .2rem 0; border-radius: 11px; } }
+@media (prefers-reduced-motion: reduce) { .conv-cards a { transition: none; } .conv-cards a:hover { transform: none; } }
 .more-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
 .more-shapes a { display: inline-block; padding: .4rem 0; font-weight: 600; }
 .tools > div a[aria-current] { color: var(--deep); background: var(--tint); }
