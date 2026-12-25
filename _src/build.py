@@ -67,7 +67,7 @@ def page(fn,title,desc,main,script='',kind=''):
     calcs+='<p class="nav-group">Converters</p>'+''.join(f'<a href="{h}"{" aria-current=page" if fn==h else ""}>{ic(NAV["Tools"])}{n}</a>' for n,h in CONVS)
     nav1=link('index.html','Home')+f'<details class="tools wide"><summary>{ic(NAV["Calculator"])}Calculator {ic("M6 9l6 6 6-6")}</summary><div>{calcs}</div></details>'+link('blog.html','Blog')
     nav2=link('volume-calculator-guide.html','Guide')+link('about.html','About')+link('contact.html','Contact')
-    tools='<div class="mega-grid">'+''.join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}><img src="images/{i}.webp" alt="" width="{w}" height="{v}" loading="lazy"{" class=cut" if i[:2]=="h_" else ""}><span><b>{n}</b><small>{s}</small></span></a>' for h,n,s,i,w,v in TOOLS)+f'</div><p><a class="btn-go" href="index.html#calculator">{ic(CUBE)}Calculate a volume</a></p>'
+    tools='<div class="mega-grid">'+''.join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}><img src="images/{i}.webp" alt="" width="{w}" height="{v}" loading="lazy"{" class=cut" if i[:2]=="h_" else ""}><span><b>{n}</b><small>{s}</small></span></a>' for h,n,s,i,w,v in TOOLS)+'</div><div class="mega-links"><b>Converters</b>'+''.join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{n.replace(" Converter","")}</a>' for n,h in CONVS)+f'</div><p><a class="btn-go" href="index.html#calculator">{ic(CUBE)}Calculate a volume</a></p>'
     url=BASE+('' if fn=='index.html' else fn)
     open(fn,'w').write(pics(f'''<!DOCTYPE html>
 <html lang="en">
@@ -362,7 +362,7 @@ home=f'''<div class="top">
 
 <section class="block" id="all-calculators">
 <h2>All volume calculators and tools</h2>
-<ul class="more-shapes">{''.join(f'<li><a href="{shape_url(k)}">{a} volume calculator</a></li>' for k,a in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular prism'),('tube','Pipe')])}<li><a href="volume-converter.html">Volume unit converter</a></li><li><a href="volume-formulas.html">Volume formulas with diagrams</a></li><li><a href="quick-tables.html">Quick volume tables</a></li><li><a href="blog.html">Volume tips and articles</a></li></ul>
+<ul class="more-shapes">{''.join(f'<li><a href="{shape_url(k)}">{a} volume calculator</a></li>' for k,a in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular prism'),('tube','Pipe')])}<li><a href="volume-converter.html">Volume unit converter</a></li>{''.join(f'<li><a href="{h}">{n}</a></li>' for n,h in CONVS)}{''.join(f'<li><a href="{h}">{n} volume calculator</a></li>' for n,h in CONSTR)}<li><a href="volume-formulas.html">Volume formulas with diagrams</a></li><li><a href="quick-tables.html">Quick volume tables</a></li><li><a href="blog.html">Volume tips and articles</a></li></ul>
 </section>
 
 <section class="block faq faq-home" id="faq">
