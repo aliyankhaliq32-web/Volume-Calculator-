@@ -56,6 +56,7 @@ def shape_icon(k): return '<svg class="mi" viewBox="40 8 200 150" aria-hidden="t
 PAGES_CSS='<link rel="stylesheet" href="pages.css">\n'
 # Building material calculators (pages made in materials.py)
 CONSTR=[(n,n.lower()+'-volume-calculator.html') for n in ('Concrete','Cement','Sand','Gravel','Soil','Excavation','Slab','Footing')]
+CONVS=[(n+' Converter',f+'-converter.html') for n,f in (('Liters to KG','liters-to-kg'),('Liters to Gallons','liters-to-gallons'),('Liters to Cubic Meters','liters-to-cubic-meters'),('Liters to Cubic Feet','liters-to-cubic-feet'),('Liters to mL','liters-to-ml'),('Liters to Fluid Ounces','liters-to-fluid-ounces'),('Liters to Cups','liters-to-cups'),('mL to Tablespoons','ml-to-tablespoons'),('Cups to Grams','cups-to-grams'))]+[('Tank Capacity Calculator','tank-capacity-calculator.html')]
 exec(open('_src/seo.py').read())
 def page(fn,title,desc,main,script='',kind=''):
     main,seo_head=seo(fn,title,desc,main,kind)
@@ -63,6 +64,7 @@ def page(fn,title,desc,main,script='',kind=''):
     link=lambda h,n:f'<a href="{h}"{" aria-current=page" if n==cur else ""}>{ic(NAV[n])}{n}</a>'
     calcs=f'<a class="all" href="index.html#calculator">{ic(NAV["Calculator"])}Volume Calculator (all shapes)</a>'+''.join(f'<a href="{shape_url(k)}"{" aria-current=page" if fn==shape_url(k) else ""}>{shape_icon(k)}{n} Volume Calculator</a>' for k,n in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular Prism'),('tube','Pipe')])
     calcs+='<p class="nav-group">Construction</p>'+''.join(f'<a href="{h}"{" aria-current=page" if fn==h else ""}>{ic(NAV["Tools"])}{n} Volume Calculator</a>' for n,h in CONSTR)
+    calcs+='<p class="nav-group">Converters</p>'+''.join(f'<a href="{h}"{" aria-current=page" if fn==h else ""}>{ic(NAV["Tools"])}{n}</a>' for n,h in CONVS)
     nav1=link('index.html','Home')+f'<details class="tools wide"><summary>{ic(NAV["Calculator"])}Calculator {ic("M6 9l6 6 6-6")}</summary><div>{calcs}</div></details>'+link('blog.html','Blog')
     nav2=link('volume-calculator-guide.html','Guide')+link('about.html','About')+link('contact.html','Contact')
     tools='<div class="mega-grid">'+''.join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}><img src="images/{i}.webp" alt="" width="{w}" height="{v}" loading="lazy"{" class=cut" if i[:2]=="h_" else ""}><span><b>{n}</b><small>{s}</small></span></a>' for h,n,s,i,w,v in TOOLS)+f'</div><p><a class="btn-go" href="index.html#calculator">{ic(CUBE)}Calculate a volume</a></p>'
@@ -352,6 +354,12 @@ home=f'''<div class="top">
 <ul class="more-shapes">{''.join(f'<li><a href="{h}">{n} volume calculator</a></li>' for n,h in CONSTR)}</ul>
 </section>
 
+<section class="block" id="converters">
+<h2>Volume converters</h2>
+<p>Quick converters for liters, gallons, cups, spoons and weights, plus a tank capacity calculator.</p>
+<ul class="more-shapes">{''.join(f'<li><a href="{h}">{n}</a></li>' for n,h in CONVS)}</ul>
+</section>
+
 <section class="block" id="all-calculators">
 <h2>All volume calculators and tools</h2>
 <ul class="more-shapes">{''.join(f'<li><a href="{shape_url(k)}">{a} volume calculator</a></li>' for k,a in [('box','Box'),('cube','Cube'),('cylinder','Cylinder'),('sphere','Sphere'),('cone','Cone'),('pyramid','Pyramid'),('hemisphere','Hemisphere'),('capsule','Capsule'),('prism','Triangular prism'),('tube','Pipe')])}<li><a href="volume-converter.html">Volume unit converter</a></li><li><a href="volume-formulas.html">Volume formulas with diagrams</a></li><li><a href="quick-tables.html">Quick volume tables</a></li><li><a href="blog.html">Volume tips and articles</a></li></ul>
@@ -367,6 +375,7 @@ page('index.html','Volume Calculator: 10 Shapes, Steps &amp; Unit Converter','Fr
 exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'shapes.py')).read())
 exec(open(os.path.join(HERE,'materials.py')).read())
 exec(open(os.path.join(HERE,'inner.py')).read())
+exec(open(os.path.join(HERE,'converters.py')).read())
 sh=[('Cube','cube'),('Box','box'),('Cylinder','cylinder'),('Sphere','sphere'),('Cone','cone'),('Pyramid','pyramid'),('Hemisphere','hemisphere'),('Capsule','capsule'),('Triangular prism','prism'),('Tube or pipe','tube')]
 idx=[[f'{a} volume calculator','Calculator',shape_url(b)] for a,b in sh]
 idx+=[[a,'Home page','index.html#'+b] for a,b in [('Add up several shapes','plan'),('How many bags? Soil, gravel and concrete','plan'),('Unit converter: feet, yards, meters, liters, gallons','converter'),('Volume formulas','formulas'),('How to use the calculator','how'),('How to measure properly','measure'),('Working out volume by hand','by-hand'),('Garden bed soil table','tables'),('Concrete slab table','tables'),('Round pool gallons table','tables'),('Unit conversion table','tables'),('Volume, area, capacity and weight','differences'),('Why materials settle','settling')]]
@@ -375,12 +384,14 @@ idx+=[[html.unescape(h),'Guide','volume-calculator-guide.html#'+i] for i,h in re
 idx+=[[q,SNAME[k]+' calculator',surl(k)+f'#q{i}'] for k in ORDER for i,(q,a) in enumerate(SP[k]['faq'],1)]
 idx+=[[f'{MNAME[k]} volume calculator','Calculator',murl(k)] for k in MAT_ORDER]
 idx+=[[q,MNAME[k]+' calculator',murl(k)+f'#q{i}'] for k in MAT_ORDER for i,(q,a) in enumerate(MAT[k]['faq'],1)]
+idx+=[[n,'Converter',h] for n,h in CONVS]
+idx+=[[q,CV[k]['name']+' converter',curl_(k)+f'#q{i}'] for k in CV_ORDER for i,(q,a) in enumerate(CV[k]['faq'],1)]
 idx+=[[o[3],'Blog',o[0]] for o in posts]+[['Blog','Page','blog.html'],[f'Author: {AUTHOR}','Page','author.html']]
 idx+=[['Volume converter','Page','volume-converter.html'],['Volume formulas for 10 shapes','Page','volume-formulas.html'],['Quick tables: soil, concrete, pools and units','Page','quick-tables.html'],['Terms of Use','Page','terms.html']]
 idx+=[['About VolumeCalc','Page','about.html'],['Contact','Page','contact.html'],['Privacy','Page','privacy.html']]
 import os
 tpl=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'site.tpl.js')).read()
 open('site.js','w').write(tpl.replace('__INDEX__',json.dumps(idx,ensure_ascii=False,indent=0).replace('[\n','[').replace('\n]',']').replace(',\n"',', "')))
-open('sitemap.xml','w').write(sitemap(['',*[surl(k) for k in ORDER],*[murl(k) for k in MAT_ORDER],'volume-converter.html','volume-formulas.html','quick-tables.html','blog.html',*[o[0] for o in posts],'volume-calculator-guide.html','about.html','author.html','contact.html','privacy.html','terms.html']))
+open('sitemap.xml','w').write(sitemap(['',*[surl(k) for k in ORDER],*[murl(k) for k in MAT_ORDER],'volume-converter.html',*[h for n,h in CONVS],'volume-formulas.html','quick-tables.html','blog.html',*[o[0] for o in posts],'volume-calculator-guide.html','about.html','author.html','contact.html','privacy.html','terms.html']))
 open('sitemap-pages.xml','w').write(open('sitemap.xml').read()) # same list under a second name, for Search Console
 open('robots.txt','w').write(f'User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n')

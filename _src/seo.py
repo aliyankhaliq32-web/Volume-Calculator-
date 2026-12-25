@@ -1,6 +1,6 @@
 # On-page SEO for every page: links inside the text, structured data, share tags and image file names.
 # Runs inside build.py. page() calls seo() on each page and pics() on the finished HTML.
-UPDATED='2026-12-24'
+UPDATED='2026-12-25'
 CONV,FORMS,TABS,GUIDE='volume-converter.html','volume-formulas.html','quick-tables.html','volume-calculator-guide.html'
 SOIL,SLAB,POOL='blog-soil-for-raised-bed.html','blog-concrete-for-slab.html','blog-round-pool-gallons.html'
 calc_url=lambda k:shape_url(k)

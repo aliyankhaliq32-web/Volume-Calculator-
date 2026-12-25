@@ -64,7 +64,11 @@
       const r = v.diameter / 2, h = v.height ?? v.depth, word = v.height === undefined ? 'depth' : 'height';
       return { vol: PI * r * r * h, line: `π × (${fmt(v.diameter, 4)} ÷ 2)² × ${fmt(h, 4)}`, formula: `π × (diameter ÷ 2)² × ${word}` };
     }
-    return { vol: v.length * v.width * v.depth, line: `${fmt(v.length, 4)} × ${fmt(v.width, 4)} × ${fmt(v.depth, 4)}`, formula: 'length × width × depth' };
+    if (shape === 'horiz') {
+      const r = v.diameter / 2;
+      return { vol: PI * r * r * v.tlen, line: `π × (${fmt(v.diameter, 4)} ÷ 2)² × ${fmt(v.tlen, 4)}`, formula: 'π × (diameter ÷ 2)² × length' };
+    }
+    return { vol: v.length * v.width * v.depth, line: `${fmt(v.length, 4)} × ${fmt(v.width, 4)} × ${fmt(v.depth, 4)}`, formula: `length × width × ${kind === 'tank' ? 'height' : 'depth'}` };
   }
 
   const volumeRows = m3 => [['Cubic feet', `${fmt(m3 / FT3)} ft³`], ['Cubic yards', `${fmt(m3 / YD3)} yd³`], ['Cubic meters', `${fmt(m3)} m³`]];
@@ -91,6 +95,19 @@
     let m3 = toM3(total);
     if (unit !== 'm') steps.push(`${fmt(total)} ${u3} = ${fmt(m3, 4)} m³`);
     let big, rows;
+    if (kind === 'tank') { // a tank lying down holds a curved slice of water when part full
+      const f = Number(pick('f-fill')) / 100;
+      if (f < 1) {
+        let share = f;
+        if (pick('f-shape') === 'horiz') { const h = 2 * f - 1; share = (Math.acos(-h) + h * Math.sqrt(1 - h * h)) / PI; }
+        steps.push(`Filled to ${f * 100}% of the height = ${fmt(share * 100, 1)}% of the tank: ${fmt(m3, 4)} × ${fmt(share, 4)} = ${fmt(m3 * share, 4)} m³`);
+        m3 *= share;
+      }
+      const L = m3 * 1000;
+      steps.push(`${fmt(m3, 4)} m³ × 1,000 = ${fmt(L)} liters`);
+      big = `${L >= 100 ? Math.round(L).toLocaleString('en-US') : fmt(L)} L`;
+      rows = [['US gallons', `${fmt(L / 3.785411784)} US gal`], ['UK gallons', `${fmt(L / 4.54609)} UK gal`], ['Cubic meters', `${fmt(m3, 3)} m³`], ['Cubic feet', `${fmt(m3 / FT3)} ft³`], ['Weight of water', `${fmt(L)} kg`]];
+    }
     const mainVol = metric ? `${fmt(m3)} m³` : `${fmt(m3 / YD3)} yd³`;
 
     if (kind === 'concrete' || kind === 'slab' || kind === 'footing') {
